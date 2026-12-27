@@ -1,2 +1,3 @@
-# mikearnold864-hue.github.io
-Classic Card Games brought to you by MTA Play.
+# MTA Play
+
+The page that links to all MTA Play card games: https://mikearnold864-hue.github.io
