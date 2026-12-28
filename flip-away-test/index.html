@@ -129,6 +129,13 @@ button{font:600 17px Outfit,system-ui,sans-serif;color:inherit;background:transp
 <section id="themes" class="sheet" hidden><header><div class="in"><div><h1>Themes</h1></div><button class="home" data-go="back">Back</button></div></header><div class="in" id="tbody"></div></section>
 <section id="setup" class="sheet" hidden><header><div class="in"><div><h1 id="sth">New game</h1></div><button class="home" data-go="title">Main menu</button></div></header><div class="in" id="stbody"></div></section>
 <section id="play" hidden><div id="col"><div class="top" id="top"></div><div id="seats"></div><div id="tug" aria-hidden="true"><i></i></div><div id="talk" aria-live="polite"></div><div id="mid"><div id="frame"><div id="rail">TrixOn Games</div><div class="bd" id="board"></div><div id="pop"></div></div></div><div id="say" aria-live="polite"></div><div id="bar"></div></div><div id="cover" hidden></div><div id="panel"></div></section>
+<style id="fit">/* names and scores always get their own room */
+@media(orientation:landscape) and (min-width:560px){#col{max-width:1400px;grid-template-columns:minmax(0,min(calc(100vh - 16px),calc(100% - 296px))) minmax(0,1fr);grid-template-columns:minmax(0,min(calc(100dvh - 16px),calc(100% - 296px))) minmax(0,1fr)}#top .pill{white-space:nowrap}}@media(orientation:landscape) and (min-width:560px) and (max-width:700px){#top{gap:6px}#top .pill{padding-left:11px;padding-right:11px;font-size:14px}#top b{font-size:14px}}
+.seat .n{flex:none}.seat .face{flex:none}.seat b{overflow-wrap:break-word}
+@media(orientation:landscape) and (min-width:560px){#seats{grid-template-columns:minmax(0,1fr)}}
+@media(orientation:landscape) and (min-width:560px) and (max-height:480px){#seats{gap:5px}.seat{padding:2px 10px 2px 7px}.seat>div{display:flex;align-items:center;flex-direction:row-reverse;justify-content:flex-end;gap:7px}.seat .face{width:32px}}
+@media(orientation:portrait) and (max-width:400px){.seat{gap:6px;padding:6px 7px 7px 6px}.seat .face{width:36px}.seat b{font-size:16px}.seat .n{font-size:27px}}
+@media(orientation:portrait) and (max-width:350px){#seats{gap:6px}.seat b{font-size:15px;letter-spacing:-.02em}.seat .face{width:32px}.seat .n{font-size:24px}}</style>
 <style>.face image{transform-origin:50px 50px}.face.sad{filter:saturate(.45) brightness(.9)}.face.sad image{transform:rotate(-7deg)}.face.glad image{animation:cheer .5s ease-in-out 3}@keyframes cheer{50%{transform:translateY(-4px) scale(1.06)}}.avs small{display:block;font-size:13px;line-height:1.25;font-weight:600;color:inherit;opacity:1;margin:0}@media (prefers-reduced-motion:reduce){.face.glad image{animation:none}}</style>
 <script>{
 //ENGINE  Flip Away
@@ -445,7 +452,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.2 (Dec 28)';
+const VER='0.3 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);
