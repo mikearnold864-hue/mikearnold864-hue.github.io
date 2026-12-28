@@ -513,7 +513,7 @@ $('sbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
 const human=(g,p=g.turn)=>g.seats[p].id<=0,people=g=>[0,1,2,3].filter(p=>human(g,p)),over=g=>g.phase=='score';
 // whose cards are at the bottom: the person whose turn it is, or the last person who played
 const viewer=g=>human(g)&&!over(g)?g.turn:g.seen!=null&&human(g,g.seen)?g.seen:people(g)[0]??0,pkey=g=>g.moves+'.'+g.hist.length,mustPass=g=>duo()&&!over(g)&&human(g)&&g.ok!=pkey(g),veil=g=>duo()&&(over(g)||!human(g)||mustPass(g));
-let sel=[],busy=false;const ORD=c=>{const r=RK(c);return r==3?0:r==1?14:r==2?15:r==14?16:r},sorted=H=>H.slice().sort((a,b)=>ORD(a)-ORD(b)||SU(a)-SU(b)||a-b);
+let sel=[],busy=false;const ORD=c=>{const r=RK(c);return r==3?0:r==1?14:r==2?15:r==14?16:r},sorted=H=>H.slice().sort((a,b)=>ORD(b)-ORD(a)||SU(a)-SU(b)||a-b);/* HILO: hands always read high to low */
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1),cardsN=n=>n+(n==1?' card':' cards');
 function line(g,L=g.log){if(!L)return'';const w=nm(g.seats[L.p].id),me=w=='You',a=[];a.push(L.took?`took the pile, ${cardsN(L.took)}`:'');
   const r=[...new Set(L.laid.map(x=>x[0]))];if(r.length)a.push('laid down '+(r.length>4?`${r.length} kinds of cards`:list(r.map(x=>x==2?'wild cards':plural(x)))));if(L.foot)a.push(`picked up ${me?'your':'the'} foot`);if(L.disc>=0)a.push(`threw ${lbl(L.disc)}`);const b=a.filter(Boolean);return b.length?`${w} ${list(b)}.`+(L.books.length?` That finished ${L.books.length>1?L.books.length+' books':`a ${L.books[0][1]} book`}!`:''):''}
@@ -604,7 +604,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.2 (Dec 27)';
+const VER='0.3 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

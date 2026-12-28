@@ -823,7 +823,7 @@ function drawMid(G,cutting){const f=G.phase,M=$('mid'),H=$('hand'),me=!dealing&&
   $('bar').innerHTML=`<div class="dw"><small>${a}</small><b>${b||'&nbsp;'}</b></div><button class="hintb" id="bHint" ${thr||pl?'':'disabled'}>Hint</button>${btn}`;
   for(const e of $('bar').querySelectorAll('.dw small,.dw b'))fit(e,e.parentNode.clientWidth-14);for(const e of $('bar').querySelectorAll('.act'))fit(e,e.clientWidth-14);
   $('say').textContent=dealing?'':tip||(f=='throw'?`Throw two cards to ${to}`:logText(G)||'');$('say').style.visibility=$('say').textContent?'':'hidden';fit($('say'),$('say').parentNode.clientWidth-44)}
-const sortedR=h=>h.slice().sort((a,b)=>a%13-b%13||a-b);
+const sortedR=h=>h.slice().sort((a,b)=>b%13-a%13||a-b);/* HILO: hands always read high to low */
 // ---- counting the hands
 // one short line per score. Long hands are grouped, so the whole count shows without scrolling.
 const LN={Fifteen:'fifteens',Pair:'pairs'};
@@ -923,7 +923,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.6 (Dec 27)';
+const VER='0.7 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
