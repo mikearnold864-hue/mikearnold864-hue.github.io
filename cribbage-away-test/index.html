@@ -420,7 +420,7 @@ function simStep(G){const f=G.phase;if(f=='over')return true;
 // kings: hangs on to kings. greed: grabs points now. shy: avoids making pairs.
 const CAST=[null,
  {n:'Judy',b:'Sweet, with too many plates in the air',s:{safe:1.6,slip:.06}},
- {n:'Gary',b:'Loves mayonnaise and a good ’mater sandwich',s:{greed:1.2,slip:.12}},
+ {n:'Gary',b:'Loves the Lord, mayonnaise and ’mater sandwiches',s:{greed:1.2,slip:.12}},
  {n:'Ross',b:'Smart, witty gambler in flip-flops',s:{dream:.6}},
  {n:'Helga',b:'Fierce German. Loves games, hates to lose',s:{}},
  {n:'Harv',b:'World traveler and historian on a motorcycle',s:{greed:.3}},
@@ -875,7 +875,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.13 (Dec 28)';
+const VER='0.14 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom

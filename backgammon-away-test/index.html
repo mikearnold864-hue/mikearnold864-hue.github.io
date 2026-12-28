@@ -440,7 +440,7 @@ function simStep(G){const f=G.phase;if(f=='over')return true;if(f=='open')openRo
 // slip: how often they play without thinking. safe: fear of leaving a checker alone. hit: loves to hit. wall: loves a wall. stay: leaves the back two behind. bold, brave: takes chances. deep: thinks a roll further ahead.
 const CAST=[null,
  {n:'Judy',b:'Sweet, with too many plates in the air',s:{safe:1.2,slip:.05}},
- {n:'Gary',b:'Loves mayonnaise and a good ’mater sandwich',s:{hit:2,slip:.1}},
+ {n:'Gary',b:'Loves the Lord, mayonnaise and ’mater sandwiches',s:{hit:2,slip:.1}},
  {n:'Ross',b:'Smart, witty gambler in flip-flops',s:{bold:1,brave:1.5}},
  {n:'Helga',b:'Fierce German. Loves games, hates to lose',s:{hit:.6,deep:1}},
  {n:'Harv',b:'World traveler and historian on a motorcycle',s:{wall:1}},
@@ -1051,7 +1051,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.19 (Dec 28)';
+const VER='0.20 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
