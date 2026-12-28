@@ -204,7 +204,7 @@ function full(g,x){act(g,x.f,x.t);for(const k of x.x)if(g.must)take(g,k);while(g
 // ---- the players
 const CAST=[null,
  {n:'Judy',b:'Sweet, with too many plates in the air',s:{d:1,noise:14,w:[100,6,10,9,3]}},
- {n:'Jerry',b:'Loves the Lord, and tomato and mayo sandwiches',s:{d:0,noise:16,slip:.06,w:[100,30,24,1,2]}},
+ {n:'Gary',b:'Loves mayonnaise and a good ’mater sandwich',s:{d:0,noise:16,slip:.06,w:[100,30,24,1,2]}},
  {n:'Ross',b:'Smart, witty gambler in flip-flops',s:{d:2,noise:12}},
  {n:'Helga',b:'Fierce German. She grew up on this game',s:{d:4,noise:3,ms:300}},
  {n:'Harv',b:'World traveler and historian on a motorcycle',s:{d:1,noise:8,w:[100,6,10,14,4]}},
@@ -240,7 +240,7 @@ function nextSeason(L){Object.assign(L,{season:L.season+1,round:0,slot:newSlots(
 // hi: hello. big: you make a mill. mine: they make one. blk: you block theirs. jump: they are down to three stones. win / lose / tie: end of the game.
 const TALK=[null,
 {hi:['Hi, honey! Let me just set these down.'],big:['Oh no, there goes one of my plates!','I meant to block that! I got busy.'],mine:['Three in a row! And I was doing three other things!','One thing off my list!'],blk:['Oh! I was just getting to that.'],jump:['Three left. I can balance three!'],win:'That was fun! Now, what was I doing?',lose:'You did great! I’m so proud!',tie:'A tie! Even I couldn’t balance that better.'},
-{hi:['Good to see you, friend! Sandwich?'],big:['Lord, have mercy! Nice mill!','Well, bless your heart. That was good.'],mine:['Fresh flour! That’s tomorrow’s bread!','Praise the Lord and pass the mayo!'],blk:['Amen. I’d have blocked it too.'],jump:['Three left. I’ve got faith in all of them.'],win:'Good game! There’s a sandwich with your name on it.',lose:'You played a blessed game, friend.',tie:'A tie! We’ll split the sandwich.'},
+{hi:['Good to see you, friend! ’Mater sandwich?'],big:['Lord, have mercy! Nice mill!','Well, bless your heart. That was good.'],mine:['Fresh flour! That’s tomorrow’s bread!','Praise the Lord and pass the mayonnaise!'],blk:['Amen. I’d have blocked it too.'],jump:['Three left. I’ve got faith in all of them.'],win:'Good game! There’s a ’mater sandwich with your name on it.',lose:'You played a blessed game, friend.',tie:'A tie! We’ll split the sandwich.'},
 {hi:['Kick off your flip-flops. Let’s play.'],big:['Whoa. That one blew my towel away.','Smooth mill. Nice breeze, too.'],mine:['Feel that breeze, my friend?','I bet on that one. It paid.'],blk:['You read that wave just right.'],jump:['Three stones. I’ve surfed on less.'],win:'Good game. Next round’s on the beach.',lose:'You rode that one all the way in.',tie:'Even Steven. Let’s call it a sunset.'},
 {hi:['Guten Tag! In my house we call this Mühle.'],big:['Ach! A fine mill. I respect this.','Hmph! Who has been teaching you?'],mine:['Mühle! Oh, how I love to say that!','Ja! The mill, she turns!'],blk:['Nein! You saw it! Very good eyes.'],jump:['Three stones! Now I jump like a mountain goat!'],win:'Good fight! You made me work for it.',lose:'You win. I demand a rematch! Bravo.',tie:'A tie? Unacceptable! We play again, ja?'},
 {hi:['The Romans played this one, you know. Let’s go!'],big:['A turning point in history!','That mill’s as good as any in Holland!'],mine:['Full throttle!','I learned that one in a Viking village.'],blk:['Roadblock! Well played.'],jump:['Three left. I’ve crossed Europe with less.'],win:'Good ride! I’ll send you a postcard.',lose:'You beat me. I’ll tell them about it in Rome.',tie:'A tie! Historians will argue about this one.'},
@@ -498,7 +498,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.6 (Dec 28)';
+const VER='0.7 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

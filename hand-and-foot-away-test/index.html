@@ -248,7 +248,7 @@ function playOut(G,sty){let n=0;while(!G.over){if(G.phase=='score')deal(G);const
 // ---- the players
 const CAST=[null,
  {n:'Judy',b:'Sweet, with too many plates in the air',s:{slip:.04,wilds:0,pile:3}},
- {n:'Jerry',b:'Loves the Lord, and tomato and mayo sandwiches',s:{slip:.08,pile:1}},
+ {n:'Gary',b:'Loves mayonnaise and a good ’mater sandwich',s:{slip:.08,pile:1}},
  {n:'Ross',b:'Smart, witty gambler in flip-flops',s:{slip:.02,pile:2,wilds:.7}},
  {n:'Helga',b:'Fierce German. Loves games, hates to lose',s:{slip:.02,guard:.6}},
  {n:'Harv',b:'World traveler and historian on a motorcycle',s:{slip:.07}},
@@ -279,7 +279,7 @@ function nextSeason(L){Object.assign(L,{season:L.season+1,round:0,slot:newSlots(
 // book: they finish a book. pile: they take a big pile. foot: they reach their foot. out: they go out. pal: their partner (you) did well. you: you did well against them. blk: you block the pile. win, lose: end of the game
 const TALK=[null,
  {book:['A whole book! And I was doing three other things!','One thing off my list!'],pile:'Sure, I can carry all that!',foot:'My foot! I knew I left it somewhere.',out:'I’m out! I actually finished something!',pal:['You’re a lifesaver, partner!','Thank you, honey. One less plate!'],you:['Look at you, honey!','That was so good!'],blk:'Oh! I was reaching for that.',win:'We did it! Now, what was I doing?',lose:'You did great! I’m so proud!'},
- {book:['Praise the Lord! That’s a book!','That’s stacked like a good sandwich!'],pile:'Thank you, Lord, for this pile.',foot:'Best foot forward, friends!',out:'I’m out! Amen!',pal:['Bless you, partner!','Amen, partner!'],you:['Well done, friend!','That was a blessing to watch!'],blk:'Lord, give me patience.',win:'Good game! Sandwiches for everybody!',lose:'You played a blessed game, friends.'},
+ {book:['Praise the Lord! That’s a book!','That’s stacked like a ’mater sandwich!'],pile:'Thank you, Lord, for this pile.',foot:'Best foot forward, friends!',out:'I’m out! Amen!',pal:['Bless you, partner!','Amen, partner!'],you:['Well done, friend!','That was a blessing to watch!'],blk:'Lord, give me patience.',win:'Good game! ’Mater sandwiches for everybody!',lose:'You played a blessed game, friends.'},
  {book:['Tide’s in. Book’s done.','Smooth as low tide.'],pile:'Surf’s up. I’ll take the whole wave.',foot:'Sand between my toes. Foot time.',out:'Sun’s down. I’m out.',pal:['Partner, you’re a natural.','Nice ride!'],you:['Good wave. You caught it clean.','I’d have bet on you.'],blk:'Shark in the water. Nice throw.',win:'House pays the beach today. Good game.',lose:'You called my bluff. Drinks are on me.'},
  {book:['Wunderbar! A book!','Ja! Seven! Very good!'],pile:'All of it! Danke!',foot:'So! Now the foot. Now it is serious.',out:'Fertig! I am out!',pal:['Sehr gut, partner!','We are a machine!'],you:['Ach, that was good. Too good.','Hmph. Nicely done.'],blk:'Nein! Not a black three!',win:'Ha! We play again, ja?',lose:'You played well. I will practice.'},
  {book:['That one belongs in a library!','Seven! Like the hills of Rome!'],pile:'Load up the saddlebags!',foot:'Foot down on the gas!',out:'That’s the end of the road! I’m out!',pal:['Good riding, partner!','You read that map just right!'],you:['Now that’s historic!','I saw a play like that in Portugal once.'],blk:'Roadblock! I know a detour.',win:'Good ride, everybody! Postcards for all!',lose:'You beat us. I’ll tell them about it in Rome.'},
@@ -563,7 +563,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.8 (Dec 28)';
+const VER='0.9 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

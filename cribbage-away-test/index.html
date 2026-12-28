@@ -420,7 +420,7 @@ function simStep(G){const f=G.phase;if(f=='over')return true;
 // kings: hangs on to kings. greed: grabs points now. shy: avoids making pairs.
 const CAST=[null,
  {n:'Judy',b:'Sweet, with too many plates in the air',s:{safe:1.6,slip:.06}},
- {n:'Jerry',b:'Loves the Lord, and tomato and mayo sandwiches',s:{greed:1.2,slip:.12}},
+ {n:'Gary',b:'Loves mayonnaise and a good ’mater sandwich',s:{greed:1.2,slip:.12}},
  {n:'Ross',b:'Smart, witty gambler in flip-flops',s:{dream:.6}},
  {n:'Helga',b:'Fierce German. Loves games, hates to lose',s:{}},
  {n:'Harv',b:'World traveler and historian on a motorcycle',s:{greed:.3}},
@@ -437,7 +437,7 @@ const CAST=[null,
 // what they say over a big hand of theirs, a hand worth nothing, and a big hand of yours
 const TALK=[null,
  ['Oh my! And I was doing three other things!','Nineteen. I must have grabbed the wrong cards.','Look at you! I’m so proud!'],
- ['Praise the Lord! Look at that hand!','Nineteen. Well, I still have my sandwich.','Amen! That’s a fine hand!'],
+ ['Praise the Lord! Look at that hand!','Nineteen. Well, I still have my ’mater sandwich.','Amen! That’s a fine hand!'],
  ['The tide always comes in, my friend.','Nineteen. Wiped out.','Nice wave. Mine’s coming.'],
  ['Wunderbar! Now we are playing!','Nineteen?! This is not possible.','Hmph. Enjoy it. It will not last.'],
  ['An English poet invented this game, you know. He’d be proud.','Nineteen. Wrong turn somewhere near Belgium.','Now that one belongs in a museum!'],
@@ -875,7 +875,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.12 (Dec 28)';
+const VER='0.13 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
