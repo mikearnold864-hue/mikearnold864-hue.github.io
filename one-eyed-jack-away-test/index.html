@@ -216,7 +216,10 @@ function newGame(R,seats,first=rnd(seats.length),look='sections'){
   const d=[];for(let i=0;i<104;i++)d.push(i%52);if(R.corners=='joker')d.push(JOKER,JOKER,JOKER,JOKER);
   const G={lay:LAY,look,board:LAYOUTS[look][2](),R:{...R},seats,deck:shuffle(d),disc:[],hands:seats.map(()=>[]),chip:Array(100).fill(-1),runs:[],turn:first,first,win:-1,over:false,swapped:false,passes:0,moves:0,jk:seats.map(()=>0),dr:seats.map(()=>0),log:null};
   G.need=needOf(R,teamsOf(G));for(let i=0;i<handOf(R,seats.length);i++)for(let p=0;p<seats.length;p++)take(G,(first+p)%seats.length);return G}
-function take(G,p){if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[]}if(!G.deck.length)return;const c=G.deck.pop();G.hands[p].push(c);G.dr[p]++;if(jack(c))G.jk[p]++}
+/* HILO: hands always read high to low */
+// jacks first (two-eyed, then one-eyed), then each suit from ace down
+const hiLo=(a,b)=>jack(b)-jack(a)||(jack(a)?b-a:(a/13|0)-(b/13|0)||(b%13||13)-(a%13||13));
+function take(G,p){if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[]}if(!G.deck.length)return;const c=G.deck.pop();G.hands[p].push(c);G.hands[p].sort(hiLo);G.dr[p]++;if(jack(c))G.jk[p]++}
 const free=(G,k)=>G.R.corners=='free'&&isCorner(k);
 const locked=(G,k)=>G.R.lock&&G.runs.some(r=>r.c.includes(k));
 const spots=(G,c,t)=>{
@@ -625,7 +628,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.5 (Dec 28)';
+const VER='0.6 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

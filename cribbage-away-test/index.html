@@ -824,7 +824,7 @@ function drawMid(G,cutting){const f=G.phase,M=$('mid'),H=$('hand'),me=!dealing&&
   $('bar').innerHTML=`<div class="dw"><small>${a}</small><b>${b||'&nbsp;'}</b></div><button class="hintb" id="bHint" ${thr||pl?'':'disabled'}>Hint</button>${btn}`;
   for(const e of $('bar').querySelectorAll('.dw small,.dw b'))fit(e,e.parentNode.clientWidth-14);for(const e of $('bar').querySelectorAll('.act'))fit(e,e.clientWidth-14);
   $('say').textContent=dealing?'':tip||(f=='throw'?`Throw two cards to ${to}`:logText(G)||'');$('say').style.visibility=$('say').textContent?'':'hidden';fit($('say'),$('say').parentNode.clientWidth-44)}
-const sortedR=h=>h.slice().sort((a,b)=>a%13-b%13||a-b);
+const sortedR=h=>h.slice().sort((a,b)=>b%13-a%13||a-b);/* HILO: hands always read high to low */
 // ---- counting the hands
 // one short line per score. Long hands are grouped, so the whole count shows without scrolling.
 const LN={Fifteen:'fifteens',Pair:'pairs'};
