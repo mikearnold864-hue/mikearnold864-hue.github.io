@@ -448,7 +448,7 @@ const TALK=[null,
  ['Patience, kid. Patience.','Nineteen. Even I get one now and then.','You kept the right cards. Good.'],
  ['Good. Counted. Next hand.','Nineteen. Moving on!','Nice. Peg it. Let’s go!'],
  ['Well, butter my biscuit! Is that good?','Nineteen! That’s a lot, right?','Whoa there, partner!'],
- ['I had that counted before you cut the deck.','Nineteen. It’s the detail nobody can score.','Beautifully played. I checked it twice.'],
+ ['I had that counted before the cut.','Nineteen. It’s the detail nobody can score.','Beautifully played. I checked it twice.'],
  ['Hey, hey! Shake hands with a big hand!','Nineteen! Happens to every good neighbor.','Look at that! Let me shake your hand!'],
  ['Did I do that right? I did!','Nineteen. Wait, is that zero?','How did you do that?']];
 function tablesFor(L,r){const o=[...Array(15).keys()].map(i=>(i+r)%15),t=[[15,o[0]]];for(let i=1;i<8;i++)t.push([o[i],o[15-i]]);return t.map(x=>x.map(y=>L.slot[y]))}
@@ -875,7 +875,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.15 (Dec 28)';
+const VER='0.16 (Dec 28)';
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
