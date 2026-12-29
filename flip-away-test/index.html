@@ -129,7 +129,10 @@ button{font:600 17px Outfit,system-ui,sans-serif;color:inherit;background:transp
 <section id="me" class="sheet" hidden><header><div class="in"><div><h1>Play as</h1></div><button class="home" data-go="title">Main menu</button></div></header><div class="in"><h2 id="meh"></h2><div class="avs" id="mavs"></div><button class="big go" id="bMeOk">Done</button></div></section>
 <section id="themes" class="sheet" hidden><header><div class="in"><div><h1>Themes</h1></div><button class="home" data-go="back">Back</button></div></header><div class="in" id="tbody"></div></section>
 <section id="setup" class="sheet" hidden><header><div class="in"><div><h1 id="sth">New game</h1></div><button class="home" data-go="title">Main menu</button></div></header><div class="in" id="stbody"></div></section>
+<section id="net" class="sheet" hidden><header><div class="in"><div><h1>2 players</h1></div><button class="home" data-go="title">Main menu</button></div></header><div class="in" id="netb"></div></section>
 <section id="play" hidden><div id="col"><div class="top" id="top"></div><div id="seats"></div><div id="tug" aria-hidden="true"><i></i></div><div id="talk" aria-live="polite"></div><div id="mid"><div id="frame"><div id="rail">TrixOn Games</div><div class="bd" id="board"></div><div id="pop"></div></div></div><div id="say" aria-live="polite"></div><div id="bar"></div></div><div id="cover" hidden></div><div id="panel"></div></section>
+<style id="netcss">#ntoast{position:fixed;z-index:12;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 58px);display:grid;justify-items:center;pointer-events:none}#ntoast span{background:#231C6B;color:#fff;border-radius:22px;padding:10px 20px;font:600 18px/1.25 Outfit,system-ui,sans-serif;box-shadow:0 6px 20px #0008,inset 0 0 0 2px #3FE0C5;max-width:86vw;text-align:center}#nstat{position:fixed;z-index:8;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 6px);width:max-content;background:#1B1206;color:#fff;border-radius:14px;padding:5px 14px;font:600 14px/1.2 Outfit,system-ui,sans-serif;pointer-events:none;max-width:46vw;text-align:center}#nstat:empty{display:none}.ncode{font-size:46px;font-weight:800;letter-spacing:.16em;text-align:center;padding:10px 0 10px .16em;border-radius:16px;background:#fff;color:#231C6B;box-shadow:inset 0 0 0 2px #0002;-webkit-user-select:text;user-select:text}.nerr{background:#8d1420;color:#fff;border-radius:12px;padding:10px 14px;margin:0;font-weight:600}.nwait{text-align:center;font-weight:600}#netb .fld,#netb label{margin:0}#netb label.note{text-align:left}#netb .sg,#netb .cp{margin:0}#netb .next{margin-bottom:18px}.over.nt .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style>
+<div id="ntoast" aria-live="polite"></div><div id="nstat" aria-live="polite"></div>
 <style id="fit">/* names and scores always get their own room */
 @media(orientation:landscape) and (min-width:560px){#col{max-width:1400px;grid-template-columns:minmax(0,min(calc(100vh - 16px),calc(100% - 296px))) minmax(0,1fr);grid-template-columns:minmax(0,min(calc(100dvh - 16px),calc(100% - 296px))) minmax(0,1fr)}#top .pill{white-space:nowrap}}@media(orientation:landscape) and (min-width:560px) and (max-width:700px){#top{gap:6px}#top .pill{padding-left:11px;padding-right:11px;font-size:14px}#top b{font-size:14px}}
 .seat .n{flex:none}.seat .face{flex:none}.seat b{overflow-wrap:break-word}
@@ -280,8 +283,8 @@ function face(i,mood){return FACE[i]?PIC(FACE[i],mood):ME?avatar(ME,mood):'<svg 
 
 
 //FACESEND
-const $=i=>document.getElementById(i),SCREENS=['title','rules','name','league','settings','how','crew','me','setup','themes'],KEY='flipaway1';
-let A={screen:'title',R:{...DEF},mode:'q',slots:{q:null,l:null},L:null,name:'',name2:'',me:0,me2:0,theme:'copper',paint:0,banter:2,level:1,speed:1,dots:true,peek:false,sound:true,motion:true,two:false,opp:0,odd:0},ret='title',timer,ticks=[],view='',ghost=-1,tip='',talk=null,busy=false,anim=null,lesson=-1,LG=null;
+const $=i=>document.getElementById(i),SCREENS=['title','rules','name','league','settings','how','crew','me','setup','themes','net'],KEY='flipaway1';
+let A={screen:'title',R:{...DEF},mode:'q',slots:{q:null,l:null,n:null},net:null,L:null,name:'',name2:'',me:0,me2:0,theme:'copper',paint:0,banter:2,level:1,speed:1,dots:true,peek:false,sound:true,motion:true,two:false,opp:0,odd:0},ret='title',timer,ticks=[],view='',ghost=-1,tip='',talk=null,busy=false,anim=null,lesson=-1,LG=null;
 const G=()=>lesson>=0?LG:A.slots[A.mode];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),plus=n=>(n>0?'+':'')+String(n).replace('-','−');
 // ---- saving, with a second copy of the standings in case the main save is ever damaged
@@ -291,12 +294,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden||!last)retu
 addEventListener('pointerdown',()=>{if(A.L&&!/Firefox/.test(navigator.userAgent))navigator.storage?.persist?.().catch(()=>{})},{once:true});
 // ---- names and faces. id 0 is you, -1 is the second person on this device
 const badge=(a,b)=>`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="${a}"/><path d="M50 0a50 50 0 0 1 0 100z" fill="${b}"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="5"/></svg>`;
-const pic=(id,mood)=>id>0?face(id,mood):id?AV[A.me2]?avatar(A.me2,mood):badge('#1f7f8b','#0d3f47'):AV[A.me]?avatar(A.me,mood):badge('#c8682a','#8a3f12');
-const duo=()=>G()?.seats.some(s=>s.id<0),full1=id=>id>0?CAST[id].n:id?A.name2||'Player 2':A.name||'Player 1';
+const pic=(id,mood)=>id<-1?AV[A.net?.opp?.av]?avatar(A.net.opp.av,mood):badge('#1f7f8b','#0d3f47'):id>0?face(id,mood):id?AV[A.me2]?avatar(A.me2,mood):badge('#1f7f8b','#0d3f47'):AV[A.me]?avatar(A.me,mood):badge('#c8682a','#8a3f12');
+const duo=()=>G()?.seats.some(s=>s.id==-1),full1=id=>id<-1?foe():id>0?CAST[id].n:id?A.name2||'Player 2':A.name||'Player 1';
 const nm=id=>id>0?CAST[id].sn||CAST[id].n:!id&&!duo()?'You':full1(id),you=id=>!id&&!duo();
 const alive=g=>!!g&&!(g.over&&g.done);
 // ---- discs. paint decides which color the first seat gets
-const ink=p=>(p^A.paint)?'L':'D',disc=(p,x='',st='')=>`<span class="disc ${ink(p)} ${x}"${st?` style="${st}"`:''}></span>`;
+const PT=()=>net()&&lesson<0?A.net.paint^A.net.me:A.paint,ink=p=>(p^PT())?'L':'D',disc=(p,x='',st='')=>`<span class="disc ${ink(p)} ${x}"${st?` style="${st}"`:''}></span>`;
 const PAD=x=>`<svg class="lk ${x}" viewBox="0 0 20 22" aria-hidden="true"><path d="M5 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#5a3a00" stroke-width="3"/><rect x="2" y="9" width="16" height="12" rx="3" fill="#ffd76a" stroke="#5a3a00" stroke-width="1.500"/></svg>`;
 // ---- sound
 const Sound={ctx:null,wake(){try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume()}catch(e){}},
@@ -311,8 +314,8 @@ const moves=()=>A.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches
 // ---- moving between screens
 const halt=()=>{clearTimeout(timer);ticks.forEach(clearTimeout);ticks=[]};
 function show(s){halt();A.screen=s;for(const x of SCREENS)$(x).hidden=x!=s;$('play').hidden=s!='play';scrollTo(0,0);
-  ({title:drawTitle,league:drawLeague,settings:drawSettings,crew:drawCrew,how:()=>drawHow(),rules:drawRules,setup:drawSetup,themes:drawThemes,me:drawMe,name:()=>{avs($('navs'),0);$('who').value=A.name;$('bJoin').disabled=!A.name}}[s]||(()=>{}))();
-  if(s=='play'){ghost=-1;tip='';anim=null;go()}else{lesson=-1;save()}}
+  ({title:drawTitle,league:drawLeague,settings:drawSettings,crew:drawCrew,how:()=>drawHow(),rules:drawRules,setup:drawSetup,themes:drawThemes,net:()=>drawNet(),me:drawMe,name:()=>{avs($('navs'),0);$('who').value=A.name;$('bJoin').disabled=!A.name}}[s]||(()=>{}))();
+  if(s=='play'){looks();ghost=-1;tip='';anim=null;go()}else{lesson=-1;save()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;Sound.play('tap');show(b.dataset.go=='back'?ret:b.dataset.go)});
 // title art: the game's own rule, played for real. A disc trapped between two of the other color is tossed up, turns over and over, and lands matching them
 const ART=()=>`<svg viewBox="-8 0 336 168" role="img" aria-label="A disc flipping in the air and landing as the other color"><g></g><g></g><g></g></svg>`;
@@ -330,7 +333,7 @@ function start(){talk=null;view='';A.odd=1-A.odd;if(A.mode=='l')A.slots.l=Object
   const g=A.slots[A.mode],o=g.seats[1].id;if(o>0&&A.banter)talk={id:o,t:TALK[o].hi[0],n:0};show('play')}
 function league(){if(!A.L)return show('name');A.mode='l';if(A.L.champ!=null)return show('league');alive(A.slots.l)?show('play'):start()}
 $('bPlay').onclick=()=>{Sound.play('tap');A.L?league():show('name')};
-$('bOne').onclick=()=>{Sound.play('tap');A.two=false;show('setup')};$('bTwo').onclick=()=>{Sound.play('tap');A.two=true;show('setup')};
+$('bOne').onclick=()=>{Sound.play('tap');A.two=false;show('setup')};$('bTwo').onclick=()=>{Sound.play('tap');A.two=true;show(TABLE?'net':'setup')};
 $('bStand').onclick=()=>show(A.L?'league':'name');for(const[b,s]of[['bRules','rules'],['bHow','how'],['bCrew','crew'],['bThemes','themes'],['bSet','settings']])$(b).onclick=()=>{Sound.play('tap');ret='title';warn='';show(s)};
 // ---- choosing a character to play as
 let meFor=0,meBack='title';const avs=(box,w)=>{box.innerHTML=AV.map((v,i)=>v?`<button type="button" data-av="${i}" aria-label="${v[1]}: ${v[2]}" aria-pressed="${(w?A.me2:A.me)==i}">${avatar(i)}<small>${v[2]}</small></button>`:'').join('');box.onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;A[w?'me2':'me']=+b.dataset.av;Sound.play('tap');save();avs(box,w);box.querySelector(`[data-av="${b.dataset.av}"]`).focus({preventScroll:true})}};
@@ -353,7 +356,7 @@ $('stbody').oninput=e=>{if(e.target.id=='n1')A.name=e.target.value.trim();if(e.t
 const THEMES={copper:['Navy and copper','Copper','Cream'],lagoon:['Lagoon and coral','Coral','Cream'],sand:['Sand and sea','Blue','White'],brick:['Brick','Black','Cream']};
 function drawThemes(){$('tbody').innerHTML=`<div class="ths">${Object.entries(THEMES).map(([k,[n]])=>`<button data-th="${k}" aria-pressed="${A.theme==k}"><span class="thp ${k}"><span class="bd">${'.LDLDLDD.'.split('').map(c=>`<span class="sq">${c=='.'?'':`<span class="disc ${c}"></span>`}</span>`).join('')}</span></span>${n}</button>`).join('')}</div><h2>Your disc color</h2>${colorPick()}<button class="big go" data-go="back">Done</button>`}
 $('tbody').onclick=e=>{const b=e.target.closest('[data-th],[data-c]');if(!b)return;if(b.dataset.th)A.theme=b.dataset.th;else A.paint=+b.dataset.c;Sound.play('disc');looks();save();const y=scrollY;drawThemes();scrollTo(0,y)};
-const looks=()=>{const c=document.body.classList;for(const k in THEMES)c.toggle(k,A.theme==k);c.toggle('still',!A.motion);const r=getComputedStyle(document.body);document.querySelector('meta[name=theme-color]').content=r.getPropertyValue('--bg').trim();document.documentElement.style.background=r.getPropertyValue('--bg');$('play').style.setProperty('--b0',`var(--${A.paint?'l':'d'})`);$('play').style.setProperty('--b1',`var(--${A.paint?'d':'l'})`)};
+const looks=()=>{const c=document.body.classList;for(const k in THEMES)c.toggle(k,A.theme==k);c.toggle('still',!A.motion);const r=getComputedStyle(document.body);document.querySelector('meta[name=theme-color]').content=r.getPropertyValue('--bg').trim();document.documentElement.style.background=r.getPropertyValue('--bg');$('play').style.setProperty('--b0',`var(--${PT()?'l':'d'})`);$('play').style.setProperty('--b1',`var(--${PT()?'d':'l'})`)};
 // ---- house rules
 const RULE=[['match','Match length',[[1,'Single game'],[3,'2 out of 3'],[5,'3 out of 5']],'A tie counts for nobody. In a longer match, you just play another.'],['size','Board size',[[6,'6 by 6'],[8,'8 by 8'],[10,'10 by 10']],'8 by 8 is standard. 6 by 6 is a quick game.'],['win','Who wins',[['most','Most discs'],['few','Fewest discs']],'Fewest discs turns the whole game upside down.'],['first','Who goes first',[['turns','Take turns'],['loser','Loser goes first']],'Loser goes first applies inside a longer match.'],['head','Head start',[[0,'None'],[1,'1'],[2,'2'],[3,'3'],[4,'4']],'How many corners the newer player gets for free. Never used in season games, or when the fewest discs wins.'],['headTo','Who gets the head start',[[0,'You, or player 1'],[1,'The other player']]]];
 function drawRules(){$('rbody').innerHTML=RULE.map(r=>ruleSeg(r[0])).join('')+`<p class="note">Changes start with your next game. They never touch your standings. Only Reset season clears those.</p><div class="stack"><button class="big go" data-go="back">Done</button><button class="big" id="bDef">Standard rules</button></div>`}
@@ -407,7 +410,7 @@ $('sbody').oninput=e=>{if(e.target.id=='nm'&&e.target.value.trim()){A.name=e.tar
 $('sbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.id=='bMe1')return pickMe(0,'settings');if(!d.g&&!d.s&&!d.w)return;const y=scrollY;if(d.g)setSeg(b);if(d.s){A[d.s]=!A[d.s];looks()}Sound.play('tap');
   if(d.w=='yes'){if(warn=='all')A.L=newLeague();else{if(A.L.champ==null)A.L.season--;nextSeason(A.L)}A.slots.l=null;warn='';tab='season';return show('league')}if(d.w)warn=d.w=='no'?'':d.w;save();drawSettings();scrollTo(0,y);if(d.w&&warn)$('warn').scrollIntoView({block:'nearest'})};
 // ---- the table
-const human=(g,p=g.turn)=>g.seats[p].id<=0,wait=ms=>ms*[1.6,1,.5][A.speed],STEP=()=>wait(85);
+const human=(g,p=g.turn)=>g.seats[p].id==0||g.seats[p].id==-1,wait=ms=>ms*[1.6,1,.5][A.speed],STEP=()=>wait(85);
 const sqName=(g,k)=>{const N=g.R.size;return`row ${(k/N|0)+1}, column ${k%N+1}`};
 function size(g){const m=$('mid'),N=g.R.size,c=Math.floor(Math.min((m.clientWidth-20-2*N-2)/N,(m.clientHeight-46-2*N-2)/N,76));$('board').style.cssText=`grid-template-columns:repeat(${N},${c}px);grid-auto-rows:${c}px;--cw:${c}px`}
 const line=g=>{const L=g.log;if(!L)return'';return`${nm(g.seats[L.p].id)} flipped ${L.f.length}${L.corner?' and took a corner':''}.`};
@@ -421,9 +424,9 @@ function draw(){const g=G();if(!g)return;const p=g.turn,my=human(g)&&!g.over&&!b
     const x=v?j>=0?disc(2-v,'old',`animation-delay:${d}ms`)+disc(v-1,'nu',`animation-delay:${d+140}ms`):disc(v-1,now?'drop':''):ghost==k?disc(p):'';
     return`<button class="sq ${o&&(A.dots||g.teach)&&ghost!=k?'can':''} ${L&&L.k==k?'last':''} ${lk?'lock':''} ${wf.includes(k)?'will':''} ${ghost==k?'pick':''}" data-k="${k}" aria-label="${sqName(g,k)}${v?', '+(you(g.seats[v-1].id)?'yours':esc(nm(g.seats[v-1].id))+'’s'):o?', you can play here':', empty'}${lk?', locked corner':''}">${x}${lk?PAD(now?'new':''):''}</button>`}).join('');
   if(mv)L.f.forEach((_,j)=>ticks.push(setTimeout(()=>{L.p?(c++,a--):(a++,c--);nums(a,c);Sound.play('flip',j)},120+j*st+140)));
-  $('say').innerHTML='<div>'+(tip||(g.over?g.teach?'':line(g):my?(L&&!g.teach?line(g)+' ':'')+(g.done?'':duo()?`${esc(nm(g.seats[p].id))}’s turn.`:'Your turn.'):g.skip!=null||busy||g.teach?line(g):`${line(g)} ${esc(nm(g.seats[p].id))} is thinking...`))+'</div>';
+  $('say').innerHTML='<div>'+(tip||(g.over?g.teach?'':line(g):my?(L&&!g.teach?line(g)+' ':'')+(g.done?'':duo()?`${esc(nm(g.seats[p].id))}’s turn.`:'Your turn.'):g.skip!=null||busy||g.teach?line(g):g.net?`${line(g)} ${esc(foe())}’s turn.`:`${line(g)} ${esc(nm(g.seats[p].id))} is thinking...`))+'</div>';
   const un=!g.season&&!g.teach&&g.hist.length&&!busy&&g.skip==null&&!g.over&&human(g);
-  $('bar').innerHTML=g.teach?g.done&&!busy?`<button class="go" data-b="next">${lesson<LES.length-1?'Next':'Start a real game'}</button>`:'':ghost>=0?`<button data-b="undoGhost">Pick another</button><button class="go" data-b="ok">Flip ${wf.length}</button>`:view=='board'?`<button class="go" data-b="back">Back to the result</button>`:`${g.season?'':`<button data-b="undo" ${un?'':'disabled'}>Undo</button>`}<button data-b="hint" ${my?'':'disabled'}>Hint</button>`;
+  $('bar').innerHTML=g.teach?g.done&&!busy?`<button class="go" data-b="next">${lesson<LES.length-1?'Next':'Start a real game'}</button>`:'':ghost>=0?`<button data-b="undoGhost">Pick another</button><button class="go" data-b="ok">Flip ${wf.length}</button>`:view=='board'?`<button class="go" data-b="back">Back to the result</button>`:g.net?'<button data-n="say">Say something</button>':`${g.season?'':`<button data-b="undo" ${un?'':'disabled'}>Undo</button>`}<button data-b="hint" ${my?'':'disabled'}>Hint</button>`;
   size(g);panel(g);anim=null}
 const pop=(t,s,ok)=>{$('pop').innerHTML=t?`<div role="alert"><b>${t}</b>${s}${ok?'<button class="big go" data-b="skipok">OK</button>':''}</div>`:''};
 // at the end of a game turned sideways, the result sits in its own column and never on the board
@@ -431,17 +434,17 @@ function dock(){const P=$('panel'),on=P.classList.contains('lowp'),b=$('bar'),C=
   const r=b.getBoundingClientRect(),O=$('play').getBoundingClientRect(),t=$('top').getBoundingClientRect();for(const[k,v]of[['--dl',r.left-O.left],['--dw',r.width],['--db',Math.max(8,O.bottom-r.bottom)],['--dh',O.height-(t.bottom-O.top)-Math.max(8,O.bottom-r.bottom)-6]])P.style.setProperty(k,v+'px');P.classList.add('dock')}
 addEventListener('resize',()=>setTimeout(dock,60));
 function panel(g){let h='',low=false;const F=()=>`<div class="fin">${g.seats.map((s,q)=>`<div>${disc(q)}${esc(nm(s.id))}<b>${tally(g)[q]}</b></div>`).join('')}</div>`;
-  if(view=='pause')h=`<h2>Paused</h2><button class="big go" data-b="resume">Resume</button><button class="big" data-b="quit?">${g.season?'Give up this game':'Start over'}</button><button class="big" data-b="menu">Exit game</button><div class="two"><button class="big" data-b="how">How to play</button><button class="big" data-b="rules">House rules</button></div><div class="two"><button class="big" data-b="sound">Sound: ${A.sound?'on':'off'}</button><button class="big" data-b="talk">Table talk: ${['off','a little','plenty'][A.banter]}</button></div><div class="two"><button class="big" data-b="themes">Themes</button><button class="big" data-b="me">Play as</button></div><a class="fam" href="/"><img src="/trixon-icon.png" alt="" width="42" height="42"><span>More TrixOn family games</span></a>`;
+  if(view=='pause')h=`<h2>Paused</h2><button class="big go" data-b="resume">Resume</button><button class="big" ${g.net?'data-n="leave"':'data-b="quit?"'}>${g.net?'Leave this game':g.season?'Give up this game':'Start over'}</button><button class="big" data-b="menu">Exit game</button><div class="two"><button class="big" data-b="how">How to play</button><button class="big" data-b="rules">House rules</button></div><div class="two"><button class="big" data-b="sound">Sound: ${A.sound?'on':'off'}</button><button class="big" data-b="talk">Table talk: ${['off','a little','plenty'][A.banter]}</button></div><div class="two"><button class="big" data-b="themes">Themes</button><button class="big" data-b="me">Play as</button></div><a class="fam" href="/"><img src="/trixon-icon.png" alt="" width="42" height="42"><span>More TrixOn family games</span></a>`;
   else if(view=='quit?')h=g.season?`<h2>Give up this game?</h2><p>It counts as a loss in your season.</p><button class="big go" data-b="resume">Keep playing</button><button class="big" data-b="quit">Give up</button>`:`<h2>Start over?</h2><p>The board goes back to the beginning${g.R.match>1?', and so does the match':''}.</p><button class="big go" data-b="resume">Keep playing</button><button class="big" data-b="again">Start over</button>`;
   else if(g.over&&view=='end'){low=true;const w=g.win<0?null:g.seats[g.win],b=g.seats.find(s=>s.id>0),q=b&&A.banter?TALK[b.id][!w?'tie':w.id>0?'win':'lose']:'',need=needOf(g.R),mt=need>1&&g.done,sc=need>1?`<p>${g.done?`${you(w.id)?'You take':esc(nm(w.id))+' takes'} the match, ${Math.max(...g.score)} to ${Math.min(...g.score)}.`:`Games won: ${g.seats.map((s,i)=>`${esc(nm(s.id))} ${g.score[i]}`).join(', ')}.`}</p>`:'';
-    h=`<div class="ph">${pic(w?w.id:q?b.id:0,w?'glad':'')}<div><h2>${!w?'It’s a tie!':you(w.id)?mt?'You win the match!':'You win!':esc(nm(w.id))+(mt?' wins the match':' wins')}</h2>${q&&(!w||w==b)?`<q>${q}</q>`:''}</div></div>${q&&w&&w!=b?`<div class="qt">${pic(b.id)}<q>${q}</q></div>`:''}${F()}${sc}${!w&&!g.done?'<p>A tie counts for nobody, so play another one.</p>':''}<button class="big go" data-b="${!g.done?'more':g.season?'stand':'again'}">${!g.done?'Next game':g.season?'See the standings':'Play again'}</button><button class="big" data-b="board">See the board</button>`}
+    h=`<div class="ph">${pic(w?w.id:q?b.id:0,w?'glad':'')}<div><h2>${!w?'It’s a tie!':you(w.id)?mt?'You win the match!':'You win!':esc(nm(w.id))+(mt?' wins the match':' wins')}</h2>${q&&(!w||w==b)?`<q>${q}</q>`:''}</div></div>${q&&w&&w!=b?`<div class="qt">${pic(b.id)}<q>${q}</q></div>`:''}${F()}${sc}${!w&&!g.done?'<p>A tie counts for nobody, so play another one.</p>':''}${g.net?nextBtn(g.done):`<button class="big go" data-b="${!g.done?'more':g.season?'stand':'again'}">${!g.done?'Next game':g.season?'See the standings':'Play again'}</button>`}<button class="big" data-b="board">See the board</button>`}
   $('panel').innerHTML=h;$('panel').className=low?'lowp':'';$('play').classList.toggle('ended',!!low);dock();$('cover').hidden=!h||low}
 function styleFor(g){const s=CAST[g.seats[g.turn].id].s;return g.season||A.level==1?s:A.level?TOUGH:{slip:1}}
-function go(){halt();const g=G();if(!g||A.screen!='play')return;busy=false;pop();save();
+function go(){halt();const g=G();if(!g||A.screen!='play')return;busy=false;pop();save();if(net())setTimeout(pump,0);
   if(g.teach)return draw();
   if(g.over){if(!g.told)return ending(g);if(!view)view='end';return draw()}
-  if(g.skip!=null){const s=g.seats[g.skip],me=human(g,g.skip),w=esc(nm(s.id));busy=true;draw();if(view)return;Sound.play('skip');pop(you(s.id)?'No move for you':`No move for ${w}`,you(s.id)?`You can’t trap anything, so ${esc(nm(g.seats[g.turn].id))} goes again.`:`${w} can’t trap anything, so ${you(g.seats[g.turn].id)?'you go':esc(nm(g.seats[g.turn].id))+' goes'} again.`,me);if(!me)timer=setTimeout(()=>{g.skip=null;go()},wait(2300));return}
-  draw();if(view||human(g))return;
+  if(g.skip!=null){const s=g.seats[g.skip],me=human(g,g.skip),w=esc(nm(s.id));busy=true;draw();if(view)return;Sound.play('skip');pop(you(s.id)?'No move for you':`No move for ${w}`,you(s.id)?`You can’t trap anything, so ${esc(nm(g.seats[g.turn].id))} goes again.`:`${w} can’t trap anything, so ${you(g.seats[g.turn].id)?'you go':esc(nm(g.seats[g.turn].id))+' goes'} again.`,me);if(!me||g.net)timer=setTimeout(()=>{g.skip=null;go()},wait(g.net?2800:2300));return}
+  draw();if(view||human(g)||g.net)return;
   timer=setTimeout(()=>{play(g,think(g,styleFor(g)));after(g)},wait(talk&&g.log&&talk.n==g.log.n?1700:850))}
 // everything that follows a move: the wave of flips, the call-out, banter, then the next turn
 function after(g){halt();const L=g.log,mo=moves(),n=L.f.length,big=n>=8;ghost=-1;tip='';busy=true;anim=mo?'move':null;pop();
@@ -450,11 +453,11 @@ function after(g){halt();const L=g.log,mo=moves(),n=L.f.length,big=n>=8;ghost=-1
   const fresh=talk&&talk.n==L.n&&!g.teach;$('talk').className='';save();draw();Sound.play('disc');if(!mo)Sound.play('flip',0);if(L.corner)ticks.push(setTimeout(()=>Sound.play('lock'),320));if(fresh)requestAnimationFrame(()=>$('talk').className='new');
   const end=mo?120+n*STEP()+330:250;if(big&&!g.teach){ticks.push(setTimeout(()=>{Sound.play('big');pop('Big flip!',`${n} discs at once`)},end));timer=setTimeout(go,end+wait(1350))}else timer=setTimeout(go,end)}
 // the final count: discs line up from both ends and are counted together
-function ending(g){busy=true;draw();const fin=()=>{g.told=true;const w=g.win>=0&&(duo()||!g.win);if(g.seats[1].id>0&&A.F&&!g.tl){g.tl=true;A.F.g++;if(!g.win)A.F.w++}if(g.season&&g.done)record();view='end';busy=false;save();draw();Sound.play(w?'win':g.win<0?'big':'lose');if(w)confetti()};
+function ending(g){busy=true;draw();const fin=()=>{g.told=true;const w=g.win>=0&&(duo()||!g.win);if(g.net)setTimeout(pump,0);if(g.seats[1].id>0&&A.F&&!g.tl){g.tl=true;A.F.g++;if(!g.win)A.F.w++}if(g.season&&g.done)record();view='end';busy=false;save();draw();Sound.play(w?'win':g.win<0?'big':'lose');if(w)confetti()};
   if(!moves()){timer=setTimeout(fin,wait(1200));return}
   timer=setTimeout(()=>{const[a,c]=tally(g),N=g.b.length,q=[...$('board').children],m=Math.max(a,c),st=Math.min(60,2200/m);$('say').innerHTML='<div>Let’s count them up...</div>';q.forEach(x=>{x.className='sq';x.innerHTML=''});nums(0,0);
     for(let i=0;i<m;i++)ticks.push(setTimeout(()=>{if(i<a)q[i].innerHTML=disc(0,'drop');if(i<c)q[N-1-i].innerHTML=disc(1,'drop');nums(Math.min(a,i+1),Math.min(c,i+1));Sound.play('count',i)},300+i*st));timer=setTimeout(fin,300+m*st+wait(900))},wait(1300))}
-function move(k){const g=G(),was=[g.b.slice(),g.turn,g.log];if(!play(g,k))return;if(!g.teach){g.hist.push(was);if(g.hist.length>80)g.hist.shift()}else{g.done=true;g.over=false;g.skip=null;g.turn=0;talk={id:14,t:LES[lesson].end,n:g.n}}after(g)}
+function move(k){const g=G(),was=[g.b.slice(),g.turn,g.log];if(!play(g,k))return;if(!g.teach){if(!g.net)g.hist.push(was);if(g.hist.length>80)g.hist.shift()}else{g.done=true;g.over=false;g.skip=null;g.turn=0;talk={id:14,t:LES[lesson].end,n:g.n}}if(g.net)told2({t:'move',k});after(g)}
 $('board').onclick=e=>{const b=e.target.closest('[data-k]'),g=G();if(!b||!g||view||busy||g.over||g.done||g.skip!=null||!human(g))return;const k=+b.dataset.k,f=flips(g.b,k,g.turn+1);tip='';
   if(!f.length){ghost=-1;tip=g.b[k]?isCorner(g.b,k)?'That corner is taken for good.':'There’s already a disc there.':'That square doesn’t trap anything.'+(A.dots||g.teach?' Try one with a dot.':'');Sound.play('tap');return draw()}
   if(g.teach){const T=LES[lesson];if(T.ok!=null&&k!=T.ok){tip=T.no||'Look for the other dot.';return draw()}}
@@ -470,14 +473,105 @@ $('play').addEventListener('click',e=>{const b=e.target.closest('[data-b]'),g=G(
   if(v=='lskip')return lesson<LES.length-1?teach(lesson+1):(lesson=-1,talk=null,ret='title',show('how'));if(v=='next'){if(lesson<LES.length-1)return teach(lesson+1);lesson=-1;talk=null;A.two=false;show('setup')}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&A.screen=='play'&&lesson<0&&!G()?.over){halt();view=view?'':'pause';view?(busy=false,anim=null,pop(),draw()):go()}});
 addEventListener('resize',()=>{if(A.screen=='play'&&G())size(G())});
+// ---- this game's side of online play. Each player sees themselves as seat 0, so seats are swapped for whoever joined.
+const ONLINE_TABLE=''; // the online table's address. Empty: playing on two devices stays hidden
+const ON={game:'flip',title:'Flip Away',R:()=>A.R,paint:()=>A.paint,picker:()=>`<b>Your color</b>${colorPick()}`,rules:()=>`${opt('match')}, ${opt('size')} board, ${opt('win').toLowerCase()} wins.`,
+ here(){A.two=true;show('setup')},use(){lesson=-1;A.mode='n';talk=null;view='';tip=''},clear(){if(A.mode=='n')A.mode='q';view='';talk=null},
+ idle:()=>A.screen=='play'&&net()&&lesson<0&&!busy&&ghost<0,redraw(){if(G())draw()},
+ swap(g){const x=v=>v?3-v:0,y=p=>p<0?p:1-p;return{...g,b:g.b.map(x),turn:1-g.turn,first:1-g.first,win:y(g.win),score:[g.score[1],g.score[0]],sum:[g.sum[1],g.sum[0]],log:g.log&&{...g.log,p:1-g.log.p}}},
+ adopt(g){A.slots.n={...g,net:true,seats:[{id:0},{id:-2}],hist:[],skip:null,told:g.over};if(net()){view='';ghost=-1;tip=''}},
+ apply(a){const g=G();if(a.t=='move'&&play(g,a.k))after(g);else redial()}};
+$('netb').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;A.paint=+b.dataset.c;looks();Sound.play('tap');save();drawNet()});
+//ONLINE  Two people, each on their own device. This block is the same in every TrixOn game: the source is online-table/client.js.
+// ON (just above) is the game's side of it. A.net remembers the game being played, so it survives closing the app.
+const TABLE=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'ws://localhost:8787':ONLINE_TABLE;
+const SAY=['Hello!','Nice move!','Ouch!','Well played!','Thinking...','One minute, please','Good game!','Ha!'];
+const NW={ws:null,up:false,on:[true,true],ready:[false,false],q:[],asked:false,fresh:false,tries:0,timer:0,err:'',join:'',busy:false,gone:'',hold:false};
+const net=()=>A.mode=='n'&&!!A.net,foe=()=>A.net?.opp?.name||'your friend',foeIn=()=>!!A.net?.opp,myTurnAsk=()=>NW.asked;
+const tx=o=>{if(NW.ws?.readyState==1)NW.ws.send(JSON.stringify(o))};
+function dial(path,hello){hang();const ws=NW.ws=new WebSocket(TABLE+path);NW.fresh=true;const slow=setTimeout(()=>{if(ws.readyState==0)ws.close()},9000);
+  ws.onopen=()=>{clearTimeout(slow);if(ws==NW.ws)tx(hello)};
+  ws.onmessage=e=>{if(ws!=NW.ws)return;NW.heard=Date.now();if(e.data!='pong')hear(JSON.parse(e.data))};
+  ws.onclose=e=>{clearTimeout(slow);if(ws!=NW.ws)return;NW.ws=null;NW.up=false;NW.asked=false;clearTimeout(NW.timer);
+    if(e.code==4000){NW.hold=true;return meta()}
+    if(e.code==4001){if(A.net&&!NW.busy)NW.gone='This game has ended.';NW.busy=false;return meta()}
+    if(!A.net||NW.busy){NW.busy=false;NW.err||='Can’t reach the online table. Check your internet and try again.';return meta()}
+    NW.timer=setTimeout(redial,Math.min(15000,1000*2**NW.tries++));meta()}}
+const hang=()=>{clearTimeout(NW.timer);const w=NW.ws;NW.ws=null;NW.up=false;try{w?.close(1000)}catch(e){}};
+function redial(){if(TABLE&&A.net&&!NW.gone&&!NW.ws&&!document.hidden){NW.hold=false;dial('/room/'+A.net.code,{t:'join',game:ON.game,tok:A.net.tok})}}
+// phones close the line when the game is put away, so check it on the way back in
+function pulse(){if(document.hidden||!TABLE||!A.net||NW.hold)return;if(!NW.ws)return redial();if(NW.ws.readyState!=1)return;const at=Date.now(),ws=NW.ws;ws.send('ping');setTimeout(()=>{if(ws==NW.ws&&(NW.heard||0)<at){NW.tries=0;NW.ws=null;NW.up=false;try{ws.close()}catch(e){}redial();meta()}},5000)}
+setInterval(pulse,25000);document.addEventListener('visibilitychange',()=>{NW.tries=0;if(NW.hold&&!document.hidden){NW.hold=false}pulse()});addEventListener('online',()=>{NW.tries=0;clearTimeout(NW.timer);pulse()});
+function hear(m){const w=A.net;
+  if(m.t=='no'){NW.err={gone:'No game has that code. Check the letters with your friend.',full:'That game already has two players.',game:'That code is for a different TrixOn game.'}[m.why]||'That didn’t work. Please try again.';return}
+  if(m.t=='seat'){NW.busy=false;NW.err='';NW.up=true;NW.tries=0;if(!w||w.tok!=m.tok){A.net={code:m.code,tok:m.tok,me:m.you,n:-1,no:0,pend:[]};NW.q=[];NW.gone='';NW.join=''}return}
+  if(m.t=='say'){const t=SAY[m.i];if(t&&w){toast(`<b>${esc(foe())}:</b> ${t}`,'say');Sound.play('tap')}return}
+  if(m.t!='state'||!w)return;NW.on=m.on;NW.ready=m.ready;w.tally=m.tally;w.paint=m.paint;const o=m.players[1-w.me],was=foeIn();if(o)w.opp=o;
+  if(m.left>=0&&m.left!=w.me&&!NW.gone)NW.gone=`${foe()} left the game. It doesn’t count for or against anyone.`;
+  if(!o){NW.fresh=false;save();return meta()}
+  w.pend=w.pend.filter(p=>p.n>m.n);
+  if(NW.fresh||!was){NW.fresh=false;NW.asked=false;if(w.n<0){adopt(m);A.mode!='n'&&ON.use();if(!/^(play)$/.test(A.screen)||!was)show('play')}
+    else if(m.no!=w.no||m.n!=w.n&&!(w.pend.length&&w.pend[0].n==m.n+1))adopt(m);else{for(const p of w.pend)tx({t:'move',...p});if(net()&&ON.idle())go()}}
+  else if(m.bad)adopt(m);
+  else if(m.n>w.n||m.no!=w.no)NW.q.push(m);
+  save();pump();meta()}
+// take the table's word for everything
+function adopt(m){const w=A.net;Object.assign(w,{n:m.n,no:m.no,pend:[]});NW.asked=false;NW.q=[];ON.adopt(w.me?ON.swap(m.g):m.g);save();if(net()&&A.screen=='play')go()}
+// show what the other player did, one thing at a time, in order
+function pump(){if(!net()||A.screen!='play')return;const w=A.net;while(NW.q.length&&ON.idle()){const m=NW.q.shift();if(m.no==w.no&&m.n<=w.n)continue;if(m.no==w.no&&m.n==w.n+1&&m.op){w.n=m.n;NW.asked=false;ON.apply(m.op,m.op.s==w.me);save()}else adopt(m)}}
+// tell the table what we just did here
+const told2=a=>{if(!net())return;const p={n:++A.net.n,a};A.net.pend.push(p);tx({t:'move',...p});save()};
+// ask the table to do something only it may do, such as roll the dice
+function ask(a){if(NW.asked||NW.gone)return;if(!NW.up)return toast('Reconnecting. Try again in a moment.');NW.asked=true;tx({t:'move',n:A.net.n+1,a})}
+function leaveNet(){tx({t:'leave'});setTimeout(hang,300);dropNet()}
+function dropNet(){A.net=null;A.slots.n=null;NW.gone='';NW.q=[];NW.on=[true,true];document.querySelector('.over.nt')?.remove();ON.clear();save();show('net')}
+// ---- the little line that says how the connection is, and what your friend says
+let toastT;function toast(h,k=''){$('ntoast').innerHTML=`<span class="${k}">${h}</span>`;clearTimeout(toastT);toastT=setTimeout(()=>{$('ntoast').innerHTML='';meta()},k?4200:3000)}
+function meta(){if(A.screen=='net')drawNet();const P=net()&&A.screen=='play',e=$('nstat');
+  const t=!P||NW.gone?'':NW.hold?'This game is open in another window. Come back to this one to play here.':!NW.up?'Reconnecting...':!NW.on[1-A.net.me]?`${foe()} is away. The game will wait.`:'';if(e.textContent!=t)e.textContent=t;
+  if(P&&ON.idle())ON.redraw();
+  if(P&&NW.gone&&!document.querySelector('.over.nt'))popup(`<h2>Game over</h2><p>${esc(NW.gone)}</p><button class="big go" data-n="drop">OK</button>`)}
+const popup=h=>{document.querySelector('.over.nt')?.remove();const o=document.createElement('div');o.className='over nt';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML=`<div>${h}</div>`;document.body.append(o);o.querySelector('button').focus({preventScroll:true})};
+// the button under a result: both players have to be ready
+const nextBtn=match=>{const me=NW.ready[A.net.me],o=NW.ready[1-A.net.me],t=A.net.tally||[0,0],a=t[A.net.me],b=t[1-A.net.me];return`${match&&a+b>1?`<p>Tonight: you ${a}, ${esc(foe())} ${b}.</p>`.replace('Tonight','So far'):''}<button class="big go" data-n="ready" ${me?'disabled':''}>${me?`Waiting for ${esc(foe())}`:o?`${esc(foe())} is ready. ${match?'Play again':'Next game'}`:match?'Play again':'Next game'}</button>`};
+// ---- the 2 players page
+const link=()=>`${location.origin}${location.pathname}#join=${A.net.code}`;
+function drawNet(){const w=A.net,b=$('netb');if(document.activeElement?.closest?.('#netb')&&/INPUT/.test(document.activeElement.tagName)&&!NW.busy&&!NW.err&&b.innerHTML)return;let h='';const err=NW.err?`<p class="nerr" role="alert">${NW.err}</p>`:'',nameF=`<label class="note" for="nn">Your name</label><input class="fld" id="nn" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name" value="${esc(A.name)}">`;
+  if(NW.busy)h='<p class="nwait">Setting up the table...</p>';
+  else if(w&&foeIn()&&!NW.join)h=NW.gone?`<div class="next"><h2>Game over</h2><p>${esc(NW.gone)}</p><button class="big go" data-n="drop">OK</button></div>`:`<div class="next"><h2>You and ${esc(foe())}</h2><p>${NW.up?NW.on[1-w.me]?`${esc(foe())} is here.`:`${esc(foe())} is away. The game will wait.`:'Connecting...'}</p><button class="big go" data-n="play">Continue the game</button><button class="big" data-n="leave">Leave this game</button></div>`;
+  else if(w&&!NW.join)h=`<div class="next"><h2>Invite your friend</h2><p>Send the invite, or read them this code:</p><div class="ncode" aria-label="${w.code.split('').join(' ')}">${w.code}</div><button class="big go" data-n="share">Send the invite</button><p class="nwait">${NW.up?'Waiting for your friend. The game starts by itself when they join.':'Connecting...'}</p><button class="big" data-n="leave">Cancel this game</button></div>`;
+  else if(NW.join)h=`<div class="next"><h2>You’re invited to play!</h2><p>Game code <b>${esc(NW.join)}</b></p>${w?`<p>Joining ends your game with ${esc(foe())}.</p>`:''}${nameF}${err}<button class="big go" data-n="joinlink">Join the game</button><button class="big" data-n="nojoin">Not now</button></div>`;
+  else h=`<div class="next"><h2>Each on your own device</h2><p>Play from anywhere. Both of you need the internet.</p>${nameF}${ON.picker()}<p class="note" style="margin:0">${ON.rules()}</p>${err}<button class="big go" data-n="new">Invite a friend</button><button class="big" data-n="rules">Change house rules</button><h2 style="margin-top:12px">Have a code?</h2><input class="fld" id="nc" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 letters or numbers" aria-label="Game code"><button class="big" data-n="join">Join a game</button></div>`;
+  if(!NW.join)h+=`<div class="next"><h2>Sharing one device</h2><p>Sit together and take turns. No internet needed.</p><button class="big" data-n="here">Play on this device</button></div>`;b.innerHTML=h}
+function begin(path,hello){if(A.net){const o=NW.ws;tx({t:'leave'});A.net=null;A.slots.n=null}ON.clear();NW.err='';NW.gone='';NW.hold=false;NW.busy=true;NW.q=[];save();document.activeElement?.blur?.();drawNet();setTimeout(()=>dial(path,hello),60)}
+document.addEventListener('input',e=>{if(e.target.id=='nn'){A.name=e.target.value.trim();save()}if(e.target.id=='nc')e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled||b.closest('.seg'))return;const v=b.dataset.n;if(v.length<2)return;Sound.play('tap');
+  const named=()=>{if(A.name)return true;NW.err='Type your name first, so your friend knows it’s you.';document.activeElement?.blur?.();drawNet();NW.err='';$('nn').focus();return false},who={name:A.name,av:A.me||0};
+  if(v=='here')return ON.here();if(v=='rules'){ret='net';return show('rules')}
+  if(v=='new'&&named())return begin('/new',{t:'open',game:ON.game,R:ON.R(),paint:ON.paint(),...who});
+  if(v=='join'){const c=$('nc').value.trim();if(!/^[A-Z0-9]{5}$/.test(c)){NW.err='A game code has 5 letters or numbers.';drawNet();NW.err='';return}if(!named())return;return begin('/room/'+c,{t:'join',game:ON.game,...who})}
+  if(v=='joinlink'&&named()){const c=NW.join;NW.join='';return begin('/room/'+c,{t:'join',game:ON.game,...who})}
+  if(v=='nojoin'){NW.join='';return show('title')}
+  if(v=='play'){ON.use();show('play');return pump()}
+  if(v=='share'){const text=`Play ${ON.title} with me! Tap the link, or open the game and type the code ${A.net.code}.`;try{if(navigator.share)await navigator.share({title:ON.title,text,url:link()});else{await navigator.clipboard.writeText(text+' '+link());toast('Copied. Paste it in a message.')}}catch(x){if(x.name!='AbortError')toast('Read your friend the code instead: '+A.net.code)}return}
+  if(v=='leave')return A.net&&!foeIn()?leaveNet():popup(`<h2>Leave this game?</h2><p>The game with ${esc(foe())} ends. It doesn’t count for or against anyone.</p><p>Want to finish later? Choose Exit game instead. It will wait for a week.</p><button class="big go" data-n="shut">Keep playing</button><button class="big" data-n="leave2">Leave the game</button>`);
+  if(v=='leave2')return leaveNet();if(v=='drop'){hang();return dropNet()}if(v=='shut')return b.closest('.over').remove();
+  if(v=='ready'){if(!NW.up)return toast('Reconnecting. Try again in a moment.');tx({t:'ready',no:A.net.no});NW.ready[A.net.me]=true;return ON.redraw()}
+  if(v=='say')return popup(`<h2>Say something</h2><div class="two">${SAY.map((t,i)=>`<button class="big" data-n="say${i}">${t}</button>`).join('')}</div><button class="big go" data-n="shut">Close</button>`);
+  if(/^say\d$/.test(v)){tx({t:'say',i:+v[3]});b.closest('.over').remove();toast(`<b>You:</b> ${SAY[+v[3]]}`,'say')}});
+// opening an invite link, and picking up where we left off
+function startNet(){if(!TABLE)return;const m=location.hash.match(/^#join=([A-Za-z0-9]{5})$/);if(m){history.replaceState(null,'',location.pathname+location.search);const c=m[1].toUpperCase();if(A.net?.code!=c){NW.join=c;show('net')}else if(foeIn()){ON.use();show('play')}else show('net')}
+  if(A.net){A.net.pend??=[];redial()}}
+addEventListener('hashchange',()=>{if(/^#join=/.test(location.hash))startNet()});
+//ONLINEEND
 function confetti(){if(!moves())return;const P=$('play'),r=getComputedStyle(document.body),c=['--d','--l','--gold','--mark'].map(x=>r.getPropertyValue(x));for(let i=0;i<48;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;border-radius:50%;height:14px;width:14px;background:${c[i%4]}`;P.append(e);e.animate([{transform:'none'},{transform:`translate(${Math.random()*120-60}px,${P.clientHeight+60}px) rotateX(${Math.random()*1400}deg) rotateY(${Math.random()*900}deg)`}],{duration:1800+Math.random()*1600,delay:Math.random()*500,easing:'ease-in',fill:'both'}).onfinish=()=>e.remove()}}
 function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(d?.R)A={...A,...d,R:{...DEF,...d.R},slots:{q:null,l:null,...d.slots}};if(!THEMES[A.theme])A.theme='copper';if(!goodL(A.L))try{const b=JSON.parse(localStorage.getItem(KEY+'book'));if(goodL(b?.L)){A.L=b.L;A.name=A.name||b.name}else A.L=null}catch(e){A.L=null}
-  lesson=-1;looks();view='';show(A.screen=='play'&&G()?'play':A.screen=='league'&&A.L?'league':'title')}
+  if(d?.R)A={...A,...d,R:{...DEF,...d.R},slots:{q:null,l:null,n:null,...d.slots}};if(!THEMES[A.theme])A.theme='copper';if(!goodL(A.L))try{const b=JSON.parse(localStorage.getItem(KEY+'book'));if(goodL(b?.L)){A.L=b.L;A.name=A.name||b.name}else A.L=null}catch(e){A.L=null}
+  lesson=-1;looks();view='';show(A.screen=='play'&&G()?'play':A.screen=='league'&&A.L?'league':'title');startNet()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.13 (Dec 28)';window.TXVER=VER;
+const VER='0.14 (Dec 28)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);
