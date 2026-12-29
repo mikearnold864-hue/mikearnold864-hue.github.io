@@ -2,6 +2,8 @@
 // index.html stays the real game; never edit old.html by hand. Run after any game changes:  cd tools/old-devices && npm i && node build.cjs
 const fs=require('fs'),path=require('path'),es=require('esbuild'),pc=require('postcss'),sharp=require('sharp'),ROOT=path.join(__dirname,'../..');
 const T=['safari11','chrome61'],SNIP='<script>/* older browsers get old.html */if((![].at||!window.structuredClone)&&!/old\.html/.test(location.pathname))location.replace("old.html"+location.search+location.hash)</script>';
+// small corrections for one game, only in its older-device copy
+const EXTRA={'mail-away-test':'#stamps svg{flex:0 1 auto;width:21px;height:26px}'};
 const only=process.argv.slice(2),AR={},CQ={};
 const js=(c,n,mod)=>{const r=es.transformSync(c,{target:T,minifyWhitespace:true,charset:'utf8',legalComments:'inline',supported:{'dynamic-import':true,'import-meta':true},loader:'js',...(mod?{format:'esm'}:{})});r.warnings.forEach(w=>console.log('  note',n,w.text,w.location&&w.location.line));return r.code};
 // :is(a,b) written out in full
@@ -35,6 +37,6 @@ function css(c,D){const root=pc.parse(es.transformSync(c,{loader:'css',target:T,
   o=o.replace(/<script((?![^>]*\bsrc=)[^>]*)>([\s\S]*?)<\/script>/g,(m,a,c)=>/json/.test(a)?m:`<script${a}>${js(c,g,/module/.test(a)).replace(/<\/script/g,'<\\/script')}</script>`);
   o=ref(o).replace('<!--OLD-->',()=>`<script>OLD_AR=${JSON.stringify(D.ar)};OLD_CQ=${JSON.stringify([...new Set(D.cq)])}</script><script src="/old/old.js"></script>`);
   // old.js comes first of all; the looks are adjusted again once they have all been read
-  const i=o.lastIndexOf('</style>');const h=o.search(/<\/head>/i);const at=i>0&&(h<0||i<h||1)?i+8:h;o=o.slice(0,at)+'<script>oldCss()</script>'+o.slice(at);
+  const i=o.lastIndexOf('</style>');const h=o.search(/<\/head>/i);const at=i>0&&(h<0||i<h||1)?i+8:h;o=o.slice(0,at)+(EXTRA[g]?`<style>${EXTRA[g]}</style>`:'')+'<script>oldCss()</script>'+o.slice(at);
   fs.writeFileSync(path.join(dir,'old.html'),o)}
 })().catch(e=>{console.error(e);process.exit(1)});
