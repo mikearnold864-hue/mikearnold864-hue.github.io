@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const C='follow-the-steps',F=['./','outfit.woff2','three.min.js','people.js','world.js','app.js','script.json','manifest.webmanifest','icon-192.png','icon-180.png'];
+const C='follow-the-steps',F=['./','outfit.woff2','three.min.js','people.js','world.js','app.js','script.json','people.json','animals.json','first.jpg','kid0.jpg','kid1.jpg','kid2.jpg','kid3.jpg','manifest.webmanifest','icon-192.png','icon-180.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(clients.claim()));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;
