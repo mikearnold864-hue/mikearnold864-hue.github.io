@@ -27,7 +27,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#bFb'))return;
     const text=`${g} feedback\n\n${t}\n\n${from}\n${TESTING&&me?me+'\n':''}Test version ${VER}, screen ${innerWidth}x${innerHeight}${installed?', Home Screen':''}`;
     const b=q('#fbs'),n=q('.note');
     if(!b.dataset.share){b.disabled=true;b.textContent='Sending...';
-      try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:AbortSignal.timeout(12000),
+      try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:(c=>(setTimeout(()=>c.abort(),12000),c.signal))(new AbortController()),
           body:JSON.stringify({access_key:'42bf55eb-8761-4476-b26d-33bee88d3f88',subject:`${g} feedback from ${name||'an anonymous player'}`,from_name:g,...(name?{name}:{}),...(mail?{email:mail}:{}),message:text})}),d=await r.json();
         if(!r.ok||!d.success)throw 0;
         q('div').innerHTML=`<h2>Thank you${name?', '+esc2(name):''}!</h2><p>Your feedback was sent.${mail?' If you asked a question, we’ll write back to '+esc2(mail)+'.':''}</p><button class="b go full">Done</button>`;q('button').onclick=()=>o.remove();q('button').focus();return}
