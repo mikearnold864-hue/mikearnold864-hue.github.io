@@ -337,7 +337,7 @@ function blow(dt) { let t = WB[cur], d = 1; const s2 = since(4, 2); if (cur === 
 
 /* Walking, camera */
 let from = -5, to = -5, t0 = 0, dur = 1, moving = false, done = null, title = true, shot = null, focus = false, crowdT = null; const standX = i => SX(i) + (S[i].stand === undefined ? -3.7 : S[i].stand);
-function go(i, cb, jump) { cur = i; shot = null; focus = false; pose = -1; from = walker.g.position.x; to = standX(i); walker.g.position.z = 2.6; if (jump || reduce) { walker.g.position.x = to; aim(true); if (cb) setTimeout(cb, 60); return; } dur = clamp(Math.abs(to - from) / 6.4, 1.4, 4.4); t0 = now; moving = true; done = cb; }
+function go(i, cb, jump) { cur = i; shot = null; focus = false; pose = -1; from = walker.g.position.x; to = standX(i); walker.g.position.z = 2.6; if (jump || reduce) { moving = false; done = null; walker.walk = 0; walker.g.position.x = to; aim(true); if (cb) setTimeout(cb, 60); return; } dur = clamp(Math.abs(to - from) / 6.4, 1.4, 4.4); t0 = now; moving = true; done = cb; }
 const C = { x: 0, y: 1.3, z: -1, w: 4, a: 0, e: .35 }, wide = i => [[.1, 1.35, -1.9, 3.7, 0, .7], [.6, 1.5, -2, 3.7, 0, .7], [.8, 1.8, -3.2, 4.1, 0, .8], [.2, 1.8, -2.6, 3.9, 0, .7], [-7.6, 2, -1.4, 4, 0, .8], [2.6, 1.6, -2, 4, 0, .7]][i];
 let WW = 0, HH = 0, inset = [0, 0, 0]; function size() { WW = view.clientWidth; HH = view.clientHeight; if (!R || !WW || !HH) return; R.setPixelRatio(Math.min(devicePixelRatio || 1, TIER[tier][0])); R.setSize(WW, HH); fit(); } const fit = () => { cam.aspect = WW / HH; cam.setViewOffset(WW, HH, inset[0] / 2, (inset[1] - inset[2]) / 2, WW, HH); cam.updateProjectionMatrix(); };
 function aim(jump, dt = 0) {
