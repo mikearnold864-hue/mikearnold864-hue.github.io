@@ -147,6 +147,10 @@ footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:8px 10px 
 <script src="three.min.js"></script>
 <script src="scene.js"></script>
 <script src="music.js"></script>
+<style>/* the stamp panel stays in its own space and shrinks before it reaches the next card */
+#info{max-width:100%}#stamps svg{flex:0 1 23px;min-width:0;height:auto}
+@media(orientation:portrait) and (max-width:374px){#bagrow{gap:16px;padding-left:10px;padding-right:8px;grid-template-columns:78px auto 1fr}#bag{width:78px}#info{padding:7px 6px}#info small,#score{font-size:12px}}
+@media(orientation:landscape) and (max-height:560px){#waste{height:var(--ch)}#bagrow{align-items:center}#stamps svg{flex-basis:17px}}</style>
 <script>{
 const $=i=>document.getElementById(i),R=n=>Math.random()*n|0,shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=R(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -196,7 +200,7 @@ function chat(f,k,chance=1){if(!A.chat||tut)return;if(Math.random()>chance*(A.ch
 const LV=[{n:'Short route',g:4,sz:[3,4],deal:[2,3,4,4]},{n:'Regular route',g:6,sz:[4,5],deal:[3,4,5,6]},{n:'Tough route',g:8,sz:[4,6],deal:[4,5,6,7]},{n:'Practice round'}];
 const FIVE=5,face=f=>'<img src="faces/'+f+'.webp" alt="">',copy=o=>JSON.parse(JSON.stringify(o));
 let S,lv=1,past=[],sel=null,busy=false,hintN=0;
-const VER='0.9 (Dec 28)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
+const VER='0.10 (Dec 29)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
 const GL=!!window.Post&&Post.init($('gl'));document.body.classList.toggle('gl',GL);$(GL?'scene':'gl').remove();
 
 // ---------- the rules, shared by the player and the game's own route checker
@@ -239,15 +243,17 @@ function deal(){const L=LV[lv];for(let tries=0;;tries++){
 const G=i=>T[S.topics[i]],size=w=>{const l=Math.max(...w.split(' ').map(x=>x.length));return l>9?13:l>8?14:l>6?16:19};
 function card(c,cov){return c.up?`<div class="cd${c.tag?' tag':''}${cov?' cov':''}" data-id="${c.id}" role="button" tabindex="0" aria-label="${c.tag?'Topic card: ':''}${c.w}"><span style="font-size:${c.tag?Math.min(15,size(c.w)):size(c.w)}px"><span style="display:block;height:auto;background:none">${c.w}${c.tag&&!cov?`<small>0 of ${S.need[c.g]}</small>`:''}</span></span></div>`:`<div class="cd dn" data-id="${c.id}"></div>`}
 const STAMP='<svg viewBox="0 0 40 48"><path d="M2 2h36v44H2z" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-dasharray="0 5" stroke-linecap="round"/><path d="M6 6h28v36H6z" fill="#4aa3e6"/><path d="M6 32q9-6 16-1t12-2v13H6z" fill="#5cb257"/><path d="M9 26l17-9q5-2 5 0t-3 4l-5 3v9l-3 1-3-8-5 2-1 3h-2v-5z" fill="#d8303f"/></svg>';
-const chh=()=>innerHeight>=960&&innerWidth>=760?150:innerHeight>=800?96:innerHeight>=700?84:62;
+const wide=()=>innerWidth>innerHeight&&innerHeight<=560;
+// In landscape on a phone the cards grow to fill the columns, as long as the next card still fits above the buttons.
+const chh=()=>wide()?Math.round(Math.max(62,Math.min(112,($('cols').clientHeight-26)*.34,(($('cols').clientWidth-51)/4)*1.1,document.querySelector('footer').offsetTop-$('bagrow').offsetTop-34))):innerHeight>=960&&innerWidth>=760?150:innerHeight>=800?96:innerHeight>=700?84:62;
 function paint(){
  $('rt').textContent=LV[S.lv].n;if($('stamps').children.length!==FIVE)$('stamps').innerHTML=STAMP.repeat(FIVE);[...$('stamps').children].forEach((e,i)=>e.classList.toggle('x',i>=S.stamps));$('stamps').setAttribute('aria-label',S.stamps+' stamps left');
  $('boxes').innerHTML=S.boxes.map((b,i)=>b?`<button class="bx" data-to="b${i}"><div class="in">${face(G(b.g).f)}<strong>${G(b.g).t}</strong><em>${b.have} of ${S.need[b.g]}</em></div><i class="flag"></i></button>`:`<button class="bx empty" data-to="b${i}"><div class="in">Put a gold topic card here</div><i class="flag"></i></button>`).join('');
  $('bag').innerHTML=S.bag.length?'Mailbag<br>'+S.bag.length:S.waste.length?'Refill<br>bag':'Empty';
  $('waste').innerHTML=S.waste.slice(-2).map(c=>card(c)).join('');
  $('score').textContent='A miss costs 1';$('mv').textContent=tut?'':`${S.left} ${S.left===1?'topic':'topics'} to go · ${S.moves} ${S.moves===1?'move':'moves'}`;seen();$('play').style.setProperty('--cw',(($('cols').clientWidth-51)/4)+'px');
- const CH=chh(),ds=CH>120?24:CH>62?17:11,H=$('cols').clientHeight-10;
- $('cols').innerHTML=S.cols.map((c,i)=>{const up=c.filter(x=>x.up).length,dn=c.length-up,st=Math.max(18,Math.min(CH>120?58:CH>90?42:CH>62?38:30,(H-CH-dn*ds)/Math.max(1,up-1)));let y=0;
+ const CH=chh(),W=wide(),H=$('cols').clientHeight-(W?28:10);W?$('play').style.setProperty('--ch',CH+'px','important'):$('play').style.removeProperty('--ch');
+ $('cols').innerHTML=S.cols.map((c,i)=>{const up=c.filter(x=>x.up).length,dn=c.length-up,ds=W?Math.max(8,Math.min(24,(H-CH-(up-1)*24)/Math.max(1,dn))):CH>120?24:CH>62?17:11,st=Math.max(18,Math.min(CH>120?58:CH>90?42:CH>62?38:30,(H-CH-dn*ds)/Math.max(1,up-1)));let y=0;
   return `<div class="col" data-to="c${i}">`+c.map((x,k)=>card(x,k<c.length-1).replace('<div ',`<div style="top:${(y+=k?(c[k-1].up?st:ds):0,y)}px" `)).join('')+'</div>'}).join('');
  mark();coach();if(!tut)stash();$('undo').disabled=!past.length;$('undo').style.opacity=past.length?1:.55}
 function where(id){if(S.waste.length&&top(S.waste).id===id)return{from:'w',n:1};
@@ -403,7 +409,7 @@ $('cont').onclick=resume;
 function home(){busy=false;tut=0;$('coach').hidden=true;$('play').hidden=true;$('title').hidden=false;$('talk').classList.remove('on');offer();if(GL){Post.release();hero()}}
 function hero(){Post.title(box4($('hero')))}
 offer();document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>start(+b.dataset.play));
-$('talk').classList.remove('on');addEventListener('resize',()=>{if(!$('play').hidden)paint();else if(GL)hero()});document.fonts.load('800 40px Outfit').catch(()=>{}).then(()=>{if(GL&&!$('title').hidden)hero()});
+$('talk').classList.remove('on');{let was='',q=0;const again=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{if($('play').hidden)return;const k=['boxes','bagrow','bag','cols'].map(i=>{const e=$(i);return[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight]}).join();if(k===was)return;if(document.querySelector('.cd.drag')||busy)return void setTimeout(again,300);was=k;paint()})};if(window.ResizeObserver){const o=new ResizeObserver(again);['play','boxes','bagrow','bag','cols'].forEach(i=>o.observe($(i)))}addEventListener('orientationchange',()=>setTimeout(again,350))}addEventListener('resize',()=>{if(!$('play').hidden)paint();else if(GL)hero()});document.fonts.load('800 40px Outfit').catch(()=>{}).then(()=>{if(GL&&!$('title').hidden)hero()});
 const h=window.claude?.hot;h?.snapshot?.(()=>S&&!tut&&S.lv<3&&!$('play').hidden?{S,first,lv}:{});const boot=d=>{if(d?.S){S=d.S;first=d.first;lv=d.lv;$('title').hidden=true;$('play').hidden=false;paint()}};h?.ready?h.ready(boot):boot(h?.data);
 //FEEDBACK  Same form in every TrixOn game. TESTING true: we ask who is writing. Set it to false at launch: players choose to stay anonymous or ask for a reply.
 const TESTING=true,WHO='trixon-feedback';

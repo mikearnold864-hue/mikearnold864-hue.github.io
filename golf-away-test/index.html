@@ -102,7 +102,8 @@ button{font:600 17px Outfit,system-ui,sans-serif;color:inherit;background:transp
 .over textarea{width:100%;height:104px;border:2px solid var(--i);border-radius:14px;padding:12px;font:500 17px Outfit,sans-serif;color:var(--i);background:#fff;resize:none;-webkit-user-select:text;user-select:text}#fbme{display:grid;gap:6px}#fbme label{font-weight:700;font-size:16px}#fbme label span{font-weight:500}#fbme input{width:100%;height:48px;border:2px solid var(--i);border-radius:14px;padding:0 14px;font:500 17px Outfit,sans-serif;color:var(--i);background:#fff;-webkit-user-select:text;user-select:text}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 .still *{animation:none!important}@media(max-height:690px){#col{gap:4px}#talk{min-height:38px}#talk .face{width:34px}#say{min-height:36px;font-size:16px}#bar button{height:42px;min-height:0}}
 @media(display-mode:standalone){html,body{height:100vh}}html.app,html.app body{height:var(--full)}html.app{--st:calc(env(safe-area-inset-top,0px) + 14px)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style></head><body>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style><style>/* small phones upright: the other player's score stays clear of their cards */
+@media(orientation:portrait) and (max-width:350px){#opps.n1 .sh .face{width:36px}#opps.n1 .sh span{white-space:normal}#opps.n1 .gs{flex:none}#top .pill{white-space:nowrap;font-size:14px;padding:0 10px}}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="round"><circle cx="50" cy="50" r="50"/></clipPath><defs>
 <linearGradient id="pap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef8"/><stop offset=".55" stop-color="#fcf5e3"/><stop offset="1" stop-color="#f1e3c3"/></linearGradient>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3cf55"/><stop offset=".4" stop-color="#b9860b"/><stop offset=".6" stop-color="#ffe07a"/><stop offset="1" stop-color="#94680a"/></linearGradient>
@@ -498,7 +499,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.16 (Dec 29)';window.TXVER=VER;
+const VER='0.17 (Dec 29)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);
