@@ -73,3 +73,6 @@ section{position:fixed;inset:0;overflow:hidden}
 
 #bFb{margin-bottom:18px}@media(max-width:420px){#score div{min-width:58px}#coin{font-size:12px;gap:5px}#coin i{width:38px;height:38px}#top{gap:4px}#top .b{padding:0 11px}}
 #piles{position:absolute;inset:0;z-index:6;pointer-events:none}
+
+.pl{background:#0009;border-radius:9px;padding:1px 7px 3px}
+.side #bidbar{font-size:13px;padding:7px 10px 9px}#bidbar span{white-space:nowrap}
