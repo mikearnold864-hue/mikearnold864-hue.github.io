@@ -1029,7 +1029,7 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-b]'),G=A.G;if(!b||busy)re
   if(v=='next'){if(G.phase=='done'){newGame(G);G.tallied=false;told='';sel=null;tip='';spoke='';men=[[],[]];return go()}
     if(G.quick){const o=A.opp;if(!two()&&A.opp)A.opp=G.ids[1];start();A.opp=o;return}record();A.slots.l=null;A.G=null;tab='season';return show('league')}};
 // ---- this game's side of online play. Each player sees themselves as player 0, so the two are swapped for whoever joined.
-const ONLINE_TABLE=''; // the online table's address. Empty: playing on two devices stays hidden
+const ONLINE_TABLE='wss://mikearnold864-hue-github-io.mikearnold864.workers.dev'; // the online table's address. Empty: playing on two devices stays hidden
 const ON={game:'backgammon',title:'Backgammon Away',R:()=>({...full(),even:A.even}),paint:()=>A.dark?1:0,picker:()=>seg('dark',[[false,ckName(0)],[true,ckName(1)]],'Your checkers'),
  rules:()=>`${full().pts?`First to ${full().pts} points`:{one:'Single game',b3:'2 out of 3',b5:'3 out of 5'}[full().match]}, ${A.even?'even dice':'pure luck dice'}${full().pts&&full().cube?', with the doubling cube':''}.`,
  here(){A.np=2;if(alive(slot('t'))){use('t');return show('play')}show('new')},use(){use('n')},clear(){if(A.mode=='n'){A.G=null;use('q')}},
@@ -1153,7 +1153,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.25 (Dec 28)';window.TXVER=VER;
+const VER='0.26 (Dec 28)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
