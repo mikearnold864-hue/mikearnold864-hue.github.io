@@ -3,4 +3,4 @@
 Third-party software keeps its own license:
 - Outfit font: SIL Open Font License 1.1 (outfit-license.txt)
 - Digits font: Apache License 2.0 (digits-license.txt)
-- three.js, in Ferry Away: MIT License (notice inside three.min.js)
+- three.js, in Ferry Away and Mail Away: MIT License (notice inside three.min.js)
