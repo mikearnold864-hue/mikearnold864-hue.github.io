@@ -3,4 +3,5 @@
 Third-party software keeps its own license:
 - Outfit font: SIL Open Font License 1.1 (outfit-license.txt)
 - Digits font: Apache License 2.0 (digits-license.txt)
-- three.js, in Ferry Away and Mail Away: MIT License (notice inside three.min.js)
+- three.js, in Ferry Away, Mail Away and Pinochle Away: MIT License (notice inside three.min.js, or three.module.min.js in Pinochle Away)
+- Lilita One and Abril Fatface fonts, in Pinochle Away: SIL Open Font License 1.1 (pinochle-away-test/licenses)

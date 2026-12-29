@@ -1,0 +1,7 @@
+© 2026 TrixOn Games. All rights reserved. TrixOn Games™ and the TrixOn logo are trademarks of TrixOn Games. The original artwork, characters, logos, text, sounds and code in this game may not be copied, changed or redistributed without written permission. Fonts and other third-party software belong to their owners and are used under license.
+
+Third-party software keeps its own license. The full texts are in the licenses folder.
+- Outfit font: SIL Open Font License 1.1 (licenses/outfit.txt)
+- Lilita One, used for the title letters: SIL Open Font License 1.1 (licenses/lilita-one.txt)
+- Abril Fatface, used for the card numbers and letters: SIL Open Font License 1.1 (licenses/abril-fatface.txt)
+- three.js: MIT License (licenses/three-js.txt)
