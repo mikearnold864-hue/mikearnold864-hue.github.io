@@ -98,7 +98,7 @@
   },
   "3-5": {
    "who": "Pharaoh",
-   "t": "Take the frogs away, and I will let the people go!"
+   "t": "Take your frogs away, and I will let the people go!"
   },
   "3-6": {
    "who": "Storyteller",
@@ -287,6 +287,30 @@
   "7-10": {
    "who": "Storyteller",
    "t": "Talk about it together. What did God do in this story? Who can you tell it to?"
+  },
+  "1-0": {
+   "who": "Guide",
+   "t": "Tap the basket."
+  },
+  "2-0": {
+   "who": "Guide",
+   "t": "Tap the bush."
+  },
+  "3-0": {
+   "who": "Guide",
+   "t": "Tap Pharaoh to hear his answer."
+  },
+  "4-0": {
+   "who": "Guide",
+   "t": "Tap the door to mark it."
+  },
+  "5-0": {
+   "who": "Guide",
+   "t": "Tap Moses to stretch out his hand."
+  },
+  "6-0": {
+   "who": "Guide",
+   "t": "Tap the tambourine!"
   }
  },
  "stops": [

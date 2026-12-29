@@ -48,7 +48,7 @@ const setPause = p => { paused = p; World.paused = p; if (ac) p ? ac.suspend() :
 
 /* One stop: walk, story, verse, motion, look back */
 // Every line of a stop, and the first lines of the next one, are fetched before they are needed
-const fetchStop = async i => { if (!ac) return; const s = ST[i], L = [...s.story, s.verse, s.motion, '7-3', s.say, '7-4', ...ST.slice(0, i + 1).map(q => q.back), '7-5', ...(ST[i + 1] ? ST[i + 1].story.slice(0, 2) : [])]; for (const id of L) await load(`voice/${id}.mp3`); };
+const fetchStop = async i => { if (!ac) return; const s = ST[i], L = [`${i + 1}-0`, ...s.story, s.verse, s.motion, '7-3', s.say, '7-4', ...ST.slice(0, i + 1).map(q => q.back), '7-5', ...(ST[i + 1] ? [`${i + 2}-0`, ...ST[i + 1].story.slice(0, 2)] : [])]; for (const id of L) await load(`voice/${id}.mp3`); };
 const PH = ['story', 'verse', 'motion', 'look'];
 async function begin(i, from = 'walk', jump) {
   const r = ++run; hush(); setPause(false); hot.hidden = true; $('#title').hidden = true; $('#top').hidden = false; World.title(false); stop = i; phase = from; dots();
@@ -60,7 +60,7 @@ async function begin(i, from = 'walk', jump) {
   } catch (e) { if (e !== STOP) { console.error(e); } }
 }
 const PLAY = {
-  async story(i, r) { World.reset(i); await wait(.35, r); for (let n = 0; n < ST[i].story.length; n++) { const id = ST[i].story[n], L = SC.lines[id]; line = n; if (World.S[i].tap === n) { if (n) World.wide(); show(`<p class="ask">${TAP[i]}</p>`, 'cap'); hot.hidden = false; hot.setAttribute('aria-label', TAP[i]); await Promise.race([new Promise(y => { tapped = y; }), wait(9, r)]); if (r !== run) throw STOP; hot.hidden = true; tapped = null; } mood(MOOD[i][n]); World.cue(i, n); const k = `${i + 1}-${n}`; if (CUEFX[k]) CUEFX[k](); show(`<p class="tell">${L.who === 'Moses' || L.who === 'Pharaoh' ? `<b>${L.who}:</b> ` : ''}${L.t}</p>${tools()}`, 'cap'); const t = say(id, r), m = wait(LEAST[id] || 0, r); m.catch(() => { }); await t; await m; await wait(.55, r); } },
+  async story(i, r) { World.reset(i); await wait(.35, r); for (let n = 0; n < ST[i].story.length; n++) { const id = ST[i].story[n], L = SC.lines[id]; line = n; if (World.S[i].tap === n) { if (n) World.wide(); show(`<p class="ask">${TAP[i]}</p>`, 'cap'); hot.hidden = false; hot.setAttribute('aria-label', TAP[i]); let on = true; const ask = `${i + 1}-0`, prompt = (async () => { await say(ask, r); await wait(5, r); if (on) await say(ask, r); })(); prompt.catch(() => { }); const slow = wait(13, r); slow.catch(() => { }); await Promise.race([new Promise(y => { tapped = y; }), slow]); on = false; if (r !== run) throw STOP; hot.hidden = true; tapped = null; } mood(MOOD[i][n]); World.cue(i, n); const k = `${i + 1}-${n}`; if (CUEFX[k]) CUEFX[k](); show(`<p class="tell">${L.who === 'Moses' || L.who === 'Pharaoh' ? `<b>${L.who}:</b> ` : ''}${L.t}</p>${tools()}`, 'cap'); const t = say(id, r), m = wait(LEAST[id] || 0, r); m.catch(() => { }); await t; await m; await wait(.55, r); } },
   // Scripture is read aloud once, with its reference on the page
   async verse(i, r) { const s = ST[i]; World.wide(); mood(VM[i]); show(`<p class="ref"><small>God’s Word</small>${s.ref}</p><blockquote>${s.vt.map(t => `<span class="hi">${t}</span>`).join(' ')}</blockquote>${tools()}`, 'verse'); await say(s.verse, r); await wait(1.3, r); },
   // The hand signal is the memory moment: the picture, the word and the motion together
