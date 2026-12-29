@@ -1,6 +1,6 @@
 {
   // The TrixOn online table: one small service that referees two-player games for every TrixOn game.
-  "name": "trixon-table",
+  "name": "mikearnold864-hue-github-io",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
