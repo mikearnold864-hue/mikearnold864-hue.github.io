@@ -264,7 +264,7 @@ const CAST=[null,
  {n:'Younger Brooks',sn:'Younger',b:'He’s fallen off his horse one too many times',s:{slip:.4}},
  {n:'Patrice',b:'Faithful, loves the details. Smartest in the room',s:{slip:.03,guard:1}},
  {n:'The Mayor',b:'Greets everyone',s:{slip:0,wilds:0,pile:3}},
- {n:'Skip',b:'Still learning the game',s:{slip:.45}}];
+ {n:'Doctor Larry',b:'The Doctor is in, and he’s serving slices',s:{slip:.03,pile:2}}];
 // ---- season: 16 players at four tables. In 5 rounds everyone sits with everyone once, then the seats are mixed again. Partners change every game.
 const SEASON=10,blank=()=>Array.from({length:16},()=>({w:0,g:0,s:0,pt:0,t:0})),newSlots=()=>shuffle([...Array(16).keys()]);
 const mul=(a,b)=>!a||!b?0:[1,2,3][(a-1+b-1)%3];
@@ -295,7 +295,7 @@ const TALK=[null,
  {book:['Yeehaw! Rounded up all seven!','Well, I’ll be! That’s a whole book!'],pile:'Whoa! That’s a whole herd!',foot:'Found my foot! It was in the stirrup!',out:'Out of the gate! Or, just out.',pal:['Partner, you ride better than me!','Well, shoot, that was fine!'],you:['That was slicker than my saddle!','Dang! Good one!'],blk:'Whoa there! Gate’s shut!',win:'We won? Somebody tell my horse!',lose:'Fell off again! Good ride, though.'},
  {book:['Seven exactly. I’ve been counting.','A clean finish. I love the details.'],pile:'I know every card in there.',foot:'Right on schedule.',out:'I’m out. I checked it twice.',pal:['Very smart, partner.','I knew I could count on you.'],you:['Very clever. I made a note of it.','I saw that coming, and it was still lovely.'],blk:'A black three. Well thought out.',win:'Lovely game. Would you like to see my notes?',lose:'You out-thought us. That’s rare!'},
  {book:['A full book! Somebody call the newspaper!','Seven! Well, hello to all of you!'],pile:'Come on in, everybody! Plenty of room!',foot:'Putting my best foot forward!',out:'I’m out! Thanks for coming, folks!',pal:['Partner, you’ve got my vote!','We make a fine team, neighbor!'],you:['Nicely done! Shake my hand!','That one gets a parade!'],blk:'Well, there’s a road closed sign!',win:'To be the champ, you gotta beat the Champ!',lose:'You won! I’m giving you the key to the city!'},
- {book:['I did it! Is that seven? It’s seven!','That makes a book! I made a book!'],pile:'I get all of these? Really?',foot:'Oh! I have more cards! I forgot!',out:'Wait, am I out? I’m out!',pal:['Whoa, partner! Teach me that!','That was so good!'],you:['Ooh, I’m going to remember that one.','That was a good one, right?'],blk:'What does the black one do? Oh.',win:'We won? I helped!',lose:'I learned a lot! Good game!'}];
+ {book:['Seven! That book is a trophy!','A full book. The Doctor is in!'],pile:'Big game! I’ll take the whole pile.',foot:'On to my foot. Doctor’s orders!',out:'I’m out! The Doctor has left the office.',pal:['Great shot, partner!','Just what the Doctor ordered, partner!'],you:['Nice slice! That was a good one.','Good hunting! Well played.'],blk:'Blocked! Good defense at the net.',win:'Now that’s a trophy for the wall!',lose:'That one got away. They always look bigger when they do.'}];
 let lastSaid={};
 function speak(G,p,k){const id=G.seats[p].id,x=TALK[id][k],a=Array.isArray(x)?x:[x],key=id+k;let i=Math.random()*a.length|0;if(a.length>1&&lastSaid[key]===i)i=(i+1)%a.length;lastSaid[key]=i;return{p,id,k,t:a[i],n:G.moves}}
 // what the table says about the last turn. level: 2 plenty, 1 a little, 0 off
@@ -327,7 +327,7 @@ const AV=[null,
  ['butterfly','Butterfly','Beautiful, spreading happiness'],
  ['frog','Frog','Always hopping around']];
 const avatar=(i,mood)=>PIC(AV[i][0],mood);
-const FACE=[null,'judy','jerry','ross','helga','harv','rudy','jules','mimi','nashon','popsie','steve','brooks','patrice','mayor','skip'];
+const FACE=[null,'judy','jerry','ross','helga','harv','rudy','jules','mimi','nashon','popsie','steve','brooks','patrice','mayor','larry'];
 [...FACE,...AV.map(v=>v&&v[0])].forEach(f=>{if(f)new Image().src=`faces/${f}.webp`});
 // mood: 'sad' after a bad hand, 'glad' after a win, otherwise their usual look
 function face(i,mood){return FACE[i]?PIC(FACE[i],mood):ME?avatar(ME,mood):'<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M50 84C41 72 17 56 17 35 17 22 26 15 35 15 43 15 48 20 50 27 52 20 57 15 65 15 74 15 83 22 83 35 83 56 59 72 50 84Z" fill="#A3122A"/><path d="M43 33v24l20-12z" fill="#fff"/></svg>'}
@@ -566,7 +566,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.22 (Dec 30)';window.TXVER=VER;
+const VER='0.23 (Dec 30)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

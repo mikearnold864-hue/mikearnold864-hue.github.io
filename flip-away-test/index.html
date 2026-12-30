@@ -206,7 +206,7 @@ const CAST=[null,
  {n:'Younger Brooks',sn:'Younger',b:'He’s fallen off his horse one too many times',s:{noise:24,slip:.5}},
  {n:'Patrice',b:'Faithful, loves the details. Smartest in the room',s:{d:1,noise:4}},
  {n:'The Mayor',b:'Greets everyone',s:{d:2,noise:6,exact:6}},
- {n:'Skip',b:'Still learning the game',s:{noise:24,slip:.6}}];
+ {n:'Doctor Larry',b:'The Doctor is in, and he’s serving slices',s:{d:1,noise:6}}];
 // ---- season: 16 players, one on one. In 15 rounds everyone would meet everyone once. A season is 10 of them.
 const SEASON=10,blank=()=>Array.from({length:16},()=>({w:0,g:0,s:0,t:0})),newSlots=()=>shuffle([...Array(16).keys()]);
 function tablesFor(L,r){const o=[...Array(15).keys()].map(i=>(i+r)%15),t=[[15,o[0]]];for(let i=1;i<8;i++)t.push([o[i],o[15-i]]);return t.map(x=>x.map(y=>L.slot[y]))}
@@ -242,7 +242,7 @@ const TALK=[null,
 {hi:['Howdy! Which way’s up on this thing?'],big:['Whoa! Bucked right off!','Well, butter my biscuit! Look at that!'],mine:['Yeehaw! Did I do that? I did!','Hold on to your hats!'],cor:['You done fenced off the corner!','Whoa there! Fancy riding!'],mc:['Got me a corner stall!'],pass:['My horse won’t budge. Go ahead!'],skip:['Whoa, partner. Rest your horse.'],win:'I stayed on the horse! Good game!',lose:'You win the rodeo, friend!',tie:'We both stayed on! How about that!'},
 {hi:['Hello! I read the rules twice, just for fun.'],big:['Very nicely spotted.','I wondered if you’d see that one.'],mine:['Every disc has a reason, dear.','Exactly as I pictured it.'],cor:['The smartest square on the board. Good for you.','You’ve been paying attention. I approve.'],mc:['A corner. I had that planned for a while.'],pass:['No move. I did see that coming.'],skip:['No move? It happens to the best planners.'],win:'Lovely game. Would you like to see my notes?',lose:'You out-thought me. That’s rare!',tie:'A perfect tie. I counted.'},
 {hi:['Hey there! Good to see you! How’s the family?'],big:['Well, look at you! Take a bow!','Whoa! That one gets a parade!'],mine:['Hello, hello, and hello!','Welcome to my side, everybody!'],cor:['Best spot in town! Congratulations!','You’ve got my vote for that one!'],mc:['City hall goes right here!'],pass:['Nowhere to go. I’ll just say hi to folks.'],skip:['Take your time! Meet a few people!'],win:'To be the champ, you gotta beat the Champ!',lose:'You won! I’m giving you the key to the city!',tie:'A tie! Everybody’s a winner in this town!'},
-{hi:['Hi! I read the rules. Most of them.'],big:['Wait, you can flip that many?','Whoa! I’m writing that down.'],mine:['I did it! What did I do?','Is that good? That looks good!'],cor:['Oh right, corners! I forgot corners.','That’s the one they told me about!'],mc:['A corner! Page four says that’s good!'],pass:['I think I’m stuck. Is that a thing?'],skip:['You’re stuck too? Phew, it’s not just me.'],win:'I won! Wait, I won? Good game!',lose:'You’re good! I’m learning a lot.',tie:'A tie! Page nine, I think.'}];
+{hi:['The Doctor will see you now.'],big:['Nice slice! That took a bunch of mine.','Big game! That’s a trophy move.'],mine:['Sliced it! Good luck returning that one.','The Doctor is in!'],cor:['You bagged the corner! Nice hunting.','A corner! Just what the Doctor ordered.'],mc:['I’ve been tracking that corner all day.'],pass:['No move. I’ll wait. Hunters are patient.'],skip:['Take your time. Hunters are patient.'],win:'Now that’s a trophy for the wall!',lose:'That one got away. They always look bigger when they do.',tie:'A tie! We’ll need a second opinion.'}];
 const lastSaid={};
 // level 1 a little, 2 plenty
 function banter(g,level){const L=g.log;if(!level||!L)return null;const me=L.p,other=1-me,bot=p=>g.seats[p].id>0,big=L.f.length>=8;let p=-1,k='',odds=1;
@@ -276,7 +276,7 @@ const AV=[null,
  ['butterfly','Butterfly','Beautiful, spreading happiness'],
  ['frog','Frog','Always hopping around']];
 const avatar=(i,mood)=>PIC(AV[i][0],mood);
-const FACE=[null,'judy','jerry','ross','helga','harv','rudy','jules','mimi','nashon','popsie','steve','brooks','patrice','mayor','skip'];
+const FACE=[null,'judy','jerry','ross','helga','harv','rudy','jules','mimi','nashon','popsie','steve','brooks','patrice','mayor','larry'];
 [...FACE,...AV.map(v=>v&&v[0])].forEach(f=>{if(f)new Image().src=`faces/${f}.webp`});
 // mood: 'sad' after a bad hand, 'glad' after a win, otherwise their usual look
 function face(i,mood){return FACE[i]?PIC(FACE[i],mood):ME?avatar(ME,mood):'<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M50 84C41 72 17 56 17 35 17 22 26 15 35 15 43 15 48 20 50 27 52 20 57 15 65 15 74 15 83 22 83 35 83 56 59 72 50 84Z" fill="#A3122A"/><path d="M43 33v24l20-12z" fill="#fff"/></svg>'}
@@ -571,7 +571,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.22 (Dec 30)';window.TXVER=VER;
+const VER='0.23 (Dec 30)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

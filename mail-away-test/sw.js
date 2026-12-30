@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when offline.
-const N='rudy brooks jerry patrice ross harv judy helga popsie jules steve mimi mayor nashon skip'.split(' '),C='mail-away',F=['./','scene.js','music.js','three.min.js','outfit.woff2','manifest.webmanifest','icon-192.png','icon-180.png',...N.map(n=>`faces/${n}.webp`),...N.map(n=>`faces/cut/${n}.webp`)];
+const N='rudy brooks jerry patrice ross harv judy helga popsie jules steve mimi mayor nashon larry'.split(' '),C='mail-away',F=['./','scene.js','music.js','three.min.js','outfit.woff2','manifest.webmanifest','icon-192.png','icon-180.png',...N.map(n=>`faces/${n}.webp`),...N.map(n=>`faces/cut/${n}.webp`)];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(clients.claim()));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;
