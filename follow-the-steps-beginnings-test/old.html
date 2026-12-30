@@ -787,13 +787,35 @@ cite {
   margin-top: 0;
 }
 .tools button {
-  min-height: 44px;
-  min-width: 92px;
-  padding: 0 18px;
-  border-radius: 22px;
-  background: #e8f1f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  min-width: 88px;
+  padding: 0 15px;
+  border-radius: 24px;
+  background: #e1edf3;
   font-weight: 700;
   font-size: 16px;
+}
+.nogap .tools button>*+* {
+  margin-left: 7px;
+  margin-top: 0;
+}
+.tools svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex: none;
+}
+.tools .pz {
+  background: #177e8c;
+  color: #fff;
+}
+.tools .pz.on {
+  background: #ffc533;
+  color: #1b2a49;
 }
 #pn .ref {
   font-weight: 900;
