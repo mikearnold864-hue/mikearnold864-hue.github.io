@@ -172,8 +172,8 @@ const T=[
 ['Jewelry','jules','Jules',['Ring','Necklace','Bracelet','Earrings','Brooch','Anklet','Chain'],'Lovely! Did I say thank you? Thank you. Did I say it?'],
 ['In an office','steve','Steve',['Stapler','File','Printer','Desk','Paper clip','Tape','Memo'],'Finally! I needed that five minutes ago.'],
 ['Fast things','steve','Steve',['Cheetah','Rocket','Lightning','Racecar','Jet','Falcon'],'Now that is my kind of speed.'],
-['At a party','ray','Cousin Ray',['Balloons','Cake','Confetti','Streamers','Piñata','Music','Games'],'Now it’s a party! You’re invited.'],
-['Desserts','ray','Cousin Ray',['Cake','Donut','Brownie','Pudding','Sundae','Cobbler','Fudge'],'Dessert first. That’s the rule.'],
+['At a party','mimi','Mimi',['Balloons','Cake','Confetti','Streamers','Piñata','Music','Games'],'A party? Yes, please! I’ll make the list.'],
+['Desserts','mimi','Mimi',['Cake','Donut','Brownie','Pudding','Sundae','Cobbler','Fudge'],'Pudding? Yes, please!'],
 ['Ways to say hello','mayor','The Mayor',['Howdy','Hi there','Good day','Welcome','Aloha','Greetings','Hey'],'Well, hello! Good to see you. Hello there!'],
 ['Love and kindness','nashon','Nashon',['Hug','Smile','Hearts','Kiss','Caring','Sharing','Giving'],'You just made my whole day.'],
 ['Winter clothes','skip','Skip',['Mittens','Scarf','Beanie','Parka','Boots','Sweater','Earmuffs'],'Mail for me? I’m still learning where my box is!']
@@ -191,7 +191,7 @@ helga:{o:['Finally. My box was ready at six.','Ja, this one. Do it properly.'],m
 popsie:{o:['I had a feeling that was coming here.','Watch this one. It fills up quick.'],m:['Told you.','That’s the one I’d have picked.'],x:['I’d have thought twice about that.'],t:['Just like I figured.'],w:['Never doubted it. I’m rarely wrong.']},
 jules:{o:['So I was going to say, before I was saying the other thing...','My box! Which reminds me. What was I saying?'],m:['Yes! No. Yes! Definitely yes.','That goes with the other one, which goes with that one.'],x:['Not that, although it does remind me of something.'],t:['All done! Or did we just start? No, done!'],w:['And that’s the end. Which is also how it began, really.']},
 steve:{o:['Open? Great. Fill it. Go.','I’ve been standing here forever.'],m:['Next!','Good. Faster.'],x:['No time for that!'],t:['Done? Done. What’s next?'],w:['Took long enough! Again?']},
-ray:{o:['Party at my mailbox!','Hey hey, look who got mail!'],m:['Now we’re cooking!','That’s what I’m talking about!'],x:['Ha! Good one. But no.'],t:['Full house! Somebody turn up the music!'],w:['That calls for a party. Everything does!']},
+mimi:{o:['Mail? Yes, please!','I heard something was coming today!'],m:['Lovely! Right on schedule.','Oh, how splendid!'],x:['Not mine, dear, but I know whose it is.'],t:['Every last one, and all in order!'],w:['Beautifully organized! I’ll put the kettle on.']},
 mayor:{o:['Hello there! Wonderful to see you!','Good morning! That one’s my box.'],m:['Splendid! Hello to you too.','A pleasure, as always.'],x:['Hello! Not quite, but hello!'],t:['A full box! The whole town says hello.'],w:['On behalf of the whole town, thank you!']},
 nashon:{o:['You brought me mail? That makes my day.','Take your time. I’m just happy to be here.'],m:['Look at you go!','That one made me smile.'],x:['That’s all right. You’ll get the next one.'],t:['All of it! Bring it in, that deserves a hug.'],w:['I knew you could do it. Proud of you!']},
 skip:{o:['Is this one mine? I think this one’s mine!','Okay! So the gold card goes first. Got it.'],m:['Oh, I get it now!','Did we do that right? We did!'],x:['I would’ve guessed that too.'],t:['Full! Wait, does that mean I won?'],w:['I’m going to be good at this one day!']}};
@@ -200,7 +200,7 @@ function chat(f,k,chance=1){if(!A.chat||tut)return;if(Math.random()>chance*(A.ch
 const LV=[{n:'Short route',g:4,sz:[3,4],deal:[2,3,4,4]},{n:'Regular route',g:6,sz:[4,5],deal:[3,4,5,6]},{n:'Tough route',g:8,sz:[4,6],deal:[4,5,6,7]},{n:'Practice round'}];
 const FIVE=5,face=f=>'<img src="faces/'+f+'.webp" alt="">',copy=o=>JSON.parse(JSON.stringify(o));
 let S,lv=1,past=[],sel=null,busy=false,hintN=0;
-const VER='0.11 (Dec 29)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
+const VER='0.12 (Dec 29)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
 const GL=!!window.Post&&Post.init($('gl'));document.body.classList.toggle('gl',GL);$(GL?'scene':'gl').remove();
 
 // ---------- the rules, shared by the player and the game's own route checker

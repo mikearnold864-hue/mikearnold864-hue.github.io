@@ -217,13 +217,13 @@ const CAST=[null,
  {n:'Harv',b:'World traveler and historian on a motorcycle',s:{pair:.8}},
  {n:'Rudy',b:'Buffalo guy. Talks a lot, loves pie',s:{slip:.12}},
  {n:'Jules',b:'Talks in circles while you try to play',s:{nerve:12,slip:.06}},
- {n:'Cousin Ray',b:'Funny guy. Life of every party',s:{slip:.25}},
+ {n:'Mimi',b:'The organizer, with her ear to the ground',s:{nerve:7,pair:.8}},
  {n:'Nashon',b:'A big smile and an even bigger heart',s:{pair:1.1,nerve:0}},
  {n:'Popsie',b:'Shrewd and rarely wrong',s:{feed:.6,nerve:3}},
  {n:'Steve',b:'No patience. He’s already on the next game',s:{nerve:-9,slip:.08}},
  {n:'Younger Brooks',sn:'Younger',b:'He’s fallen off his horse one too many times',s:{slip:.4}},
  {n:'Patrice',b:'Faithful, loves the details. Smartest in the room',s:{feed:.9}},
- {n:'The Mayor',b:'Greets everyone',s:{slip:.15}},
+ {n:'The Mayor',b:'Greets everyone',s:{pair:.8,nerve:4}},
  {n:'Skip',b:'Still learning the game',s:{slip:.45}}];
 // ---- season: 16 players at four tables of four. In 5 rounds everyone meets everyone once, then the seats are mixed again.
 const SEASON=10,blank=()=>Array.from({length:16},()=>({w:0,g:0,s:0,pt:0,t:0})),newSlots=()=>shuffle([...Array(16).keys()]);
@@ -249,7 +249,7 @@ const TALK=[null,
 {clr:['Open road ahead!','Three gone! Like the fall of Rome!'],low:'A birdie! The Scots would be proud.',bad:['Rough road. Hang on.','I’ve seen shorter numbers on the autobahn.'],end:'Last mile, everybody!',dbl:'Double! Wrong turn at Edinburgh.',you:['That one’s for the history books!','Smooth riding!'],yend:'Is that the finish line already?',win:'Good ride! I’ll send you a postcard.',lose:'You beat me. I’ll tell them about it in Rome.'},
 {clr:['Three gone, like pie at a picnic!','That reminds me of clearing my driveway!'],low:'A birdie! We had one at the feeder back in Buffalo.',bad:['Whew! That’s a two-slice number!','Colder than January in Buffalo!'],end:'Last turn, folks! Then who wants pie?',dbl:'Double points? I’d rather have double pie!',you:['Nice one! Did I tell you about the time I... never mind.','That deserves a slice of cherry pie.'],yend:'Hold on, I was in the middle of a story!',win:'Great game! Let me tell you about my last one...',lose:'You beat me! That’s two slices for you.'},
 {clr:['Three! Which is funny, because... wait, where was I?','See, it all comes back around!'],low:'A birdie! Oh, I have a story about a bird!',bad:['That’s big. Speaking of big, did I tell you...','Oh no. Okay. So, anyway.'],end:'I’m ending it. The hole, not the story!',dbl:'Double? But I was just explaining it!',you:['That was good! What did you do? Tell me again.','Nice! That reminds me of something.'],yend:'Wait, wait, I’m not finished talking!',win:'I won? But I wasn’t done with my story!',lose:'You won! Okay, so, back to my story...'},
-{clr:['Ha! They all left at once! Was it something I said?','Somebody frame that one!'],low:'Less than zero! Just like my golf lessons were worth!',bad:['Ha! That’s my shoe size!','Ha! Finally, a big number! Wait, no!'],end:'I’m out of cards to turn! Ha! Is that good?',dbl:'Double! Ha! I never do anything halfway!',you:['Ha! Look at that! Beautiful!','You’re making this look easy!'],yend:'Ha! Leaving so soon?',win:'I won? Quick, somebody take a picture!',lose:'Ha! You win, but I had more fun!'},
+{clr:['Three gone! So much tidier!','Yes, please! I do love a clean column.'],low:'Below zero! I shall try to be modest.',bad:['Come, Lord, come! Look at that number!','Well, that’s not ideal.'],end:'That’s my last card up. Tidy up, everyone!',dbl:'Doubled! Well, that’s a bit awkward.',you:['Oh, well done, you!','I heard you were good at this!'],yend:'Finished already? How very organized!',win:'It all went to plan. How lovely!',lose:'Beaten! And I had such a tidy plan.'},
 {clr:['Oh, beautiful! Three!','Look at that! What a gift!'],low:'A birdie! Today is a good day!',bad:['That’s okay! I still love it.','Big number, big smile!'],end:'Last turn, my friends! Enjoy it!',dbl:'Ha! Double! I can only laugh.',you:['Wonderful! I’m cheering for you!','Yes, my friend! Yes!'],yend:'Oh, good for you! Well done!',win:'What a wonderful round. Thank you!',lose:'You won! I am so happy for you!'},
 {clr:['Patience, kid. Patience pays.','Waited all day for that one.'],low:'Small card, big help, kid.',bad:['Happens to the best of us.','Seen worse. Not often.'],end:'I believe that’ll do it. Last turn, kid.',dbl:'Well now. Even an old dog gets rained on.',you:['You waited for it. Smart.','That’s good thinking, kid.'],yend:'Sure about that? Good. Be sure.',win:'Good game, kid. You’re getting tough.',lose:'Well done, kid. I’m proud of that one.'},
 {clr:['Three. Gone. Next.','Finally! Moving on.'],low:'Minus. Great. Go.',bad:['Whatever. Next card.','No time to worry about that.'],end:'I’m done. Hurry up, everybody!',dbl:'Double. Fine. New hole!',you:['Nice. Faster next time.','Good. Is it my turn yet?'],yend:'Finally!',win:'Good game. I already dealt the next one.',lose:'You win. Rematch. Now.'},
@@ -289,7 +289,7 @@ const AV=[null,
  ['butterfly','Butterfly','Beautiful, spreading happiness'],
  ['frog','Frog','Always hopping around']];
 const avatar=(i,mood)=>PIC(AV[i][0],mood);
-const FACE=[null,'judy','jerry','ross','helga','harv','rudy','jules','ray','nashon','popsie','steve','brooks','patrice','mayor','skip'];
+const FACE=[null,'judy','jerry','ross','helga','harv','rudy','jules','mimi','nashon','popsie','steve','brooks','patrice','mayor','skip'];
 [...FACE,...AV.map(v=>v&&v[0])].forEach(f=>{if(f)new Image().src=`faces/${f}.webp`});
 // mood: 'sad' after a bad hand, 'glad' after a win, otherwise their usual look
 function face(i,mood){return FACE[i]?PIC(FACE[i],mood):ME?avatar(ME,mood):'<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><path d="M50 84C41 72 17 56 17 35 17 22 26 15 35 15 43 15 48 20 50 27 52 20 57 15 65 15 74 15 83 22 83 35 83 56 59 72 50 84Z" fill="#A3122A"/><path d="M43 33v24l20-12z" fill="#fff"/></svg>'}
@@ -499,7 +499,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.18 (Dec 29)';window.TXVER=VER;
+const VER='0.19 (Dec 29)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);
