@@ -534,8 +534,8 @@ cite {
   width: 124px;
   height: 124px;
   border-radius: 50%;
-  border: 7px solid #fff;
-  box-shadow: 0 0 0 4px rgba(27, 42, 73, .4), inset 0 0 0 4px rgba(27, 42, 73, .133);
+  border: 9px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(27, 42, 73, .8), inset 0 0 0 3px rgba(27, 42, 73, .4);
   animation: pu 1.300s ease-in-out infinite;
 }
 #hot::after {
@@ -553,6 +553,53 @@ cite {
 @keyframes pu {
   50% {
     transform: scale(1.14);
+  }
+}
+#hot b {
+  position: absolute;
+  left: var(--s,0px);
+  top: -124px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 900;
+  padding: 8px 18px 10px;
+  border-radius: 20px;
+  border: 4px solid var(--ink);
+  pointer-events: none;
+}
+#hot.low b {
+  top: 80px;
+}
+#hot.side b {
+  left: -80px;
+  top: -24px;
+  transform: translateX(-100%);
+}
+#hot svg {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  width: 86px;
+  height: 98px;
+  pointer-events: none;
+  transform-origin: 85% 95%;
+  animation: tp 1.300s ease-in-out infinite;
+}
+#hot.left svg {
+  left: auto;
+  right: 6px;
+  scale: -1 1;
+}
+@keyframes tp {
+  0%, 60%, 100% {
+    transform: translate(9px, 13px) rotate(7deg);
+  }
+  30% {
+    transform: none;
   }
 }
 #bub {
@@ -1173,7 +1220,7 @@ cite {
 </style>
 <div id="load"></div>
 <nav id="top" hidden><button data-a="home">Home</button><div id="dots"></div></nav>
-<button id="hot" hidden></button><div id="bub" aria-hidden="true"></div><div id="pn" aria-live="polite" hidden></div>
+<button id="hot" hidden><b>Tap here!</b><svg viewBox="0 0 86 98" aria-hidden="true"><path d="M24 6c5-3 11-1 13 4l10 27c2-4 9-5 12-1c3-3 10-2 12 3c4-2 9 1 10 5l3 17c2 12-3 22-13 27c-14 7-28 4-36-6L15 61c-3-4-2-9 2-11c4-3 8-2 11 1l5 5L20 17c-2-5 0-9 4-11z" fill="#fff" stroke="#1b2a49" stroke-width="5" stroke-linejoin="round"/><path d="M47 38l5 14M59 37l4 12M71 41l3 9" stroke="#1b2a49" stroke-width="4" stroke-linecap="round"/></svg></button><div id="bub" aria-hidden="true"></div><div id="pn" aria-live="polite" hidden></div>
 <style>#nt {
   position: fixed;
   top: 0;
@@ -1351,6 +1398,19 @@ cite {
   display: block;
   font-weight: 800;
   font-size: 18px;
+}
+.sheet dl.vo div {
+  grid-template-columns: 92px minmax(0, 1fr);
+  padding: 9px 14px;
+  font-size: 16px;
+}
+.sheet dl.vo dt {
+  font-size: 14px;
+  color: var(--teald);
+  padding-top: 2px;
+}
+.sheet dl.vo dd {
+  font-weight: 600;
 }
 .sigs.one {
   grid-template-columns: 1fr;
