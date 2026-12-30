@@ -3279,6 +3279,186 @@ html[data-pal=midnight] body.speedway {
 #race[hidden] {
   display: none !important;
 }
+</style><style>#lead {
+  --r:24px;
+  list-style: none;
+  margin: 0;
+  padding: 16px 4px 5px;
+  position: absolute;
+  left: 12px;
+  top: calc(var(--st) + 76px);
+  display: grid;
+  width: 92px;
+  border-radius: 13px 13px 7px 7px;
+  background:
+    linear-gradient(
+      90deg,
+      #0a1226 0,
+      #1b2850 48%,
+      #0a1226 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .24), 0 5px 14px rgba(0, 0, 0, .4);
+  color: #fff;
+}
+#lead:empty {
+  display: none;
+}
+#lead::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 5px;
+  height: 8px;
+  border-radius: 3px 3px 0 0;
+  background:
+    repeating-conic-gradient(
+      #111 0,
+      #111 25%,
+      #fff 0,
+      #fff 50%) 0 0/8px 8px;
+}
+#lead li {
+  display: grid;
+  grid-template-columns: 18px 21px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  height: var(--r);
+  padding: 0 4px 0 1px;
+  border-radius: 7px;
+  font:
+    700 14px/1 Outfit,
+    system-ui,
+    sans-serif;
+}
+#lead b {
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+#lead .face {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: block;
+}
+#lead i {
+  font:
+    900 15px/20px Outfit,
+    system-ui,
+    sans-serif;
+  text-align: center;
+  border-radius: 5px;
+  background: #fff;
+  color: #12203f;
+  box-shadow: inset 0 0 0 2.5px var(--k);
+}
+#lead span {
+  display: none;
+}
+#lead .h1 {
+  background: #ffd21f;
+  color: #2a1c00;
+}
+#lead .h2 {
+  background: #7fdcff;
+  color: #06263f;
+}
+#lead .fd i {
+  background: #ffe27a;
+}
+#radio {
+  position: absolute;
+  left: 116px;
+  top: calc(var(--st) + 82px);
+  margin: 0;
+  max-width: min(300px, calc(100% - 130px));
+}
+@media (max-height: 760px) {
+  #lead {
+    --r:21px;
+  }
+  #lead i {
+    line-height: 18px;
+    font-size: 14px;
+  }
+  #lead .face {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-height: 610px) {
+  #lead {
+    --r:18.5px;
+    width: 84px;
+  }
+  #lead li {
+    font-size: 13px;
+  }
+  #lead i {
+    line-height: 16px;
+    font-size: 13px;
+  }
+  #lead .face {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (orientation: landscape) and (max-height: 479px) {
+  #lead {
+    --r:calc((100dvh - 88px)/16);
+    top: calc(var(--st) + 56px);
+    left: calc(14px + env(safe-area-inset-left, 0px));
+    padding: 12px 4px 3px;
+    width: 84px;
+  }
+  #lead::before {
+    height: 6px;
+    top: 3px;
+  }
+  #lead li {
+    font-size: min(13px, calc(var(--r)*.72));
+    gap: 3px;
+  }
+  #lead i {
+    line-height: calc(var(--r) - 2px);
+    font-size: min(13px, calc(var(--r)*.74));
+  }
+  #lead .face {
+    width: calc(var(--r) - 1px);
+    height: calc(var(--r) - 1px);
+  }
+  #rtop .rn b {
+    font-size: 38px;
+  }
+}
+@media (min-width: 900px) and (min-height: 620px) {
+  #lead {
+    --r:min(31px,calc((100dvh - 150px)/16));
+    width: 206px;
+  }
+  #lead li {
+    font-size: 16px;
+    grid-template-columns: 23px 26px 34px minmax(0, 1fr);
+    gap: 7px;
+  }
+  #lead span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #lead .face {
+    width: 26px;
+    height: 26px;
+  }
+  #lead i {
+    line-height: 23px;
+    font-size: 17px;
+  }
+  #radio {
+    left: 236px;
+  }
+}
 </style><script>oldCss()</script></head><body class="speedway">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><clipPath id="round"><circle cx="50" cy="50" r="50"/></clipPath></svg>
 <section id="title"><button class="chip" id="bMe"></button><h1><svg role="img" aria-label="Race Away" viewBox="-24 -30 500 312"><defs><clipPath id="lr"><path d="M61.7 69.4 65.8 48.7H84Q90.1 48.7 93.9 45.7Q97.8 42.7 98.8 37.8Q99.7 32.8 97.1 29.8Q94.5 26.8 88.3 26.8H70.2L74.5 5.2H97.5Q108.6 5.2 116.2 9.2Q123.7 13.3 127.1 20.5Q130.5 27.7 128.5 37.3Q126.6 46.9 120.3 54.1Q114 61.3 104.5 65.4Q95 69.4 83.1 69.4ZM28.9 112 50.2 5.2H80.2L58.9 112ZM86.5 112 66.5 66.4 94.6 60.6 120.5 112ZM155.8 113.5Q145.4 113.5 138.4 108.5Q131.5 103.6 128.7 95Q125.9 86.3 128.2 75.1Q130.4 63.9 136.7 55.2Q142.9 46.5 151.8 41.6Q160.8 36.7 171.1 36.7Q177.6 36.7 182.6 38.9Q187.6 41 190.5 45Q193.4 48.9 193.5 54L185 96.2Q182.9 101.3 178.5 105.2Q174 109.2 168.1 111.3Q162.2 113.5 155.8 113.5ZM167.5 87.7Q173.1 87.7 177.1 84.2Q181.2 80.7 182.3 75.1Q183.1 71.3 182.1 68.6Q181.2 65.8 178.7 64.2Q176.3 62.5 172.7 62.5Q169.1 62.5 166 64.2Q162.9 65.8 160.7 68.7Q158.4 71.5 157.7 75.1Q157 78.7 158 81.6Q159 84.4 161.5 86.1Q164.1 87.7 167.5 87.7ZM174.1 112 178 92.2 185.7 74.2 185.2 56.4 188.8 38.2H217.5L202.7 112ZM250.8 113.8Q238.8 113.8 230.2 108.8Q221.6 103.9 217.8 95.1Q214 86.3 216.2 75.2Q218.4 64 225.8 55.2Q233.2 46.5 243.9 41.4Q254.6 36.4 266.7 36.4Q275.4 36.4 281.9 39.1Q288.3 41.8 293.2 47.4L271 65.8Q269.4 64 267.2 63.1Q265 62.2 261.6 62.2Q258 62.2 254.7 63.8Q251.5 65.3 249.1 68.2Q246.7 71.1 246 75Q245.2 78.8 246.4 81.8Q247.6 84.7 250.3 86.3Q252.9 88 256.4 88Q260.3 88 263.1 86.8Q265.9 85.6 268.2 83.5L283 102Q275.4 108 267.7 110.9Q260.1 113.8 250.8 113.8ZM324.6 113.8Q311.7 113.8 302.9 108.9Q294.1 104 290.4 95.3Q286.7 86.5 289 75.1Q291.2 63.9 298.3 55.2Q305.4 46.5 315.7 41.4Q326 36.4 337.7 36.4Q349.2 36.4 357.1 41.1Q365 45.9 368.4 54.2Q371.7 62.6 369.6 73.5Q369.1 75.7 368.4 78.2Q367.7 80.7 366.3 84L299.6 84.4L303.2 66.4L358.9 66L343.7 73.9Q344.9 67.9 344.2 64.1Q343.6 60.2 341.1 58.3Q338.6 56.4 334.3 56.4Q329.8 56.4 326 58.6Q322.3 60.9 319.7 65Q317.1 69.2 315.9 75.2Q314.7 81.4 315.8 85.5Q316.8 89.7 320 91.8Q323.2 93.8 328.6 93.8Q333.8 93.8 338.1 92.1Q342.5 90.4 346.5 86.7L358.3 101.2Q351.5 107.5 343.1 110.7Q334.6 113.8 324.6 113.8Z"/></clipPath><clipPath id="lw"><path d="M44.9 232 106.9 125.2H137.5L156.3 232H125.1L113.4 141.2H124.2L75.5 232ZM74.9 214 79.6 190.6H139.3L134.6 214ZM175.8 232 169.2 158.2H197.1L198.2 211.9L189.9 212.1L216.1 158.2H243.9L248.7 212.1L240.3 211.9L263.2 158.2H291.1L254.9 232H226.8L222.6 181H228.7L203.6 232ZM311 233.5Q300.6 233.5 293.7 228.6Q286.7 223.6 284 215Q281.2 206.3 283.4 195.1Q285.7 183.8 291.9 175.1Q298.2 166.4 307.1 161.6Q316 156.7 326.4 156.7Q332.8 156.7 337.9 158.9Q342.9 161.1 345.8 164.9Q348.7 168.8 348.7 173.9L340.2 216.2Q338.2 221.3 333.7 225.2Q329.3 229.2 323.4 231.3Q317.4 233.5 311 233.5ZM322.8 207.7Q328.3 207.7 332.4 204.2Q336.5 200.7 337.6 195.1Q338.3 191.3 337.4 188.6Q336.4 185.8 334 184.2Q331.6 182.5 327.9 182.5Q324.4 182.5 321.2 184.2Q318.1 185.8 315.9 188.7Q313.7 191.5 313 195.1Q312.3 198.7 313.3 201.6Q314.3 204.4 316.8 206.1Q319.3 207.7 322.8 207.7ZM329.3 232 333.3 212.2 340.9 194.2 340.4 176.3 344.1 158.2H372.7L357.9 232ZM390.6 232 376.3 158.2H407.5L412 221.1H399.1L428.5 158.2H459.6L415.9 232ZM368.3 263.5 399.4 215.1 415.9 232 397.1 263.5Z"/></clipPath><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--r1)"/><stop offset=".5" style="stop-color:var(--r2)"/><stop offset=".52" style="stop-color:var(--r3)"/><stop offset="1" style="stop-color:var(--r2)"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset=".48" style="stop-color:var(--w2)"/><stop offset=".5" style="stop-color:var(--w3)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient><pattern id="lc" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-11)"><path d="M0 0h22v22H0z" fill="#fff"/><path d="M0 0h11v11H0zM11 11h11v11H11z" style="fill:var(--lo)"/></pattern></defs>
@@ -3299,7 +3479,7 @@ html[data-pal=midnight] body.speedway {
 <section id="themes" class="sheet" hidden><header><div class="in"><div><h1>Themes</h1></div><button class="home" data-go="back">Back</button></div></header><div class="in" id="tbody"></div></section>
 <section id="setup" class="sheet" hidden><header><div class="in"><div><h1 id="sth">New game</h1></div><button class="home" data-go="title">Main menu</button></div></header><div class="in" id="stbody"></div></section>
 <section id="play" hidden><div id="col"><div class="top" id="top"></div><div id="s1"></div><div id="gridr"></div><div id="mid"><div id="board"><div id="hits"></div></div></div><div class="seat on" id="s0"></div><div id="bar"></div></div><div id="cover" hidden></div><div id="panel"></div></section>
-<section id="race" hidden aria-label="The race"><div id="rhud"><div id="rtop"></div><div id="radio" hidden aria-live="polite"></div><p id="rtip" hidden></p><div id="rbtm"></div></div><div class="rs"></div><div id="rcount" aria-live="polite"></div><div id="rpanel" hidden></div></section>
+<section id="race" hidden aria-label="The race"><div id="rhud"><div id="rtop"></div><ol id="lead" aria-label="Leaderboard"></ol><div id="radio" hidden aria-live="polite"></div><p id="rtip" hidden></p><div id="rbtm"></div></div><div class="rs"></div><div id="rcount" aria-live="polite"></div><div id="rpanel" hidden></div></section>
 <p id="no3" hidden>This device can’t show the 3D garage. Try another browser.</p>
 <script src="three.min.js"></script>
 <script src="music.old.js"></script>
@@ -3309,6 +3489,6 @@ html[data-pal=midnight] body.speedway {
 <script>window.TXVER="0.3 (Dec 29)";
 </script>
 <script src="app.old.js"></script>
-<script>var __defProp=Object.defineProperty;var __defProps=Object.defineProperties;var __getOwnPropDescs=Object.getOwnPropertyDescriptors;var __getOwnPropSymbols=Object.getOwnPropertySymbols;var __hasOwnProp=Object.prototype.hasOwnProperty;var __propIsEnum=Object.prototype.propertyIsEnumerable;var __defNormalProp=(obj,key,value)=>key in obj?__defProp(obj,key,{enumerable:true,configurable:true,writable:true,value}):obj[key]=value;var __spreadValues=(a,b)=>{for(var prop in b||(b={}))if(__hasOwnProp.call(b,prop))__defNormalProp(a,prop,b[prop]);if(__getOwnPropSymbols)for(var prop of __getOwnPropSymbols(b)){if(__propIsEnum.call(b,prop))__defNormalProp(a,prop,b[prop])}return a};var __spreadProps=(a,b)=>__defProps(a,__getOwnPropDescs(b));{const VER="0.4 (Dec 29)";window.TXVER=VER;const sheet=(html,label)=>{const o=document.createElement("div");o.className="over";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",label);o.innerHTML="<div>"+html+"</div>";document.body.append(o);return o};const installed=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle("app",on);document.documentElement.style.setProperty("--full",screen.height+"px")};tall();addEventListener("resize",tall);const TESTING=true,WHO="trixon-feedback";document.addEventListener("click",e=>{if(!e.target.closest("#bFb"))return;let w={};try{w=JSON.parse(localStorage.getItem(WHO))||{}}catch(e2){}let A={};try{A=JSON.parse(localStorage.getItem("raceaway1"))||{}}catch(e2){}const esc2=s=>String(s||"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt()+";");let reply=false;const o=sheet('<h2>What did you think?</h2><textarea id="fbt" aria-label="What was fun, confusing or broken?" placeholder="What was fun, confusing or broken?" maxlength="2000"></textarea>\n    '.concat(TESTING?"":'<div class="fbw" role="group" aria-label="Would you like a reply?"><button data-w="0" aria-pressed="true">Stay anonymous</button><button data-w="1" aria-pressed="false">I’d like a reply</button></div>','\n    <div id="fbme"').concat(TESTING?"":" hidden",'><label for="fbn">Your name</label><input id="fbn" maxlength="40" autocomplete="name" autocapitalize="words" value="').concat(esc2(w.name||A.name),'"><label for="fbe">Your email').concat(TESTING?" <span>(only if you’d like a reply)</span>":"",'</label><input id="fbe" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" value="').concat(esc2(w.email),'"></div>\n    <p class="fberr" role="alert" hidden></p><button class="big go" id="fbs">Send</button><button class="big" id="fbc">Cancel</button><p class="note" style="margin:0" role="status"></p>'),"Send feedback"),q=x=>o.querySelector(x);const note=()=>q(".note").textContent=(TESTING||reply?"This goes by email to TrixOn Games with your name".concat(TESTING?", record":""," and email, if you add one."):"This goes to TrixOn Games without your name, so we can’t write back.")+" Our form service, Web3Forms, keeps a copy.";note();const wrong=(t,f)=>{q(".fberr").textContent=t;q(".fberr").hidden=false;q(f).focus()};o.addEventListener("click",e2=>{const b=e2.target.closest("[data-w]");if(!b)return;reply=b.dataset.w=="1";for(const x of o.querySelectorAll("[data-w]"))x.setAttribute("aria-pressed",x==b);q("#fbme").hidden=!reply;q(".fberr").hidden=true;note()});q("#fbc").onclick=()=>o.remove();q("#fbs").onclick=async()=>{const t=q("#fbt").value.trim(),who=TESTING||reply,name=who?q("#fbn").value.trim():"",mail=who?q("#fbe").value.trim():"";q(".fberr").hidden=true;if(!t)return wrong("Type your feedback first.","#fbt");if(who&&!name)return wrong("Please add your name so we know who to thank.","#fbn");if(reply&&!mail)return wrong("Add your email so we can write back.","#fbe");if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return wrong("That email doesn’t look right. Please check it.","#fbe");if(who)try{localStorage.setItem(WHO,JSON.stringify({name,email:mail}))}catch(e2){}let me="";try{const L=A.L;if(L)me="Player ".concat(A.name,", season ").concat(L.season,", ").concat(L.rec[0].c," points in ").concat(L.rec[0].g," races")}catch(e2){}const g="Race Away",from=who?"From: ".concat(name,"\nReply to: ").concat(mail||"no email given"):"From: anonymous player";const text="".concat(g," feedback\n\n").concat(t,"\n\n").concat(from,"\n").concat(TESTING&&me?me+"\n":"","Test version ").concat(VER,", screen ").concat(innerWidth,"x").concat(innerHeight).concat(installed?", Home Screen":"");const b=q("#fbs"),n=q(".note");if(!b.dataset.share){b.disabled=true;b.textContent="Sending...";try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:(c=>(setTimeout(()=>c.abort(),12e3),c.signal))(new AbortController),body:JSON.stringify(__spreadProps(__spreadValues(__spreadValues({access_key:"42bf55eb-8761-4476-b26d-33bee88d3f88",subject:"".concat(g," feedback from ").concat(name||"an anonymous player"),from_name:g},name?{name}:{}),mail?{email:mail}:{}),{message:text}))}),d=await r.json();if(!r.ok||!d.success)throw 0;q("div").innerHTML="<h2>Thank you".concat(name?", "+esc2(name):"","!</h2><p>Your feedback was sent.").concat(mail?" If you asked a question, we’ll write back to "+esc2(mail)+".":"",'</p><button class="big go">Done</button>');q("button").onclick=()=>o.remove();q("button").focus();return}catch(e2){b.disabled=false;b.dataset.share=1;b.textContent="Share instead";n.textContent="That didn’t go through. Tap Share instead to text or email it to the person who invited you.";return}}try{if(navigator.share){await navigator.share({text});return o.remove()}await navigator.clipboard.writeText(text);n.textContent="Copied. Paste it into a message to the person who invited you."}catch(e2){if(e2.name!="AbortError"){q("#fbt").value=text;q("#fbt").select();n.textContent="Copy this and paste it into a message."}}}});if(/github\.io$|trixongames\.com$/.test(location.hostname)){const vnum=v=>{const[a,b]=v.split(" ")[0].split(".");return a*1e3+ +b};let tagSeen="",askedAt=0;const freshen=async()=>{if(document.hidden||Date.now()-askedAt<2e4)return;askedAt=Date.now();try{const h=await fetch("./",{method:"HEAD",cache:"no-store"}),tag=h.headers.get("etag")||"";if(!h.ok||tag&&tag==tagSeen)return;const t=await(await fetch("./",{cache:"no-store"})).text(),v=(t.match(/const VER='([^']+)'/)||[])[1];tagSeen=tag;if(!v||vnum(v)<=vnum(VER))return;const go=()=>{var _a;if(document.querySelector(".over")||/INPUT|TEXTAREA/.test((_a=document.activeElement)==null?void 0:_a.tagName))return setTimeout(go,3e3);if(sessionStorage.getItem("updated")==location.pathname+v)return;sessionStorage.setItem("updated",location.pathname+v);location.reload()};go()}catch(e){}};document.addEventListener("visibilitychange",freshen);addEventListener("pageshow",freshen);setInterval(freshen,18e5);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}}
+<script>var __defProp=Object.defineProperty;var __defProps=Object.defineProperties;var __getOwnPropDescs=Object.getOwnPropertyDescriptors;var __getOwnPropSymbols=Object.getOwnPropertySymbols;var __hasOwnProp=Object.prototype.hasOwnProperty;var __propIsEnum=Object.prototype.propertyIsEnumerable;var __defNormalProp=(obj,key,value)=>key in obj?__defProp(obj,key,{enumerable:true,configurable:true,writable:true,value}):obj[key]=value;var __spreadValues=(a,b)=>{for(var prop in b||(b={}))if(__hasOwnProp.call(b,prop))__defNormalProp(a,prop,b[prop]);if(__getOwnPropSymbols)for(var prop of __getOwnPropSymbols(b)){if(__propIsEnum.call(b,prop))__defNormalProp(a,prop,b[prop])}return a};var __spreadProps=(a,b)=>__defProps(a,__getOwnPropDescs(b));{const VER="0.5 (Dec 30)";window.TXVER=VER;const sheet=(html,label)=>{const o=document.createElement("div");o.className="over";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",label);o.innerHTML="<div>"+html+"</div>";document.body.append(o);return o};const installed=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle("app",on);document.documentElement.style.setProperty("--full",screen.height+"px")};tall();addEventListener("resize",tall);const TESTING=true,WHO="trixon-feedback";document.addEventListener("click",e=>{if(!e.target.closest("#bFb"))return;let w={};try{w=JSON.parse(localStorage.getItem(WHO))||{}}catch(e2){}let A={};try{A=JSON.parse(localStorage.getItem("raceaway1"))||{}}catch(e2){}const esc2=s=>String(s||"").replace(/[&<>"]/g,c=>"&#"+c.charCodeAt()+";");let reply=false;const o=sheet('<h2>What did you think?</h2><textarea id="fbt" aria-label="What was fun, confusing or broken?" placeholder="What was fun, confusing or broken?" maxlength="2000"></textarea>\n    '.concat(TESTING?"":'<div class="fbw" role="group" aria-label="Would you like a reply?"><button data-w="0" aria-pressed="true">Stay anonymous</button><button data-w="1" aria-pressed="false">I’d like a reply</button></div>','\n    <div id="fbme"').concat(TESTING?"":" hidden",'><label for="fbn">Your name</label><input id="fbn" maxlength="40" autocomplete="name" autocapitalize="words" value="').concat(esc2(w.name||A.name),'"><label for="fbe">Your email').concat(TESTING?" <span>(only if you’d like a reply)</span>":"",'</label><input id="fbe" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" value="').concat(esc2(w.email),'"></div>\n    <p class="fberr" role="alert" hidden></p><button class="big go" id="fbs">Send</button><button class="big" id="fbc">Cancel</button><p class="note" style="margin:0" role="status"></p>'),"Send feedback"),q=x=>o.querySelector(x);const note=()=>q(".note").textContent=(TESTING||reply?"This goes by email to TrixOn Games with your name".concat(TESTING?", record":""," and email, if you add one."):"This goes to TrixOn Games without your name, so we can’t write back.")+" Our form service, Web3Forms, keeps a copy.";note();const wrong=(t,f)=>{q(".fberr").textContent=t;q(".fberr").hidden=false;q(f).focus()};o.addEventListener("click",e2=>{const b=e2.target.closest("[data-w]");if(!b)return;reply=b.dataset.w=="1";for(const x of o.querySelectorAll("[data-w]"))x.setAttribute("aria-pressed",x==b);q("#fbme").hidden=!reply;q(".fberr").hidden=true;note()});q("#fbc").onclick=()=>o.remove();q("#fbs").onclick=async()=>{const t=q("#fbt").value.trim(),who=TESTING||reply,name=who?q("#fbn").value.trim():"",mail=who?q("#fbe").value.trim():"";q(".fberr").hidden=true;if(!t)return wrong("Type your feedback first.","#fbt");if(who&&!name)return wrong("Please add your name so we know who to thank.","#fbn");if(reply&&!mail)return wrong("Add your email so we can write back.","#fbe");if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return wrong("That email doesn’t look right. Please check it.","#fbe");if(who)try{localStorage.setItem(WHO,JSON.stringify({name,email:mail}))}catch(e2){}let me="";try{const L=A.L;if(L)me="Player ".concat(A.name,", season ").concat(L.season,", ").concat(L.rec[0].c," points in ").concat(L.rec[0].g," races")}catch(e2){}const g="Race Away",from=who?"From: ".concat(name,"\nReply to: ").concat(mail||"no email given"):"From: anonymous player";const text="".concat(g," feedback\n\n").concat(t,"\n\n").concat(from,"\n").concat(TESTING&&me?me+"\n":"","Test version ").concat(VER,", screen ").concat(innerWidth,"x").concat(innerHeight).concat(installed?", Home Screen":"");const b=q("#fbs"),n=q(".note");if(!b.dataset.share){b.disabled=true;b.textContent="Sending...";try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:(c=>(setTimeout(()=>c.abort(),12e3),c.signal))(new AbortController),body:JSON.stringify(__spreadProps(__spreadValues(__spreadValues({access_key:"42bf55eb-8761-4476-b26d-33bee88d3f88",subject:"".concat(g," feedback from ").concat(name||"an anonymous player"),from_name:g},name?{name}:{}),mail?{email:mail}:{}),{message:text}))}),d=await r.json();if(!r.ok||!d.success)throw 0;q("div").innerHTML="<h2>Thank you".concat(name?", "+esc2(name):"","!</h2><p>Your feedback was sent.").concat(mail?" If you asked a question, we’ll write back to "+esc2(mail)+".":"",'</p><button class="big go">Done</button>');q("button").onclick=()=>o.remove();q("button").focus();return}catch(e2){b.disabled=false;b.dataset.share=1;b.textContent="Share instead";n.textContent="That didn’t go through. Tap Share instead to text or email it to the person who invited you.";return}}try{if(navigator.share){await navigator.share({text});return o.remove()}await navigator.clipboard.writeText(text);n.textContent="Copied. Paste it into a message to the person who invited you."}catch(e2){if(e2.name!="AbortError"){q("#fbt").value=text;q("#fbt").select();n.textContent="Copy this and paste it into a message."}}}});if(/github\.io$|trixongames\.com$/.test(location.hostname)){const vnum=v=>{const[a,b]=v.split(" ")[0].split(".");return a*1e3+ +b};let tagSeen="",askedAt=0;const freshen=async()=>{if(document.hidden||Date.now()-askedAt<2e4)return;askedAt=Date.now();try{const h=await fetch("./",{method:"HEAD",cache:"no-store"}),tag=h.headers.get("etag")||"";if(!h.ok||tag&&tag==tagSeen)return;const t=await(await fetch("./",{cache:"no-store"})).text(),v=(t.match(/const VER='([^']+)'/)||[])[1];tagSeen=tag;if(!v||vnum(v)<=vnum(VER))return;const go=()=>{var _a;if(document.querySelector(".over")||/INPUT|TEXTAREA/.test((_a=document.activeElement)==null?void 0:_a.tagName))return setTimeout(go,3e3);if(sessionStorage.getItem("updated")==location.pathname+v)return;sessionStorage.setItem("updated",location.pathname+v);location.reload()};go()}catch(e){}};document.addEventListener("visibilitychange",freshen);addEventListener("pageshow",freshen);setInterval(freshen,18e5);if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}}
 </script>
 </body></html>

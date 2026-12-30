@@ -24,7 +24,7 @@ function css(c,D){const root=pc.parse(es.transformSync(c,{loader:'css',target:T,
  const faces=path.join(ROOT,'old/faces');
  for(const g of fs.readdirSync(ROOT).filter(d=>/-test$/.test(d)&&fs.existsSync(path.join(ROOT,d,'index.html'))&&(!only.length||only.includes(d)))){
   const dir=path.join(ROOT,g),f=path.join(dir,'index.html');let t=fs.readFileSync(f,'utf8');console.log(g);
-  for(const s of['faces','faces/cut']){const p=path.join(dir,s);if(fs.existsSync(p)){fs.mkdirSync(path.join(ROOT,'old',s),{recursive:true});for(const n of fs.readdirSync(p).filter(n=>/\.webp$/.test(n))){const o=path.join(ROOT,'old',s,n.replace('.webp','.png'));if(!fs.existsSync(o))await sharp(path.join(p,n)).resize(256,256,{fit:'inside'}).png({palette:true,quality:90}).toFile(o)}}}
+  for(const s of['faces','faces/cut','faces/back']){const p=path.join(dir,s);if(fs.existsSync(p)){fs.mkdirSync(path.join(ROOT,'old',s),{recursive:true});for(const n of fs.readdirSync(p).filter(n=>/\.webp$/.test(n))){const o=path.join(ROOT,'old',s,n.replace('.webp','.png'));if(!fs.existsSync(o))await sharp(path.join(p,n)).resize(256,256,{fit:'inside'}).png({palette:true,quality:90}).toFile(o)}}}
   for(const n of fs.readdirSync(dir).filter(n=>/\.webp$/.test(n)))await sharp(path.join(dir,n)).png({palette:true}).toFile(path.join(dir,n.replace('.webp','.png')));
   if(!t.includes(SNIP)){t=t.replace(/<script>\/\* older browsers get old\.html \*\/[\s\S]*?<\/script>/,'').replace(/<meta charset="?utf-8"?>/i,m=>m+SNIP);if(!t.includes(SNIP))throw g+': no charset tag';fs.writeFileSync(f,t)}
   const files=fs.readdirSync(dir).filter(n=>/\.js$/.test(n)&&!/^(sw|three\.min)\.js$|\.old\.js$/.test(n));

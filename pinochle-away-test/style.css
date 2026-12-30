@@ -76,3 +76,7 @@ section{position:fixed;inset:0;overflow:hidden}
 
 .pl{background:#0009;border-radius:9px;padding:1px 7px 3px}
 .side #bidbar{font-size:13px;padding:7px 10px 9px}#bidbar span{white-space:nowrap}
+/* the Winner ribbon in front of whoever took the trick, and beside the team that won the hand */
+.crown{position:absolute;z-index:40;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:6px 13px 7px 10px;border-radius:99px;font:800 17px/1 Outfit,system-ui,sans-serif;color:#3a2600;background:linear-gradient(#fff3b8,#ffd34d 45%,#eba91c);box-shadow:inset 0 0 0 2px #fff8,0 0 0 2px #7a4f00,0 5px 12px #0007;pointer-events:none;white-space:nowrap;animation:crown .38s cubic-bezier(.3,1.7,.5,1)}.crown svg{width:22px;height:17px;fill:#a34a00}@keyframes crown{0%{transform:translate(-50%,-50%) scale(.2)}}
+.tb th .wtag{display:table!important;margin:0 0 5px auto!important;padding:4px 10px 5px!important;color:#3a2600!important;border-radius:99px;font:800 14px/1 Outfit,system-ui,sans-serif;font-style:normal;color:#3a2600;background:linear-gradient(#ffe79a,#f3b72c)}@media(prefers-reduced-motion:reduce){.crown{animation:none}}
+@media(max-width:350px){.crown{font-size:11px!important;padding:3px 8px!important}}
