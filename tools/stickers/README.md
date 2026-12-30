@@ -1,0 +1,21 @@
+# The Bible sticker book
+
+One book, shared by every TrixOn Bible game. Mike asked for it in all current and future Bible games (Dec 30 2026).
+A child who finishes a stop earns a sticker, taps it, and it goes into its spot. Tapping a sticker later shows the word, what God did and the hand signal. Nothing is ever locked. The same file remembers where the child left off, for the Continue button.
+
+- `engine.js` is the book. `build.py` makes `/stickers` (pictures, words and voice clips) straight from each lesson's `app.js` and `script.json`. Never edit `/stickers` by hand.
+- Stickers and places are kept in the browser under `trixon-bible-book`, only on that device.
+
+## After changing a stop, picture or voice line
+    python3 tools/stickers/build.py
+
+## Adding a lesson (Kingdoms, Captivity...)
+Start from the newest lesson folder, which already has everything below, then:
+1. Add one line to `LESSONS` in `build.py`: id, tab name, color (dark enough for white letters), a new letter, folder.
+2. In the lesson's `app.js`, set `LID` to that id.
+3. Run `build.py`, then the older-phone build (`tools/old-devices`).
+
+What a lesson needs: `<script src="/stickers/book.js">` before `app.js`, `<div id="bkm"></div>` under the Start button, the block marked "The sticker book" in `app.js`, `earn()` around `next` and `order`, `Book.place(LID, i)` in `begin`, `menu()` in `home`, and `importScripts('/stickers/files.js')` with `...STICKERS` in `sw.js`.
+
+## Voice
+`earn`, `c1` to `c5`, `full` and the Ark Away lines are recorded by `build.py tts`. It needs `kokoro-onnx`, `soundfile`, ffmpeg, and `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `/root/tts` (from the kokoro-onnx releases on GitHub). `voice` is Grace, `voice2` is Thomas. To use a person's recording, replace those mp3 files and don't run `tts` again.
