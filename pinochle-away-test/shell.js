@@ -24,7 +24,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#bFb'))return;
     if(who)try{localStorage.setItem(WHO,JSON.stringify({name,email:mail}))}catch(e){}
     let me='';try{const L=A.L;if(L)me=`Player ${A.name}, season ${L.season}, ${L.rec[0].pt} points in ${L.rec[0].g} games`}catch(e){}
     const g='Pinochle Away',from=who?`From: ${name}\nReply to: ${mail||'no email given'}`:'From: anonymous player';
-    const text=`${g} feedback\n\n${t}\n\n${from}\n${TESTING&&me?me+'\n':''}Test version ${VER}, screen ${innerWidth}x${innerHeight}${installed?', Home Screen':''}`;
+    const text=`${g} feedback\n\n${t}\n\n${from}\n${TESTING&&me?me+'\n':''}Demo version ${VER}, screen ${innerWidth}x${innerHeight}${installed?', Home Screen':''}`;
     const b=q('#fbs'),n=q('.note');
     if(!b.dataset.share){b.disabled=true;b.textContent='Sending...';
       try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:(c=>(setTimeout(()=>c.abort(),12000),c.signal))(new AbortController()),

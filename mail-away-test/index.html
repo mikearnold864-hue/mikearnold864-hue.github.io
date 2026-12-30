@@ -5,7 +5,7 @@
 <meta charset="utf-8"><script>/* older browsers get old.html */if((![].at||!window.structuredClone)&&!/old.html/.test(location.pathname))location.replace("old.html"+location.search+location.hash)</script>
 <title>Mail Away</title>
 <meta name="claude:search" content="Playable 3D sample of Mail Away, a word-category solitaire game in a hometown post office. Players sort word postcards into characters' mailboxes by topic, using four columns and a mailbag. Airmail look with a moving sky, a wood desk, hinged mailboxes and an airmail plane. A practice round teaches one move at a time. Similar to word solitaire and association card games.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#4a9be0"><meta name="description" content="Test version of Mail Away, a word sorting game by TrixOn Games.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#4a9be0"><meta name="description" content="Demo version of Mail Away, a word sorting game by TrixOn Games.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mail Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -200,7 +200,7 @@ function chat(f,k,chance=1){if(!A.chat||tut)return;if(Math.random()>chance*(A.ch
 const LV=[{n:'Short route',g:4,sz:[3,4],deal:[2,3,4,4]},{n:'Regular route',g:6,sz:[4,5],deal:[3,4,5,6]},{n:'Tough route',g:8,sz:[4,6],deal:[4,5,6,7]},{n:'Practice round'}];
 const FIVE=5,face=f=>'<img src="faces/'+f+'.webp" alt="">',copy=o=>JSON.parse(JSON.stringify(o));
 let S,lv=1,past=[],sel=null,busy=false,hintN=0;
-const VER='0.14 (Dec 29)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
+const VER='0.15 (Dec 30)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
 const GL=!!window.Post&&Post.init($('gl'));document.body.classList.toggle('gl',GL);$(GL?'scene':'gl').remove();
 
 // ---------- the rules, shared by the player and the game's own route checker
@@ -366,7 +366,7 @@ const how=()=>sheet(`<h2>How to play</h2><p><b>The goal:</b> sort every word int
 $('how1').onclick=howP;$('learn').onclick=()=>practice();
 const LEGAL='© 2026 TrixOn Games. All rights reserved. TrixOn Games™ and the TrixOn logo are trademarks of TrixOn Games. The original artwork, characters, logos, text, sounds and code in this game may not be copied, changed or redistributed without written permission. Fonts and other third-party software belong to their owners and are used under license.';
 const seg=(k,o)=>`<div class="seg" data-k="${k}">${o.map(([v,n])=>`<button data-v="${v}" aria-pressed="${A[k]===v}">${n}</button>`).join('')}</div>`;
-function settings(){sheet(`<h2>Settings</h2><b>Character chatter</b>${seg('chat',[[0,'Off'],[1,'A little'],[2,'Plenty']])}<b>Music</b>${seg('music',[[1,'On'],[0,'Off']])}<b>Sound effects</b>${seg('sound',[[1,'On'],[0,'Off']])}<p class="note">Music and effects follow your phone’s volume buttons.</p><button class="big go" data-close>Done</button><p class="note">Mail Away, test version ${VER}</p><p class="note" id="legal">${LEGAL}</p><p class="note">Characters are fictional. Some honor family members we have lost, and others were inspired by real people. Any other resemblance is coincidental.</p>`);$('sheet').querySelectorAll('.seg').forEach(d=>d.onclick=e=>{const b=e.target.closest('button');if(!b)return;A[d.dataset.k]=+b.dataset.v;keep();if(d.dataset.k==='music'){if(A.music){wake();music()}else musicOn()}if(d.dataset.k==='sound'&&A.sound)setTimeout(()=>snd('full'),60);[...d.children].forEach(x=>x.setAttribute('aria-pressed',x===b));snd('put')})}
+function settings(){sheet(`<h2>Settings</h2><b>Character chatter</b>${seg('chat',[[0,'Off'],[1,'A little'],[2,'Plenty']])}<b>Music</b>${seg('music',[[1,'On'],[0,'Off']])}<b>Sound effects</b>${seg('sound',[[1,'On'],[0,'Off']])}<p class="note">Music and effects follow your phone’s volume buttons.</p><button class="big go" data-close>Done</button><p class="note">Mail Away, demo version ${VER}</p><p class="note" id="legal">${LEGAL}</p><p class="note">Characters are fictional. Some honor family members we have lost, and others were inspired by real people. Any other resemblance is coincidental.</p>`);$('sheet').querySelectorAll('.seg').forEach(d=>d.onclick=e=>{const b=e.target.closest('button');if(!b)return;A[d.dataset.k]=+b.dataset.v;keep();if(d.dataset.k==='music'){if(A.music){wake();music()}else musicOn()}if(d.dataset.k==='sound'&&A.sound)setTimeout(()=>snd('full'),60);[...d.children].forEach(x=>x.setAttribute('aria-pressed',x===b));snd('put')})}
 $('set1').onclick=settings;$('home').onclick=()=>{if(!busy)home()};
 $('menu').onclick=()=>{if(busy)return;sheet('<h2>Paused</h2><button class="big go" data-close>Keep playing</button>'+(tut?'':'<button class="big" data-same>Start this route over</button><button class="big" data-again>Deal a new route</button>')+'<button class="big" data-home>Exit game</button><div class="two"><button class="big" id="how2">Rules</button><button class="big" id="set2">Settings</button></div><button class="big" id="bFb">Feedback</button><a class="fam" href="/"><img src="/trixon-icon.png" alt="" width="42" height="42"><span>More TrixOn family games</span></a>'+(tut?'':'<p class="note" style="text-align:center">Your route is saved. Come back any time.</p>'));$('set2').onclick=settings;$('how2').onclick=howP};
 
@@ -432,7 +432,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#bFb'))return;
     if(who)try{localStorage.setItem(WHO,JSON.stringify({name,email:mail}))}catch(e){}
     let me='';if(S&&!$('play').hidden)me=`${LV[S.lv].n}, ${S.left} topics to go, ${S.moves} moves, ${S.stamps} stamps`;
     const g='Mail Away',from=who?`From: ${name}\nReply to: ${mail||'no email given'}`:'From: anonymous player';
-    const text=`${g} feedback\n\n${t}\n\n${from}\n${TESTING&&me?me+'\n':''}Test version ${VER}, screen ${innerWidth}x${innerHeight}${matchMedia('(display-mode:standalone)').matches||navigator.standalone===true?', Home Screen':''}`;
+    const text=`${g} feedback\n\n${t}\n\n${from}\n${TESTING&&me?me+'\n':''}Demo version ${VER}, screen ${innerWidth}x${innerHeight}${matchMedia('(display-mode:standalone)').matches||navigator.standalone===true?', Home Screen':''}`;
     const b=q('#fbs'),n=q('.note');
     if(!b.dataset.share){b.disabled=true;b.textContent='Sending...';
       try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:(c=>(setTimeout(()=>c.abort(),12000),c.signal))(new AbortController()),
