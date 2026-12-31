@@ -894,9 +894,14 @@ const human=G=>two()||G.turn==0,canAct=G=>human(G)&&!busy&&!view;
 const faceOf=(G,p,m)=>G.ids[p]<-1&&AV[A.net?.opp?.av]?avatar(A.net.opp.av,m):G.ids[p]<0?`<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#231C6B"/><text x="50" y="69" text-anchor="middle" font-size="54" font-weight="800" fill="#fff" font-family="Outfit,sans-serif">${esc((net()?foe():A.name2||'2')[0].toUpperCase())}</text></svg>`:face(G.ids[p],m);
 // where checker number i of player p sits
 function spot(p,n,i,c){if(n==25)return LY.bar(sd(p),i);if(n==0)return LY.off(sd(p),i);return LY.at(absOf(p,n),i,c)}
-function placeMen(G){for(const p of[0,1]){const m=G.b[p],L=men[p];if(L.length!=15||[...Array(26).keys()].some(n=>L.filter(x=>x==n).length!=m[n])){ // keep each checker's identity so it slides from its old place
-      const need=m.slice(),keep=L.map(n=>need[n]>0?(need[n]--,n):-1),left=[];need.forEach((c,n)=>{for(let i=0;i<c;i++)left.push(n)});left.sort((a,b)=>b-a);for(let i=0;i<15;i++)if(keep[i]==null||keep[i]==-1)keep[i]=left.shift();men[p]=keep}}
-  const hold=$('men');for(const p of[0,1]){const cnt={};men[p].forEach((n,i)=>{const k=cnt[n]=(cnt[n]??-1)+1,e=hold.children[p*15+i],[x,y]=spot(p,n,k,G.b[p][n]);e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;const off=n==0;if(e.dataset.o!=off){e.dataset.o=off;e.innerHTML=off?slabArt(p):disc(kOf(p),A.ck,LY.d)}})}}
+// Checkers keep their identity, so each one slides from its old place. seq = when each one reached its row: a newcomer goes on the open end, never in at the rail, and the last one in is the first to leave.
+let seq=[[],[]],came=0;
+function placeMen(G){const moved=[];for(const p of[0,1]){const m=G.b[p],L=men[p];if(L.length!=15||[...Array(26).keys()].some(n=>L.filter(x=>x==n).length!=m[n])){
+      if(L.length!=15)seq[p]=[];const S=seq[p],need=m.slice(),keep=Array(15).fill(-1),left=[];L.map((n,i)=>i).sort((a,b)=>S[a]-S[b]).forEach(i=>{const n=L[i];if(need[n]>0){need[n]--;keep[i]=n}});need.forEach((c,n)=>{for(let i=0;i<c;i++)left.push(n)});left.sort((a,b)=>b-a);for(let i=0;i<15;i++)if(keep[i]==-1){keep[i]=left.shift();S[i]=++came;moved.push([p,i])}men[p]=keep}}
+  const hold=$('men'),bySeq=(a,b)=>seq[a[0]][a[1]]-seq[b[0]][b[1]];let up=moved;if(!hold.all){hold.all=[...hold.children];up=[0,1].flatMap(p=>men[p].map((n,i)=>[p,i])).sort(bySeq)}
+  // the newest is drawn on top, both on the way and where stacks overlap
+  if(up.length){for(const[p,i]of up)hold.append(hold.all[p*15+i]);for(const[p,i]of moved)getComputedStyle(hold.all[p*15+i]).transform}
+  for(const p of[0,1]){const cnt={};men[p].map((n,i)=>i).sort((a,b)=>seq[p][a]-seq[p][b]).forEach(i=>{const n=men[p][i],k=cnt[n]=(cnt[n]??-1)+1,e=hold.all[p*15+i],[x,y]=spot(p,n,k,G.b[p][n]);e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;const off=n==0;if(e.dataset.o!=off){e.dataset.o=off;e.innerHTML=off?slabArt(p):disc(kOf(p),A.ck,LY.d)}})}}
 const slabArt=p=>{const[w,h]=LY.slab,c=CK[A.ck][1+kOf(p)];return`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${Math.min(w,h)*.3}" fill="${c[1]}" stroke="${kOf(p)?'#ffffff9c':c[2]}" stroke-width=".8"/>`};
 function sizeBoard(){const w=$('bdw').clientWidth,h=$('bdw').clientHeight,lf=!!A.left;const flip=flipped();$('bd').style.transform=flip?'rotate(180deg)':'';const key=[w,h,A.turned,lf,BV(),turning(),A.nums,A.table,A.ck,DARK()].join();if(key==artKey&&$('men'))return;artKey=key;
   LY=layout(w,h,A.turned&&!turning()&&!/wide|padb/.test($('g').className),lf,A.nums,$('g').classList.contains('wide')&&!$('g').classList.contains('desk'));const B=$('bd');B.style.width=LY.w+'px';B.style.height=LY.h+'px';B.style.left=Math.round((w-LY.w)/2)+'px';B.style.top=Math.round((h-LY.h)/2)+'px';
@@ -1183,7 +1188,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.38 (Dec 30)';window.TXVER=VER;
+const VER='0.39 (Dec 30)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
