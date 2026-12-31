@@ -21,20 +21,47 @@ CAST={
  'moses':({'am_onyx':.75,'am_michael':.25},.88,.94,0),
  'pharaoh':({'am_adam':.4,'bm_george':.35,'bm_daniel':.25},.95,.95,0),
 }
+# how Noah says it, from the notes in italics in the recording script. speed, pitch, how far the voice rises and falls (1 = as the computer reads it), loudness in dB
+MOOD={
+ 'shout':(.95,1.08,1.55,1.5),    # "All aboard!" called out, the big finish
+ 'joy':(1.12,1.08,1.6,.5),       # excited, proud
+ 'warm':(1.04,1.03,1.45,0),      # big, warm and welcoming; old friends at the door
+ 'ask':(1.06,1.05,1.6,0),        # a real question to a child
+ 'count':(.95,1.03,1.4,0),       # slow and steady, so a child can count along
+ 'story':(1.0,1.0,1.45,-.5),     # telling a grandchild about the big adventure
+ 'soft':(.93,.97,1.3,-2),        # calm, thankful, a little hushed
+}
+# Noah's lines, one mood for each sentence
+SAY={'L':'warm','M':'joy warm','O':'shout joy joy','T':'joy',
+ 'L1':'joy warm ask','L2':'joy warm','O4':'shout warm','O7':'shout soft','O13':'shout warm','O16':'shout warm','O17':'shout joy joy','O19':'shout joy ask','O20':'shout warm',
+ 'S1':'story ask','S2':'ask','S3':'joy','S4':'joy warm','S5':'joy warm','S6':'joy warm','S7':'ask','S8':'ask','S9':'ask','S10':'ask','S11':'ask','S12':'ask','S14':'warm',
+ 'S15':'joy story','S16':'count','S17':'count','S18':'joy','S19':'shout','S20':'story soft','S21':'soft joy','S22':'ask','S23':'soft warm','S24':'joy joy','S25':'joy soft','S26':'joy soft','S27':'story joy','S28':'ask',
+ 'S29':'joy joy','S30':'joy warm','S31':'joy joy','S32':'joy joy','S33':'joy joy','S34':'story','S35':'soft','S36':'soft','T5':'story','T6':'joy warm'}
 FIX=[('LORD','Lord'),('’',"'"),('“',''),('”','')]
 def phon(t):
     for a,b in FIX:t=t.replace(a,b)
     p=K().tokenizer.phonemize(t,'en-us')
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
     return p
-def raw(who,t,sp=1):
-    mix,s,pt,_=CAST[who];v=sum(K().get_voice_style(k)*w for k,w in mix.items()).astype('float32')
+def lift(x,sr,wide):
+    """Widens the rise and fall of the voice around its own middle note"""
+    import parselmouth;from parselmouth.praat import call
+    m=call(parselmouth.Sound(x,sr),'To Manipulation',.01,60,400);t=call(m,'Extract pitch tier')
+    if call(t,'Get number of points')<3:return x
+    n=int(call(t,'Get number of points'));f=[call(t,'Get value at index',i+1) for i in range(n)];mid=float(np.median(f))
+    q=[(call(t,'Get time from index',i+1),float(np.clip(mid*(v/mid)**wide,mid*.6,mid*2.1))) for i,v in enumerate(f)]
+    call(t,'Remove points between',0,len(x)/sr+1)
+    for a,v in q:call(t,'Add point',a,v)
+    call([m,t],'Replace pitch tier');return call(m,'Get resynthesis (overlap-add)').values[0]
+def raw(who,t,sp=1,mood=None):
+    mix,s,pt,_=CAST[who];md=MOOD.get(mood,(1,1,1,0));s*=md[0];pt*=md[1];v=sum(K().get_voice_style(k)*w for k,w in mix.items()).astype('float32')
     x,sr=K().create(phon(t),voice=v,speed=float(np.clip(s*sp/pt,.5,2)),is_phonemes=True)
     i=np.where(np.abs(x)>.008)[0];x=np.r_[x[max(0,i[0]-700):i[-1]+2600]].astype('float64')
+    if md[2]!=1:x=lift(x,sr,md[2])
     x[:300]*=np.linspace(0,1,300);x[-1800:]*=np.linspace(1,0,1800)**1.5
     return x,sr
-def shape(who,x,sr):
-    _,_,pt,room=CAST[who];sf.write(T+'/a.wav',x,sr)
+def shape(who,x,sr,mood=None):
+    _,_,pt,room=CAST[who];pt*=MOOD.get(mood,(1,1))[1];sf.write(T+'/a.wav',x,sr)
     low='equalizer=f=120:t=q:w=1:g=3,equalizer=f=250:t=q:w=1:g=1.5' if who=='god' else 'equalizer=f=190:t=q:w=1:g=2.2'
     echo='aecho=.9:.55:37|61|97:.13|.09|.06' if room else 'aecho=.92:.5:23|41:.07|.045'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',T+'/a.wav','-af',f'asetrate={int(sr*pt)},aresample=44100,highpass=f={45 if room else 65},{low},equalizer=f=3400:t=q:w=1.2:g=-1.2,equalizer=f=7800:t=q:w=1.4:g=-2.5,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160:makeup=1.6,{echo}','-ac','1','-c:a','pcm_f32le',T+'/b.wav'],check=True)
@@ -49,7 +76,7 @@ def line(segs,target=-17,gap=.28,sp=1):
     out=[]
     for s in segs:
         if isinstance(s,(int,float)):out.append(np.zeros(int(44100*s)));continue
-        y=shape(s[0],*raw(s[0],s[1],sp));y=y*10**((target-lufs(y))/20)
+        md=s[2] if len(s)>2 else None;y=shape(s[0],*raw(s[0],s[1],sp,md),md);y=y*10**((target+(MOOD[md][3] if md else 0)-lufs(y))/20)
         if out and np.any(out[-1]):out.append(np.zeros(int(44100*gap)))
         out.append(y)
     y=np.concatenate(out);pk=10**(-1.5/20)
@@ -68,12 +95,13 @@ s=open(R+'ark-away-test/index.html').read()
 L=json.JSONDecoder().raw_decode(s[s.index('LNS={"A1"')+4:])[0]
 for k,t in L.items():
     if k in('P2','Q11','R2','R10'):P['ark',k]=[('god',t)]
-    elif k[0] in 'LMNOST':P['ark',k]=[('noah',t)]
+    elif k[0] in 'LMNOST':
+        q=re.findall(r'[^.!?]+[.!?]+',t);w=(SAY.get(k) or SAY.get(k[0],'warm')).split();P['ark',k]=[('noah',a.strip(),w[min(i,len(w)-1)]) for i,a in enumerate(q)]
 for k,t in(('N2','Two! Four!'),('N3','Two! Four! Six!'),('N4','Two! Four! Six! Eight!')):
     q=[]
-    for w in t.split():q+=[('noah',w),.32]
+    for w in t.split():q+=[('noah',w,'count'),.32]
     P['ark',k]=q[:-1]
-P['ark','S13']=[('noah','Yum!'),.1,('noah','Yum!')]
+P['ark','S13']=[('noah','Yum!','joy'),.1,('noah','Yum!','warm')]
 for l,ks in {'beginnings':['3-v','5-v','7-v'],'wanderings':['1-v','2-v','3-v','4-v','5-v'],'promised-land':['1-v'],'kingdoms':['4-v'],'captivity':['2-v'],'jesus-comes':['7-v']}.items():
     J=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines']
     for k in ks:P[l,f'voice/{k}']=[('god',J[k]['t'])]
