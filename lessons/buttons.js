@@ -1,0 +1,73 @@
+// The Full screen and Submit feedback buttons, shared by every Follow the Steps lesson. How to add it to a new lesson: tools/stickers/README.md
+// Kept in plain older-style script, so the same file runs on old phones. It goes after app.js.
+(function () {
+  var D = document, R = D.documentElement, nt = D.getElementById('nt'), GAME = D.title,
+    q = function (i) { return D.getElementById(i); },
+    safe = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt() + ';'; }); },
+    app = matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
+  var css = D.createElement('style');
+  css.textContent = '.sm3.six{grid-template-columns:repeat(3,1fr)!important}.sm3.six button{grid-column:auto!important}' +
+    '.fbf textarea,.fbf input{display:block;width:100%;border:2px solid #177e8c;border-radius:14px;padding:11px 14px;margin:0 0 12px;font:500 17px Outfit,system-ui,sans-serif;color:#1b2a49;background:#fff;resize:none;-webkit-user-select:text;user-select:text;touch-action:auto}.fbf textarea{height:130px}.fbf label{display:block;font-weight:700;font-size:16px;margin-bottom:5px}.fbf label span{font-weight:500}.fbf .er{color:#a3122a;font-weight:700}.fbf .nt{font-size:14px;line-height:1.45}';
+  D.head.appendChild(css);
+  function page(title, body) {
+    nt.innerHTML = '<div class="bar"><div><h2>' + title + '</h2><button data-a="close">Main menu</button></div></div><div class="sheet">' + body + '</div>';
+    nt.hidden = false; nt.scrollTop = 0; nt.querySelector('button').focus({ preventScroll: true });
+  }
+
+  // Full screen. Android, iPad and computers can hide the browser bar. An iPhone only does it for a Home Screen icon, so there the button shows how.
+  var go = R.requestFullscreen || R.webkitRequestFullscreen, can = go && (D.fullscreenEnabled || D.webkitFullscreenEnabled), ip = /iPhone|iPod/.test(navigator.userAgent), full;
+  function isFull() { return D.fullscreenElement || D.webkitFullscreenElement; }
+  function leave() { if (isFull()) (D.exitFullscreen || D.webkitExitFullscreen).call(D); }
+  function icon() { page('See the whole screen', '<p>An iPhone only hides the web address bar when the lesson opens from its own icon.</p><ol class="hst"><li><b>Tap the Share button.</b>In Safari it may be behind the ••• button.</li><li><b>Tap Add to Home Screen.</b>You may need to scroll down to find it.</li><li><b>Open the lesson from the new icon.</b></li></ol><p>Each icon keeps its own sticker book, so stickers earned here won’t show there.</p><button class="b" data-a="close">OK</button>'); }
+  function label() { if (full) full.textContent = isFull() ? 'Exit full screen' : 'Full screen'; }
+  if (!app && (can || ip)) {
+    var row = D.querySelector('#menu .sm3'); full = D.createElement('button'); full.setAttribute('data-full', '');
+    row.insertBefore(full, row.querySelector('[data-a=exit]')); row.classList.add('six'); label();
+    D.addEventListener('fullscreenchange', label); D.addEventListener('webkitfullscreenchange', label);
+  }
+  function toggle() {
+    if (!can) return icon();
+    if (isFull()) return leave();
+    var p = go.call(R, { navigationUI: 'hide' });
+    if (p && p.catch) p.catch(function () { if (ip) icon(); });
+  }
+
+  // Send feedback. Same form as the other TrixOn games, but only a grown-up can reach it, past the sum.
+  // TESTING true: we ask who is writing. Set it to false at launch: the name becomes optional.
+  var TESTING = true, WHO = 'trixon-feedback';
+  function feedback() {
+    var w = {}; try { w = JSON.parse(localStorage.getItem(WHO)) || {}; } catch (e) { }
+    // iPads show a warning when someone types while a web page is full screen
+    if (/iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) leave();
+    page('Submit feedback', '<div class="fbf"><label for="fbt">What was fun, confusing or broken?</label><textarea id="fbt" maxlength="2000"></textarea><label for="fbn">Your name' + (TESTING ? '' : ' <span>(optional)</span>') + '</label><input id="fbn" maxlength="40" autocomplete="name" autocapitalize="words" value="' + safe(w.name) + '"><label for="fbe">Your email <span>(only if you’d like a reply)</span></label><input id="fbe" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" value="' + safe(w.email) + '"><p class="er" id="fber" role="alert" hidden></p><p class="nt" id="fbno" role="status">For grown-ups only. Please leave out your child’s name. This goes by email to TrixOn Storytelling with your name, and your email if you add one. Our form service, Web3Forms, keeps a copy.</p></div><button class="b" data-fb="send">Send</button><button class="b alt" data-a="grown">Cancel</button>');
+  }
+  function wrong(t, f) { q('fber').textContent = t; q('fber').hidden = false; q(f).focus(); }
+  function send(b) {
+    var t = q('fbt').value.trim(), name = q('fbn').value.trim(), mail = q('fbe').value.trim(), n = q('fbno'); q('fber').hidden = true;
+    if (!t) return wrong('Type your feedback first.', 'fbt');
+    if (TESTING && !name) return wrong('Please add your name so we know who to thank.', 'fbn');
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return wrong('That email doesn’t look right. Please check it.', 'fbe');
+    try { localStorage.setItem(WHO, JSON.stringify({ name: name, email: mail })); } catch (e) { }
+    var text = GAME + ' feedback\n\n' + t + '\n\nFrom: ' + (name || 'anonymous') + '\nReply to: ' + (mail || 'no email given') + '\nDemo version, screen ' + innerWidth + 'x' + innerHeight + (app ? ', Home Screen' : '');
+    if (b.dataset.share) return share(text, n);
+    b.disabled = true; b.textContent = 'Sending...';
+    var msg = { access_key: '42bf55eb-8761-4476-b26d-33bee88d3f88', subject: GAME + ' feedback from ' + (name || 'an anonymous player'), from_name: GAME, message: text }; if (name) msg.name = name; if (mail) msg.email = mail;
+    var over = false, fail = function () { if (over) return; over = true; b.disabled = false; b.dataset.share = 1; b.textContent = 'Share instead'; n.textContent = 'That didn’t go through. Tap Share instead to text or email it to the person who invited you.'; };
+    setTimeout(fail, 12000);
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(msg) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.success) throw 0; }); })
+      .then(function () { over = true; if (D.contains(b)) page('Thank you' + (name ? ', ' + safe(name) : '') + '!', '<p>Your feedback was sent.' + (mail ? ' If you asked a question, we’ll write back to ' + safe(mail) + '.' : '') + '</p><button class="b" data-a="close">Done</button>'); })
+      .catch(fail);
+  }
+  function share(text, n) {
+    var hand = function () { q('fbt').value = text; q('fbt').select(); n.textContent = 'Copy this and paste it into a message.'; };
+    if (navigator.share) navigator.share({ text: text }).catch(function (e) { if (e.name !== 'AbortError') hand(); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { n.textContent = 'Copied. Paste it into a message to the person who invited you.'; }, hand);
+    else hand();
+  }
+
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b === full) toggle(); else if (b.dataset.fb === 'open') feedback(); else if (b.dataset.fb === 'send') send(b);
+  });
+})();

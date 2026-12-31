@@ -17,5 +17,8 @@ Start from the newest lesson folder, which already has everything below, then:
 
 What a lesson needs: `<script src="/stickers/book.js">` before `app.js`, `<div id="bkm"></div>` under the Start button, the block marked "The sticker book" in `app.js`, `earn()` around `next` and `order`, `Book.place(LID, i)` in `begin`, `menu()` in `home`, and `importScripts('/stickers/files.js')` with `...STICKERS` in `sw.js`.
 
+## Full screen and Submit feedback
+Both live in `/lessons/buttons.js`, one file for every Follow the Steps lesson. A lesson needs `<script src="/lessons/buttons.js"></script>` right after `app.js`, `'/lessons/buttons.js'` in the `sw.js` list, `<button class="b alt" data-fb="open">Submit feedback</button>` in `grown`, and the feedback line under Privacy in `grown` and `settings`. The file adds the Full screen button to the front menu by itself. The lesson's name in the feedback email comes from the page title.
+
 ## Voice
 `earn`, `c1` to `c5`, `full` and the Ark Away lines are recorded by `build.py tts`. It needs `kokoro-onnx`, `soundfile`, ffmpeg, and `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `/root/tts` (from the kokoro-onnx releases on GitHub). `voice` is Grace, `voice2` is Thomas. To use a person's recording, replace those mp3 files and don't run `tts` again.
