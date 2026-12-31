@@ -460,6 +460,8 @@ const CAST=[null,
  {n:'The Mayor',b:'Greets everyone. Usually out of the office, cruising',s:{wall:.8,deep:1}},
  {n:'Doctor Larry',b:'The Doctor is in, and he’s serving slices',s:{hit:.5,deep:1}}];
 // what they say when they hit you, when you hit them, when they roll doubles, and when they win
+// one line from a list, kept the same while the page is redrawn
+const oneOf=(x,g)=>Array.isArray(x)?x[(g.qi??=Math.random()*60|0)%x.length]:x;
 const TALK=[null,
  ['Sorry, honey! Had my hands full!','Oh! I took my eye off that one.','Doubles? I already have too much to carry!','That was fun! Now, where did I leave my keys?'],
  ['Bless you, but I had to.','Lord, give me patience.','Doubles! Praise the Lord and pass the mayonnaise!','Good game! ’Mater sandwich?'],
@@ -473,8 +475,8 @@ const TALK=[null,
  ['Patience, kid. I was waiting for that.','Good shot. You earned it.','That’ll do.','You played well. I played longer.'],
  ['Hit. Your turn. Go.','Fine. Fine! Roll already.','Doubles! Finally, some speed!','Great. New game. I already set it up.'],
  ['Whoa there, partner!','Knocked clean off my horse again.','Well, butter my biscuit!','Hold on. I won?'],
- ['I counted eleven ways to do that.','You left me no choice but to admire it.','Doubles. One chance in six, exactly.','Every little detail adds up.'],
- ['Hey there! Coming through!','You got me! How’s your mother, by the way?','Doubles! Shake my hand!','To be the champ, you gotta beat the Champ!'],
+ [['I counted eleven ways to do that.','That’s what a good breakfast will do.'],['You left me no choice but to admire it.','Very sharp! Somebody got their eight hours.'],['Doubles. One chance in six, exactly.','Doubles! That’s my second workout today.'],['Every little detail adds up.','Good game! Now let’s all go for a walk.']],
+ [['Hey there! Coming through!','Smooth sailing, folks!'],['You got me! How’s your mother, by the way?','Man overboard! Good shot!'],'Doubles! Shake my hand!','To be the champ, you gotta beat the Champ!'],
  ['Sliced it! Good luck returning that one.','Good shot! I’ll walk that one off.','Doubles! My favorite, on the court and off.','Now that’s a trophy for the wall!']];
 function tablesFor(L,r){const o=[...Array(15).keys()].map(i=>(i+r)%15),t=[[15,o[0]]];for(let i=1;i<8;i++)t.push([o[i],o[15-i]]);return t.map(x=>x.map(y=>L.slot[y]))}
 const newSlots=()=>shuffle([...Array(16).keys()]);
@@ -965,10 +967,10 @@ function pausePanel(G){
   if(!G.quick)return`<h2>Give up this match?</h2><p>It counts as a loss for you.</p><button class="big go" data-b="quit">Give up</button><button class="big" data-b="pause">Keep playing</button>`;
   return`<h2>Restart with a new game?</h2><p>This match ends and doesn’t count.</p><button class="big go" data-b="again">${two()?'Same two players':'Play '+esc(N[1])+' again'}</button><button class="big" data-b="pick">${two()?'Change players':'Pick someone else'}</button><button class="big" data-b="pause">Cancel</button>`}
 function result(G){const w=G.win,over=G.phase=='over',me=!two()&&w==0,nm=esc(N[w]),what=over?(needOf(G.R)==1?'the game':'the match'):'this game',kind=G.drop?`${esc(N[1-w])} gave up the double.`:G.kind==2?'It’s a gammon! '+(two()?esc(N[1-w])+' didn’t':me?'They didn’t':'You didn’t')+' take any checkers off.':G.kind==3?'It’s a backgammon, the biggest win there is!':'';
-  return`<div class="ph"><div>${faceOf(G,w,'glad')}</div><h2>${me?'You win':nm+' wins'} ${what}!</h2></div>${kind||G.R.pts?`<p>${kind}${G.R.pts?` ${me?'You get':nm+' gets'} ${plural(G.got,'point')}.`:''}</p>`:''}${!two()&&!net()&&w?`<div class="tk" style="color:var(--ink)"><p style="grid-column:1/3;background:#F6E7CB">“${TALK[G.ids[1]][3]}”</p></div>`:''}<div class="tally"><div>${esc(two()?N[0]:'You')}<b>${G.score[0]}</b></div><div>${esc(N[1])}<b>${G.score[1]}</b></div></div>${over?diceTable(G.roll[0],G.roll[1],N[1]):''}${net()?nextBtn(over)+'<button class="big" data-b="menu">Main menu</button>':`<button class="big go" data-b="next">${!over?'Next game':G.quick?'Play again':'See the standings'}</button>${over&&G.quick?`<button class="big" data-b="pick">${two()?'Change players':'Pick someone else'}</button><button class="big" data-b="menu">Main menu</button>`:''}`}`}
+  return`<div class="ph"><div>${faceOf(G,w,'glad')}</div><h2>${me?'You win':nm+' wins'} ${what}!</h2></div>${kind||G.R.pts?`<p>${kind}${G.R.pts?` ${me?'You get':nm+' gets'} ${plural(G.got,'point')}.`:''}</p>`:''}${!two()&&!net()&&w?`<div class="tk" style="color:var(--ink)"><p style="grid-column:1/3;background:#F6E7CB">“${oneOf(TALK[G.ids[1]][3],G)}”</p></div>`:''}<div class="tally"><div>${esc(two()?N[0]:'You')}<b>${G.score[0]}</b></div><div>${esc(N[1])}<b>${G.score[1]}</b></div></div>${over?diceTable(G.roll[0],G.roll[1],N[1]):''}${net()?nextBtn(over)+'<button class="big" data-b="menu">Main menu</button>':`<button class="big go" data-b="next">${!over?'Next game':G.quick?'Play again':'See the standings'}</button>${over&&G.quick?`<button class="big" data-b="pick">${two()?'Change players':'Pick someone else'}</button><button class="big" data-b="menu">Main menu</button>`:''}`}`}
 // ---- the flow of a turn
 const later=(ms,fn)=>{timer=setTimeout(fn,ms)};
-const quip=(G,k)=>{if(!two()&&!net())spoke=`${N[1]}: “${TALK[G.ids[1]][k]}”`};
+const quip=(G,k)=>{if(!two()&&!net())spoke=`${N[1]}: “${oneOf(TALK[G.ids[1]][k],{})}”`};
 function go(){clearTimeout(timer);const G=A.G;if(A.screen!='play'||!G)return;busy=false;if(net()){noMv=false;setTimeout(pump,0)}save();if(faceTurn(G))return;
   if(G.phase=='done'||G.phase=='over'){if(!G.tallied){G.tallied=true;if(!two()&&!net()){const F=A.F??=[0,1].map(()=>({n:0,d:0,s:0}));for(const p of[0,1])for(const k of['n','d','s']){F[p][k]+=G.roll[p][k]-(G.seen?.[p][k]||0)}G.seen=G.roll.map(x=>({...x}))}if(G.phase=='over')record();save()}
     if(told!=G.no+G.phase&&!view){busy=true;draw();return later(wait(700),()=>{busy=false;told=G.no+G.phase;draw();const mine=two()||!G.win;Sound.play(mine?'win':'lose');if(mine)confetti()})}return draw()}
@@ -1153,7 +1155,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.35 (Dec 30)';window.TXVER=VER;
+const VER='0.36 (Dec 30)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
