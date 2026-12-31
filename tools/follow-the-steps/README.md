@@ -45,6 +45,7 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Feet are clear of steps, chairs and rocks.** Look at everyone's feet close up, soldiers above all. A resting hand hangs outside the robe, never in it.
 - **Clothes of everyone who moves.** `kit/clothes.cjs <lesson> <name> "0,1,2"` follows everyone who walks, turns, kneels or sits, with close-up pictures, and lists sleeves and arms that jump. Someone in a short tunic keeps bare legs and feet when kneeling, and a hand glides to its next place (both in people.js now).
 - **Hands in the background matter too.** Followers standing by fold their hands, pray or comfort each other, turned so the hands can be seen.
+- **Raised hands have palms up.** Whenever people praise, thank God or celebrate with arms lifted, the palms turn up, never limp and facing down. `palmsUp()` in people.js does it for anyone with both open hands lifted and leaves frightened people and one-handed waves alone; `a.palms0 = 1` turns it off for someone. Signals use `put()`, so give a praise signal `[.5, .3, .62]` and `[-.3, .9, -.1]`.
 - **Move a person once per frame.** Calling `on()` twice in one frame with different places makes them march on the spot for good.
 - **The empty tomb** has plenty of linen, and the face cloth rolled up by itself (John 20:6-7).
 - **Heavy things look heavy.** The cross Jesus carries is as big as the ones on the hill, nearly twice his height. It rests on the shoulder away from the camera so his face shows, both hands hold it, he bends under it and its foot drags.
