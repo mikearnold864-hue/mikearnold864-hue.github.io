@@ -11,3 +11,9 @@ Everything for children (Ark Away, every Follow the Steps lesson, and any new on
 - Copyright: "© 2026 TrixOn Storytelling. All rights reserved. TrixOn Storytelling™ and the TrixOn Storytelling logo are trademarks of TrixOn Storytelling." Copy the full `LEGAL` text from that game's `app.js`.
 - The website shows both logos side by side, and the Children's programming tab switches to the TrixOn Storytelling copyright line.
 - Spanish Ark Away is `ark-away-es-test/`. It is its own copy with its own sticker book inside the page (saved under `trixon-bible-book-es`), so a change to the English game or to `/stickers` does not reach it.
+
+## Demo apps
+
+Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on the end) and go out under TrixOn Media: the swoosh and gold star logo, and "© 2026 TrixOn Media. All rights reserved."
+
+- Pickle Away is in `pickle-away-test/`: `rules.js` is what a group is and who may do what, `app.js` is the screens. The live groups run in `online-table/src/club.js`. After changing `rules.js`, run `npm run rules` in `online-table`, then `npm run dev` and `node check-club.mjs`.

@@ -8,3 +8,5 @@ for(const[name,dir,end,out]of LIST){const t=read(`../${dir}/index.html`),a=t.ind
 // The online block in each game is copied from client.js, so every game connects the same way.
 const block=read('client.js').trimEnd();for(const[name,dir]of LIST){const f=here(`../${dir}/index.html`),h=readFileSync(f,'utf8'),a=h.indexOf('//ONLINE  '),e='//ONLINEEND',b=h.indexOf(e,a);if(a<0||b<a)throw Error(name+': online block not found');
   if(process.argv[2]=='check'){if(h.slice(a,b+e.length)!=block)throw Error(name+': online block is out of step. Run: npm run rules')}else writeFileSync(f,h.slice(0,a)+block+h.slice(b+e.length));console.log(name,'online block matches')}
+// Pickle Away keeps its rules in a file of their own, shared as they are.
+{const s='// Copied from pickle-away-test/rules.js by sync-rules.mjs. Do not edit here.\n'+read('../pickle-away-test/rules.js');if(process.argv[2]=='check'){if(read('src/club-rules.js')!=s)throw Error('pickle rules are out of step. Run: npm run rules')}else writeFileSync(here('src/club-rules.js'),s);console.log('pickle rules match')}

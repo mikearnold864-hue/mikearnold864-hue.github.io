@@ -2,6 +2,8 @@
 import{DurableObject}from'cloudflare:workers';
 import*as flip from'./flip.js';
 import*as gammon from'./backgammon.js';
+import{Club,club}from'./club.js'; // Pickle Away groups
+export{Club};
 
 // ---- each game: which house rules are allowed, how to start, and what a player may do. act() changes the game and returns
 // what happened, so the other device can show it, or false if it isn't allowed. s is the seat asking, 0 or 1.
@@ -30,7 +32,8 @@ const ok=o=>!!o&&(/^https:\/\/(www\.)?trixongames\.com$/.test(o)||o=='https://mi
 const newCode=()=>{let s='';while(s.length<5){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<ABC.length*9)s+=ABC[x%ABC.length]}return s};
 
 export default{async fetch(q,env){
-  const u=new URL(q.url),m=u.pathname.match(/^\/(new|room\/([A-Z0-9]{5}))$/);
+  const u=new URL(q.url);if(u.pathname.startsWith('/club'))return club(q,env,ok);
+  const m=u.pathname.match(/^\/(new|room\/([A-Z0-9]{5}))$/);
   if(!m)return new Response(u.pathname=='/'?'The TrixOn online table is running.':'Not found',{status:u.pathname=='/'?200:404});
   if(q.headers.get('Upgrade')!='websocket')return new Response('This address is for the games.',{status:426});
   if(!ok(q.headers.get('Origin')))return new Response('Not allowed',{status:403});

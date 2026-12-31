@@ -14,4 +14,8 @@ Each game has `ONLINE_TABLE`, the address of this service. While it is empty, pl
 A push to `main` that changes this folder puts the new version online by itself once Cloudflare is connected.
 A room is erased 7 days after its last move, or 1 day after it was opened if nobody joins.
 
+## Pickle Away groups
+
+The same service also holds the Pickle Away groups, one Durable Object per group (`src/club.js`). These do have members and typed chat, and hold names and cell numbers, so nothing from them is ever logged. `src/club-rules.js` is a copy of `pickle-away-test/rules.js`; never edit it here. `check-club.mjs` tests it. A group is erased when its leader deletes it, or after a year with no use.
+
 © 2026 TrixOn Games. All rights reserved.
