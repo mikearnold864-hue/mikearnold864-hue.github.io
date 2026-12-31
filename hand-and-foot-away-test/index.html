@@ -265,8 +265,8 @@ const CAST=[null,
  {n:'Popsie',b:'Shrewd and rarely wrong',s:{slip:0,pile:2}},
  {n:'Steve',b:'No patience. He’s already on the next game',s:{slip:.12,wilds:1,pile:6}},
  {n:'Younger Brooks',sn:'Younger',b:'He’s fallen off his horse one too many times',s:{slip:.4}},
- {n:'Patrice',b:'Faithful, loves the details. Smartest in the room',s:{slip:.03,guard:1}},
- {n:'The Mayor',b:'Greets everyone',s:{slip:0,wilds:0,pile:3}},
+ {n:'Patrice',b:'The healthy one. She’s not a doctor, but should be',s:{slip:.03,guard:1}},
+ {n:'The Mayor',b:'Greets everyone. Usually out of the office, cruising',s:{slip:0,wilds:0,pile:3}},
  {n:'Doctor Larry',b:'The Doctor is in, and he’s serving slices',s:{slip:.03,pile:2}}];
 // ---- season: 16 players at four tables. In 5 rounds everyone sits with everyone once, then the seats are mixed again. Partners change every game.
 const SEASON=10,blank=()=>Array.from({length:16},()=>({w:0,g:0,s:0,pt:0,t:0})),newSlots=()=>shuffle([...Array(16).keys()]);
@@ -569,7 +569,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.24 (Dec 30)';window.TXVER=VER;
+const VER='0.25 (Dec 30)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

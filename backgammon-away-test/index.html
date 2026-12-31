@@ -456,8 +456,8 @@ const CAST=[null,
  {n:'Popsie',b:'Shrewd and rarely wrong',s:{deep:1}},
  {n:'Steve',b:'No patience. He’s already on the next game',s:{stay:1.4,slip:.12}},
  {n:'Younger Brooks',sn:'Younger',b:'He’s fallen off his horse one too many times',s:{slip:.55}},
- {n:'Patrice',b:'Faithful, loves the details. Smartest in the room',s:{deep:1}},
- {n:'The Mayor',b:'Greets everyone',s:{wall:.8,deep:1}},
+ {n:'Patrice',b:'The healthy one. She’s not a doctor, but should be',s:{deep:1}},
+ {n:'The Mayor',b:'Greets everyone. Usually out of the office, cruising',s:{wall:.8,deep:1}},
  {n:'Doctor Larry',b:'The Doctor is in, and he’s serving slices',s:{hit:.5,deep:1}}];
 // what they say when they hit you, when you hit them, when they roll doubles, and when they win
 const TALK=[null,
@@ -1153,7 +1153,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.34 (Dec 30)';window.TXVER=VER;
+const VER='0.35 (Dec 30)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
