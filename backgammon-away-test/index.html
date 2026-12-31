@@ -846,16 +846,32 @@ const Sound={ctx:null,noise:null,
   tone(c,out,f,at,len,vol,type='triangle',to=f){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(to,at+len);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(out);o.start(at);o.stop(at+len+.02)},
   hiss(c,out,at,len,vol,f,to=f){if(!this.noise||this.noise.sampleRate!=c.sampleRate){const b=this.noise=c.createBuffer(1,c.sampleRate*.4,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
     const n=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();n.buffer=this.noise;b.type='bandpass';b.Q.value=.8;b.frequency.setValueAtTime(f,at);b.frequency.exponentialRampToValueAtTime(to,at+len);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+len*.15);g.gain.exponentialRampToValueAtTime(.0001,at+len);n.connect(b).connect(g).connect(out);n.start(at);n.stop(at+len)},
+  // The whole roll is worked out sample by sample: dice shaken in a leather cup, then thrown on a felt-lined board.
+  // sh = seconds of shaking, ev = [time, force] of every bounce on the board. No knock has a note in it, and no two are alike.
+  roll(c,sh,ev){const sr=c.sampleRate,R=Math.random,TAU=6.2832,last=ev.length?ev[ev.length-1][0]:0,N=Math.ceil(sr*(sh+last+.4)),x=new Float32Array(N);
+    // die against die: clashing tones that die within a few thousandths of a second. dull = how much the cup or the felt muffles it
+    const clack=(at,v,dull)=>{const o=Math.round(at*sr);if(o<0||o>=N||v<.003)return;
+      for(let m=0;m<4;m++){const w=TAU*(1700+R()*1900+m*1250)*dull/sr,d=Math.exp(-1/(sr*(.0025+R()*.004)/(1+m*.4))),L=Math.min(N-o,sr*.03|0);let g=v*(.1+R()*.24)/(1+m*.5),h=R()*TAU;for(let i=0;i<L;i++){x[o+i]+=g*Math.sin(h);h+=w;g*=d}}};
+    // die against felt: a soft padded thump. It swells for a moment, because cloth gives, and the harder it lands the fuller it is
+    const thump=(at,v)=>{const o=Math.round(at*sr);if(o<0||o>=N||v<.003)return;const L=Math.min(N-o,sr*.2|0),rise=sr*(.0035-.0015*v),d=Math.exp(-1/(sr*(.012+.019*v))),k=1-Math.exp(-TAU*(480+520*v+R()*260)/sr),k2=1-Math.exp(-TAU*170/sr),w=TAU*(120+R()*80)/sr,d2=Math.exp(-1/(sr*.034));let g=v*6.5,a=v*v*.55,l=0,l2=0,l3=0,z=0;
+      for(let i=0;i<L;i++){const u=Math.min(1,i/rise);l+=k*((R()*2-1)-l);l2+=k*(l-l2);l3+=k*(l2-l3);z+=k2*(l3-z);x[o+i]+=u*(g*(l3-z)+a*Math.sin(w*i));if(i>rise)g*=d;a*=d2}};
+    // shaking: the dice crash together at each end of the shake, in loose bunches
+    if(sh){const n=Math.max(1,Math.round(sh/.14)),w=sh/n;for(let i=0;i<n;i++){const o=(i+.3+R()*.2)*w;thump(o,.26+R()*.1);for(let m=0,q=5+R()*4|0;m<q;m++)clack(o+(R()+R()-1)*w*.42,.3+.6*R()*R(),.6+R()*.16)}}
+    // the throw
+    let e=0;for(const[at,f]of ev){const v=(.05+Math.pow(Math.min(1,f*1.1),1.3)*.95)*Math.exp(-(at-ev[0][0])/.62)*(.8+R()*.2),o=sh+at;thump(o,v);clack(o+.001,v*.2,.5+R()*.12);if(v>.15&&R()<.7){const u=o+.009+R()*.016;thump(u,v*(.25+R()*.3))}
+      if(v>.3&&e<3&&R()<.55){e++;clack(o+.02+R()*.03,.16+R()*.2,.8+R()*.15)}} // now and then the two dice touch
+    // rolling over the cloth: a soft brushing that rises and falls with the bounces
+    if(ev.length){let l=0,z=0,g=0,j=0;const k=1-Math.exp(-TAU*1500/sr),k2=1-Math.exp(-TAU*380/sr),d=Math.exp(-1/(sr*.09)),up=1-Math.exp(-1/(sr*.012));let t=0;for(let i=Math.round(sh*sr);i<N;i++){while(j<ev.length&&i>=(sh+ev[j][0])*sr)t=Math.max(t,(.03+ev[j][1]*.13)*Math.exp(-(ev[j++][0]-ev[0][0])/.8));t*=d;g+=up*(t-g);l+=k*((R()*2-1)-l);z+=k2*(l-z);x[i]+=(l-z)*g*(.75+.25*Math.sin(i/sr*TAU*17))}}
+    // a little of the room, so it sounds like one place and not separate clicks
+    const y=x.slice();for(const[d,g]of[[.0083,.17],[.0137,.13],[.0229,.09],[.0371,.05]]){const D=Math.round(d*sr);let l=0;for(let i=D;i<N;i++){l+=.25*(x[i-D]-l);y[i]+=l*g}}
+    let pk=0;for(let i=0;i<N;i++){y[i]=Math.tanh(y[i]*1.3);pk=Math.max(pk,Math.abs(y[i]))}
+    const b=c.createBuffer(1,N,sr),D=b.getChannelData(0),F=sr*.05|0;for(let i=0;i<N;i++)D[i]=y[i]*.95/(pk||1)*Math.min(1,(N-i)/F);return b},
   put(c,out,k,t){const T=(...a)=>this.tone(c,out,...a),H=(...a)=>this.hiss(c,out,...a);
     if(k=='deal')for(let i=0;i<13;i++)H(t+i*.05,.05,.35,2600+i%3*300);
     if(k=='card'){H(t,.06,.7,1900);T(170,t,.09,.5,'sine',70)}
     if(k=='trump'){H(t,.08,.8,1300);T(130,t,.18,.7,'sine',50)}
     if(k=='slide')H(t,.22,.35,700,2600);
-    // two dice in a cupped hand, then every knock on the wood at the moment it is seen, harder knocks louder and lower
-    if(k=='dice'){const S=this.sh||0,knock=(at,v,f)=>{T(f*(1+Math.random()*.14),at,.045,.5*v,'triangle',f*.55);T(f*2.6,at,.018,.2*v,'square',f*1.7);H(at,.03,.75*v,2600+f);if(v>.45)T(150,at,.09,.45*v,'sine',75)};
-      for(let i=0,at=t+.02;at<t+S-.05;i++,at+=.036+Math.random()*.03)knock(at,.22+.2*Math.random(),i%2?1250:980);
-      for(const[at,v]of(this.ev||[]).slice(0,46))knock(t+S+at,.3+.7*Math.min(1,v*1.25),v>.5?560:820)}
-    if(k=='dice1'){H(t,.04,.8,2900);T(760,t,.05,.45,'triangle',420);T(820,t+.07,.05,.35,'triangle',460)}
+    if(k=='dice'||k=='dice1'){const n=c.createBufferSource();n.buffer=k=='dice'?this.roll(c,this.sh||0,this.ev||[]):this.roll(c,0,[[0,.9],[.012,.4],[.085,.55],[.1,.3],[.15,.32],[.19,.2],[.222,.13],[.246,.08]]);n.connect(out);n.start(t)}
     if(k=='hit'){H(t,.05,.9,2100);T(420,t,.06,.5,'triangle',210);T(130,t,.16,.7,'sine',55);T(700,t+.09,.05,.3,'triangle',380)}
     if(k=='take'){T(440,t,.12,.22);T(554,t+.1,.2,.22)}
     if(k=='lose1'){T(330,t,.16,.22);T(247,t+.15,.3,.22)}
@@ -1167,7 +1183,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.37 (Dec 30)';window.TXVER=VER;
+const VER='0.38 (Dec 30)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
