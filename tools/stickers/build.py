@@ -32,6 +32,7 @@ for id,name,color,c,folder in LESSONS:
         st.append([s['word'],k,s['sum'],s['move']])
     book.append(dict(id=id,name=name,color=color,ask='Do the hand signal',s=st))
 for q in ARK['s']:shutil.copy(f'{HERE}/art/{q[1]}.svg',OUT)
+shutil.copy(f'{HERE}/art/trixon.png',OUT) # the small T logo in the corner of every page
 book.append(ARK)
 if 'tts' in sys.argv:
     import numpy as np,soundfile as sf
@@ -48,5 +49,5 @@ for d in CAST:
 js=open(HERE+'/engine.js',encoding='utf8').read().replace('/*BOOK*/[]',json.dumps(book,ensure_ascii=False,separators=(',',':')))
 open(OUT+'/book.js','w',encoding='utf8').write(js)
 # what each game saves so the book opens without a connection
-L=['/stickers/book.js']+[f"/stickers/{q[1]}.svg" for b in book for q in b['s']]+[f'/stickers/voice/{k}.mp3' for k in('earn','c1','c2','c3','c4','c5','full')]
-open(OUT+'/files.js','w').write('self.STICKERS='+json.dumps(L)+';\n');print(len(L)-8,'stickers')
+L=['/stickers/book.js','/stickers/trixon.png']+[f"/stickers/{q[1]}.svg" for b in book for q in b['s']]+[f'/stickers/voice/{k}.mp3' for k in('earn','c1','c2','c3','c4','c5','full')]
+open(OUT+'/files.js','w').write('self.STICKERS='+json.dumps(L)+';\n');print(len(L)-9,'stickers')

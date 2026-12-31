@@ -4,6 +4,7 @@ One book, shared by every TrixOn Bible game. Mike asked for it in all current an
 A child who finishes a stop earns a sticker, taps it, and it goes into its spot. Tapping a sticker later shows the word, what God did and the hand signal. Nothing is ever locked. The same file remembers where the child left off, for the Continue button.
 
 - `engine.js` is the book. `build.py` makes `/stickers` (pictures, words and voice clips) straight from each lesson's `app.js` and `script.json`. Never edit `/stickers` by hand.
+- The small TrixOn T logo in the bottom right corner of every passport page comes from `art/trixon.png` (Mike asked for it Dec 31 2026). New lessons get it by themselves.
 - Stickers and places are kept in the browser under `trixon-bible-book`, only on that device.
 
 ## After changing a stop, picture or voice line
