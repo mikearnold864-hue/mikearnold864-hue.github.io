@@ -1,0 +1,15 @@
+// Phone alerts: the web push standard (RFC 8291 and 8292), written out so nothing has to be installed. © 2026 TrixOn Media. All rights reserved.
+const te=new TextEncoder(),cat=(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let i=0;for(const x of a){o.set(x,i);i+=x.length}return o};
+export const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),un64=s=>Uint8Array.from(atob(String(s).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const EC={name:'ECDH',namedCurve:'P-256'},SIG={name:'ECDSA',namedCurve:'P-256'};
+const hkdf=async(salt,ikm,info,n)=>new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt,info},await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']),n*8));
+// Only the real alert services of Chrome, Firefox, Apple and Windows, so this can't be pointed at anything else.
+export const okSub=s=>{try{const u=new URL(s.endpoint),k=un64(s.keys.p256dh),a=un64(s.keys.auth);return u.protocol=='https:'&&!u.port&&s.endpoint.length<800&&/(^|\.)(fcm\.googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)$/.test(u.hostname)&&k.length==65&&k[0]==4&&a.length==16}catch(e){return false}};
+export async function seal(keys,text,test){const ua=un64(keys.p256dh),mine=test?.pair||await crypto.subtle.generateKey(EC,true,['deriveBits']),pub=new Uint8Array(await crypto.subtle.exportKey('raw',mine.publicKey)),salt=test?.salt||crypto.getRandomValues(new Uint8Array(16));
+  const shared=new Uint8Array(await crypto.subtle.deriveBits({name:'ECDH',public:await crypto.subtle.importKey('raw',ua,EC,false,[])},mine.privateKey,256)),ikm=await hkdf(un64(keys.auth),shared,cat(te.encode('WebPush: info\0'),ua,pub),32);
+  const key=await crypto.subtle.importKey('raw',await hkdf(salt,ikm,te.encode('Content-Encoding: aes128gcm\0'),16),'AES-GCM',false,['encrypt']),iv=await hkdf(salt,ikm,te.encode('Content-Encoding: nonce\0'),12);
+  return cat(salt,new Uint8Array([0,0,16,0,65]),pub,new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,cat(te.encode(text),new Uint8Array([2])))))}
+export async function newKeys(){const p=await crypto.subtle.generateKey(SIG,true,['sign','verify']);return{pub:b64(await crypto.subtle.exportKey('raw',p.publicKey)),jwk:await crypto.subtle.exportKey('jwk',p.privateKey)}}
+export async function pass(v,endpoint){const h=b64(te.encode('{"typ":"JWT","alg":"ES256"}'))+'.'+b64(te.encode(JSON.stringify({aud:new URL(endpoint).origin,exp:Math.floor(Date.now()/1e3)+43200,sub:'https://trixongames.com'}))),k=await crypto.subtle.importKey('jwk',v.jwk,SIG,false,['sign']);
+  return`vapid t=${h}.${b64(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,te.encode(h)))}, k=${v.pub}`}
+export async function send(v,sub,msg){const r=await fetch(sub.endpoint,{method:'POST',headers:{Authorization:await pass(v,sub.endpoint),'Content-Encoding':'aes128gcm','Content-Type':'application/octet-stream',TTL:'43200',Urgency:'high'},body:await seal(sub.keys,JSON.stringify(msg)),redirect:'manual'});await r.body?.cancel();return r.status}
