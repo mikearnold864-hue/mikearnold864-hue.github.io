@@ -782,10 +782,15 @@ const titleArt=()=>`<div style="width:304px;margin:42px auto 0;border-radius:12p
 const slot=m=>A.mode==m&&A.G||A.slots[m];
 function drawTitle(){$('bMe').innerHTML=face(0)+'Play as';$('bMe').setAttribute('aria-label',ME?'Playing as the '+AV[ME][1].toLowerCase()+'. Change character':'Play as: choose your character');fitFan();$('fan').firstChild.innerHTML='<div class="ta">'+titleArt()+'</div>';const L=A.L,g=slot('l');$('bPlay').firstChild.textContent=alive(g)?'Continue season':'Play the season';
   $('bPlay').lastChild.textContent=!L?'10 matches, 15 characters':L.champ!=null?`Season ${L.season} is over`:`Season ${L.season}, match ${L.round+1} of ${lenOf(L)}`;
-  $('bOne').textContent=alive(slot('q'))?'Resume quick':'Quick game';$('bTwo').textContent=netOn()?'Back to '+foe():alive(slot('t'))?'Resume 2 players':'2 players';fitTitle();fitButtons($('title'))}
+  $('bOne').textContent='Quick game';$('bTwo').textContent=netOn()?'Back to '+foe():'2 players';fitTitle();fitButtons($('title'))}
 function playLeague(){if(!A.L)return show('name');if(A.L.champ!=null||A.L.mine)return show('league');use('l');alive(A.G)?show('play'):start()}
 $('bPlay').onclick=playLeague;
-$('bOne').onclick=()=>{A.np=1;if(alive(slot('q'))){use('q');return show('play')}show('new')};$('bTwo').onclick=()=>{A.np=2;if(netOn())return netBack();if(TABLE)return show('net');if(alive(slot('t'))){use('t');return show('play')}show('new')};
+$('bOne').onclick=()=>{A.np=1;alive(slot('q'))?askGame('q'):show('new')};$('bTwo').onclick=()=>{A.np=2;if(netOn())return netBack();if(TABLE)return show('net');alive(slot('t'))?askGame('t'):show('new')};
+// a game is waiting: pick it up again, or set up a new one. The old game is kept until the new one starts
+function askGame(m){const o=document.createElement('div'),h=m=='t'?'You have a 2 player game going':'You have a quick game going',shut=()=>{o.remove();removeEventListener('keydown',esc1)},esc1=e=>{if(e.key=='Escape')shut()};o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',h);
+  o.innerHTML=`<div><h2>${h}</h2><p>Pick up where you left off, or start over with a new game.</p><button class="big go" data-q="on">Continue that game</button><button class="big" data-q="new">Start a new game</button><button class="big" data-q="no">${A.screen=='title'?'Main menu':'Go back'}</button></div>`;
+  o.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset.q;shut();if(q=='on'){use(m);show('play')}if(q=='new')show('new')};
+  document.body.append(o);addEventListener('keydown',esc1);o.querySelector('button').focus()}
 $('bStand').onclick=()=>show(A.L?'league':'name');$('bSet').onclick=()=>{warn='';ret='title';show('settings')};
 for(const[b,s]of[['bRules','rules'],['bThemes','themes'],['bHow','how'],['bCrew','crew']])$(b).onclick=()=>{ret='title';show(s)};
 $('who').oninput=e=>{A.draft=e.target.value;$('bJoin').disabled=!A.draft.trim()};
@@ -1063,7 +1068,7 @@ $('panel').onclick=e=>{const b=e.target.closest('[data-b]'),G=A.G;if(!b||busy)re
 const ONLINE_TABLE='wss://mikearnold864-hue-github-io.mikearnold864.workers.dev'; // the online table's address. Empty: playing on two devices stays hidden
 const ON={game:'backgammon',title:'Backgammon Away',R:()=>({...full(),even:A.even}),paint:()=>A.dark?1:0,picker:()=>seg('dark',[[false,ckName(0)],[true,ckName(1)]],'Your checkers'),
  rules:()=>`${full().pts?`First to ${full().pts} points`:{one:'Single game',b3:'2 out of 3',b5:'3 out of 5'}[full().match]}, ${A.even?'even dice':'pure luck dice'}${full().pts&&full().cube?', with the doubling cube':''}.`,
- here(){A.np=2;if(alive(slot('t'))){use('t');return show('play')}show('new')},use(){use('n')},clear(){if(A.mode=='n'){A.G=null;use('q')}},
+ here(){A.np=2;alive(slot('t'))?askGame('t'):show('new')},use(){use('n')},clear(){if(A.mode=='n'){A.G=null;use('q')}},
  idle:()=>A.screen=='play'&&net()&&!busy&&!rolling&&!(A.G?.phase=='open'&&A.G.open),redraw(){if(A.G)draw()},recolor(){if(A.G&&A.screen=='play'){diceKey='';draw()}},
  swap(g){const s=a=>a&&[a[1],a[0]],y=p=>p==null?p:1-p,u=l=>l.map(x=>({...x,b:s(x.b)}));return{...g,b:s(g.b),turn:1-g.turn,score:s(g.score),gam:s(g.gam),roll:s(g.roll),own:y(g.own),win:y(g.win),loser:y(g.loser),open:s(g.open),undo:u(g.undo),last:g.last&&{...g.last,p:1-g.last.p,undo:u(g.last.undo)},hist:g.hist.map(h=>({...h,w:1-h.w})),rl:g.rl?.map(([p,a,b])=>[1-p,a,b]),log:null}},
  adopt(g){const G={...g,ids:[0,-2],quick:true,picked:true};A.slots.n=G;if(net()){A.G=G;names();sel=null;tip='';hintMv=null;noMv=false;busy=false;men=[[],[]];told=G.phase=='done'||G.phase=='over'?G.no+G.phase:''}},
@@ -1188,7 +1193,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.40 (Dec 30)';window.TXVER=VER;
+const VER='0.41 (Dec 31)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
