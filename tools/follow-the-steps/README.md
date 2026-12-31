@@ -2,9 +2,9 @@
 
 Everything Mike has asked for so far, as of Dec 31 2026. A new lesson should have all of it before he sees it.
 
-**Next:** New Testament 3, **Jesus Dies and Lives**. Planned stops: Palm Branches, Last Supper, Garden, Trial, Cross, Empty Tomb, Jesus Appears, Ascension. Then 4, **The Church Begins**: Pentecost, Lame Man Walks, Sharing, Stephen, Philip, Saul, Cornelius, Peter Freed. The full outline is in the [Lesson 1 script](https://claude.ai/artifact/9fSGMn4oWqvvLisMAm3Tto).
+**Next:** New Testament 4, **The Church Begins**. Planned stops: Pentecost, Lame Man Walks, Sharing, Stephen, Philip, Saul, Cornelius, Peter Freed. The full outline is in the [Lesson 1 script](https://claude.ai/artifact/9fSGMn4oWqvvLisMAm3Tto).
 
-Start from `follow-the-steps-jesus-ministers-test`. It is the newest and has every fix below.
+Start from `follow-the-steps-jesus-dies-and-lives-test`. It is the newest and has every fix below.
 
 ## In every lesson
 
@@ -13,7 +13,7 @@ Start from `follow-the-steps-jesus-ministers-test`. It is the newest and has eve
 - Sticker book page, with the small T logo. Add the lesson to `tools/stickers/build.py` and the places in `tools/stickers/engine.js`.
 - "Let's walk on" lights up when the signals are done.
 - **Tell it back:** the order game, then the child teaches each place. **Skip ahead** plays it back by itself with the signals; Pause, 3 sec and My turn show while it runs.
-- Verses to remember, then Talk about it. Jesus Ministers also has the Lord's Prayer there ("trespasses", traditional wording).
+- Verses to remember, then Talk about it. Jesus Ministers alone has the Lord's Prayer there ("trespasses", traditional wording).
 - Grown-ups behind a multiplication question: voice script, where each scene comes from, Submit feedback.
 - How to play, Lead your child, Hand signals, Settings with Grace and Thomas.
 - TrixOn Storytelling logo and copyright, "Demo version", "All rights reserved".
@@ -40,17 +40,19 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 
 - Accurate enough for a longtime Bible teacher. Every scene has its passage in CHECK, with anything simplified or our own said plainly there.
 - Gentle for young children. For the Trial and the Cross: no blood or wounds up close, tell it simply, and move on to hope.
+- How Jesus Dies and Lives did it: the cross is only seen from far away with robed figures, the beating and mocking are left out and CHECK says so, and Lead your child has a part called The sad part. Peter, his friends and the women show the sadness.
 - References are shown, not spoken. Verses are the World English Bible, word for word.
 - Jesus' voice is `jesus` in `tools/voices/build.py`. Keep it the same in every lesson. God's own words use `god`.
 - Jesus' face, hair and red and white robe stay the same (`jes()` in `kit/src/props.js`). So do the disciples (`DISC`).
 
 ## The kit
 
-`kit/` holds what built Jesus Ministers. Copy it to a work folder outside the site (paths inside expect `/home/claude/l2`) and point it at the new lesson.
+`kit/` holds what built Jesus Dies and Lives (the Jesus Ministers scenes are in the history, commit dc914c9). Copy it to a work folder outside the site (paths inside expect `/home/claude/l3`) and point it at the new lesson.
 
 - `src/s1.js` to `s8.js` are the scenes, `props.js` the people and things, `pose.js` the signals, `tall.js` the phone cameras. `mk.py` puts them together into `world.js`. It expects `base_world.js`, the Jesus Comes `world.js` from before Dec 31 2026 (`git show 7bfa313:follow-the-steps-jesus-comes-test/world.js`), and adds `ground.py`.
-- `script.py` and `rec.py` write and record the lines. `app.py` made the first `app.js`; later changes (the prayer, Skip ahead) were made straight in the lesson's `app.js`, so copy that instead.
-- `go.sh` takes pictures, `goz.sh` close-ups (`ZOOM='[x,y,z,camx,camy,camz]'`), `play.cjs` plays the whole lesson like a child, `ahead_run.cjs` tests Skip ahead, `perf.cjs` shows how heavy each scene is (stay near 900 draws and 1.5 million triangles).
+- `script.py` and `rec.py` write and record the lines. `app.py` makes `app.js`, `index.html`, `sw.js` and the manifest out of the lesson before, with the new pictures, sounds, music and words; run it again after a change and don't edit those files by hand. `hear.py` listens to every line with a speech recognizer.
+- `go.sh` takes pictures (`one.sh` without rebuilding), `z.sh` several close-ups at once, `first.cjs` and `icons.py` the front pictures, `play.cjs w h out from to` plays stops like a child (several runs side by side are quicker), `ahead_run.cjs` tests Skip ahead, `perf.cjs` shows how heavy each scene is (stay near 900 draws and 1.5 million triangles), `draws.cjs` the same for one stop, line by line. Walls of many blocks need `bake()`; back-row people `lite: 1`.
+- For a big sky moment, the last number in a shot goes below zero (about -1.1) so the camera sits low and looks up.
 
 ## Before pushing
 
