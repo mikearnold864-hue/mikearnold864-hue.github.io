@@ -2,7 +2,7 @@
 """Records the computer voices for Ark Away and Follow the Steps, and puts them in the games. See README.md.
     python3 tools/voices/build.py ark            every Noah and God line in Ark Away
     python3 tools/voices/build.py moses 3-3 3-5  only those lines
-Games: ark, moses, beginnings, wanderings, promised-land, kingdoms, captivity, jesus-comes"""
+Games: ark, moses, beginnings, wanderings, promised-land, kingdoms, captivity, jesus-comes, jesus-ministers"""
 import re,json,os,sys,base64,subprocess,tempfile,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../');T=tempfile.mkdtemp()
@@ -20,6 +20,8 @@ CAST={
  'reader':({'bm_george':.6,'bm_daniel':.4},.86,1,0),                     # Bible verses
  'moses':({'am_onyx':.75,'am_michael':.25},.88,.94,0),
  'pharaoh':({'am_adam':.4,'bm_george':.35,'bm_daniel':.25},.95,.95,0),
+ 'jesus':({'am_michael':.7,'am_liam':.3},.86,.96,0),                     # matched by measurement to his lines in Jesus Comes
+ 'peter':({'am_onyx':.45,'am_fenrir':.55},.98,1.02,0),'andrew':({'am_puck':.6,'am_adam':.4},.92,1,0),'son':({'am_puck':.5,'am_liam':.5},.86,1.05,0),'father':({'bm_george':.5,'am_onyx':.5},.9,.93,0),
 }
 # how Noah says it, from the notes in italics in the recording script. speed, pitch, how far the voice rises and falls (1 = as the computer reads it), loudness in dB
 MOOD={
@@ -111,6 +113,12 @@ for n,c in enumerate(J['ten']):
     a=J['lines'][f'c-{n+1}']['t'];x,y=a.split(c['v']);Q['wanderings',f'c-{n+1}']=[x.strip(),c['v'],y.strip()]
 for (l,k),q in Q.items():
     for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w if i%2==0 else 'god',t) for i,t in enumerate(q)]
+# Jesus Ministers: every line is recorded here, apart from the shared 9- lines, which come from Jesus Comes
+SPD={'3-6':.82,'8-6':.86,'3-4':1.08,'6-7':1.06,'6-4':.94,'6-6':.92}
+for k,v in json.load(open(R+'follow-the-steps-jesus-ministers-test/script.json'))['lines'].items():
+    if k[0]=='9' and k not in('9-4','9-9'):continue
+    w=v['who']
+    for d,g in((('voice','grace'),('voice2','thomas')) if w=='Storyteller' else (('voice',{'Scripture':'reader'}.get(w,w.lower())),)):P['jesus-ministers',f'{d}/{k}']=[(g,v['t'])]
 # ---- record, then put the lines in the games
 def ms(b):
     open(T+'/m.mp3','wb').write(b);return round(float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',T+'/m.mp3'],capture_output=True,text=True,check=True).stdout)*1000)
@@ -119,7 +127,7 @@ def main(game,ids):
     if not ks or set(ids)-set(ks):raise SystemExit(f'{game}: unknown line {sorted(set(ids)-set(ks))}, or a line this tool leaves alone')
     new={}
     for k in ks:
-        mp3(line(P[game,k]),T+'/n.mp3','80k' if game=='moses' else '64k');new[k]=open(T+'/n.mp3','rb').read();print(game,k,flush=True)
+        mp3(line(P[game,k],sp=SPD.get(k.split('/')[-1],1) if game=='jesus-ministers' else 1),T+'/n.mp3','80k' if game=='moses' else '64k');new[k]=open(T+'/n.mp3','rb').read();print(game,k,flush=True)
     if game=='ark':
         f=R+'ark-away-test/index.html';s=open(f,encoding='utf8').read();D=json.JSONDecoder()
         i=s.index('const VO=')+9;VO,e=D.raw_decode(s[i:]);j=s.index('VD={',i)+3;VD,e2=D.raw_decode(s[j:])
