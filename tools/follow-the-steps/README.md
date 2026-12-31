@@ -47,6 +47,7 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Hands in the background matter too.** Followers standing by fold their hands, pray or comfort each other, turned so the hands can be seen.
 - **Move a person once per frame.** Calling `on()` twice in one frame with different places makes them march on the spot for good.
 - **The empty tomb** has plenty of linen, and the face cloth rolled up by itself (John 20:6-7).
+- **Heavy things look heavy.** The cross Jesus carries is as big as the ones on the hill, nearly twice his height. It rests on the shoulder away from the camera so his face shows, both hands hold it, he bends under it and its foot drags.
 - When something is wrong in one lesson, check and fix it in all of them.
 
 ## Story
@@ -62,6 +63,8 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 ## The kit
 
 `kit/` holds what built The Church Begins (Jesus Dies and Lives is in the history, commit 54bb33d; Jesus Ministers, commit dc914c9). Copy it to a work folder outside the site (paths inside expect `/home/claude/l4`) and point it at the new lesson.
+
+The newest scenes of Jesus Dies and Lives are in `lesson3-src/`. Change those, not the older copies in the history.
 
 - `src/s1.js` to `s8.js` are the scenes, `props.js` and `props4.js` the people and things (`props4.js` is new: a pool with a full baptism, a carriage, chains, an iron gate, the great sheet, the heavens open), `pose.js` the signals, `tall.js` the phone cameras. `mk.py` puts them together into `world.js`. It expects `base_world.js`, the Jesus Comes `world.js` from before Dec 31 2026 (`git show 7bfa313:follow-the-steps-jesus-comes-test/world.js`), and adds `ground.py`.
 - `script.py` and `rec.py` write and record the lines. `app.py` makes `app.js`, `index.html`, `sw.js` and the manifest out of the lesson before, with the new pictures, sounds, music and words; run it again after a change and don't edit those files by hand. `hear.py` listens to every line with a speech recognizer.
