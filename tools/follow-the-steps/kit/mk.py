@@ -26,6 +26,7 @@ from ground import fix
 import engfix
 for o,n in engfix.FIX:
     if o in eng:eng=rep(eng,o,n)
+    elif o in tail1:tail1=rep(tail1,o,n)
     else:tail2=rep(tail2,o,n)
 eng=engfix.lend(eng)
 eng=rep(eng,"light: o.light || 1.4","light: o.light === undefined ? 1.4 : o.light")

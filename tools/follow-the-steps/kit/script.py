@@ -69,7 +69,7 @@ dict(word='Jesus Appears',ref='John 20:29',tap=1,ask='Tap the man in the garden.
     (J,'Peace be with you!'),
     (S,'He showed them his hands and his side. He even ate some fish! He was really alive.'),
     (S,'But Thomas was not there. He said, I won’t believe it, until I see him.'),
-    ('Thomas','My Lord, and my God!')],
+    ('Thomas','My Lord and my God!')],
  move='Touch one hand, and then the other. Then point to your eyes. We saw him!',sum='Jesus’ friends saw him. He is alive!'),
 dict(word='Ascension',ref='Matthew 28:20',tap=4,ask='Tap Jesus, and look up!',vt=['Behold, I am with you always,','even to the end of the age.'],
  L=[(S,'For forty days, Jesus was with his friends. He taught them about God’s kingdom.'),
@@ -78,7 +78,7 @@ dict(word='Ascension',ref='Matthew 28:20',tap=4,ask='Tap Jesus, and look up!',vt
     (J,'Go, and tell everyone, everywhere! I am with you always.'),
     (S,'Then Jesus was lifted up, up, into the sky! And a cloud hid him from their eyes.'),
     ('Angel','Why do you stand looking up? Jesus will come back, the same way you saw him go.'),
-    (S,'So they went back to Jerusalem, full of joy. Soon, they would tell the whole world!')],
+    (S,'So they went back to Jerusalem, full of joy! Soon, they would tell the whole world!')],
  move='Lift your hands up, up, and look to the sky. Then point all around. Go and tell!',sum='Jesus went up to heaven, and he is with us always.')]
 # A week passes before Thomas answers: a line of its own in the same stop
 STOPS[6]['L'].insert(7,(S,'A week later, Jesus came again. Thomas saw him, and this is what he said.'))

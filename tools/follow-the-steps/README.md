@@ -41,6 +41,12 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Signals that swap things** (bread, then a cup) put the first down low and bring the next up in one movement.
 - **Forearms stay in front of the robe,** joined to their sleeves, and arms aren't thin. `reach()` in people.js looks after this now. Praying hands are palm to palm.
 - **Voices:** listen for odd words. "Beautiful" lost its t; `phon()` in `tools/voices/build.py` fixes it. `kit/bt.py` checks a recording with a speech recognizer.
+- **Last letters of a line:** the computer voice can add a breath after a final d ("my God" came out as "my Gods"), and "joy" came out as "jolly". `clean_d()` and `phon()` in `tools/voices/build.py` fix these. Run `kit/hear.py` over every line and listen to the words it misses.
+- **Feet are clear of steps, chairs and rocks.** Look at everyone's feet close up, soldiers above all. A resting hand hangs outside the robe, never in it.
+- **Clothes of everyone who moves.** `kit/clothes.cjs <lesson> <name> "0,1,2"` follows everyone who walks, turns, kneels or sits, with close-up pictures, and lists sleeves and arms that jump. Someone in a short tunic keeps bare legs and feet when kneeling, and a hand glides to its next place (both in people.js now).
+- **Hands in the background matter too.** Followers standing by fold their hands, pray or comfort each other, turned so the hands can be seen.
+- **Move a person once per frame.** Calling `on()` twice in one frame with different places makes them march on the spot for good.
+- **The empty tomb** has plenty of linen, and the face cloth rolled up by itself (John 20:6-7).
 - When something is wrong in one lesson, check and fix it in all of them.
 
 ## Story

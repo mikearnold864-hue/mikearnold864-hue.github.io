@@ -13,7 +13,7 @@ for l in sys.argv[1:]:
     if s.count("light: o.light || 1.4")==1:s=s.replace("light: o.light || 1.4","light: o.light === undefined ? 1.4 : o.light");did.append('light')
     open(p,'w',encoding='utf8').write(s)
     p=R+l+'/people.js';q=open(p,encoding='utf8').read()
-    for f in (engfix.people,engfix.arms,engfix.full):
+    for f in (engfix.people,engfix.arms,engfix.full,engfix.hands):
         try:q=f(q);did.append(f.__name__)
         except AssertionError:did.append('no '+f.__name__)
     open(p,'w',encoding='utf8').write(q);print(l,did)

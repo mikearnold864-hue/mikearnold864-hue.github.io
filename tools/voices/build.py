@@ -31,6 +31,7 @@ MOOD={
  'ask':(1.06,1.05,1.6,0),        # a real question to a child
  'count':(.95,1.03,1.4,0),       # slow and steady, so a child can count along
  'story':(1.0,1.0,1.45,-.5),     # telling a grandchild about the big adventure
+ 'awe':(.92,1.04,1.6,.5),        # Thomas, amazed: "My Lord and my God!"
  'soft':(.93,.97,1.3,-2),        # calm, thankful, a little hushed
 }
 # Noah's lines, one mood for each sentence
@@ -44,6 +45,7 @@ def phon(t):
     for a,b in FIX:t=t.replace(a,b)
     p=K().tokenizer.phonemize(t,'en-us')
     p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
+    p=p.replace('dʒˈɔɪ','ʤˈY') # joy: otherwise it comes out as "jolly" or "johnny"
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
     return p
 def lift(x,sr,wide):
@@ -69,6 +71,13 @@ def shape(who,x,sr,mood=None):
     echo='aecho=.9:.55:37|61|97:.13|.09|.06' if room else 'aecho=.92:.5:23|41:.07|.045'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',T+'/a.wav','-af',f'asetrate={int(sr*pt)},aresample=44100,highpass=f={45 if room else 65},{low},equalizer=f=3400:t=q:w=1.2:g=-1.2,equalizer=f=7800:t=q:w=1.4:g=-2.5,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160:makeup=1.6,{echo}','-ac','1','-c:a','pcm_f32le',T+'/b.wav'],check=True)
     return sf.read(T+'/b.wav')[0]
+def clean_d(y,sr=44100):
+    """Softens the breath after a last d, so "God" is never heard as "Gods" """
+    from scipy.signal import butter,sosfilt
+    n=int(.01*sr);hs=sosfilt(butter(4,3500,'hp',fs=sr,output='sos'),y);e=np.array([np.sqrt(np.mean(hs[i:i+n]**2)) for i in range(0,len(y)-n,n)])
+    s=len(e)-45;k=s+int(np.argmax(e[s:]));i=(k-12+int(np.argmin(e[k-12:k])))*n+int(.004*sr)
+    lo=sosfilt(butter(4,1800,'lp',fs=sr,output='sos'),y[i:]);z=y.copy();z[i:]=lo*.45*np.exp(-np.arange(len(lo))/(.035*sr));w=int(.004*sr);u=np.linspace(0,1,w);z[i:i+w]=y[i:i+w]*(1-u)+z[i:i+w]*u;return z
+CLEAN={('jesus-dies-and-lives','voice/7-9')}  # lines that need it
 def lufs(x):
     import pyloudnorm as p
     y=np.r_[x]
@@ -130,6 +139,10 @@ for k,v in json.load(open(R+'follow-the-steps-jesus-dies-and-lives-test/script.j
     if k[0]=='9' and k not in('9-4','9-9'):continue
     w=v['who']
     for d,g in((('voice','grace'),('voice2','thomas')) if w=='Storyteller' else (('voice',{'Scripture':'reader','Thomas':'thomasd'}.get(w,w.lower())),)):P['jesus-dies-and-lives',f'{d}/{k}']=[(g,v['t'])]
+for d,w in(('voice','grace'),('voice2','thomas')):P['jesus-dies-and-lives',d+'/8-7']=[(w,'So they went back to Jerusalem, full of joy!'),(w,'Soon, they would tell the whole world!')]  # two sentences, so "joy" ends cleanly
+P['jesus-dies-and-lives','voice/7-9']=[('thomasd','My Lord, and my God!','awe')]  # the comma keeps the "and" clear
+CAST['angel1']=({'bf_isabella':.5,'af_aoede':.5},.92,1.04,0)  # the shepherds' angel in Jesus Comes
+P['jesus-comes','voice/4-3']=[('angel1','Don’t be afraid! I bring you good news of great joy, for all the people.'),('angel1','A Savior is born!')]
 # ---- record, then put the lines in the games
 def ms(b):
     open(T+'/m.mp3','wb').write(b);return round(float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',T+'/m.mp3'],capture_output=True,text=True,check=True).stdout)*1000)
@@ -138,7 +151,9 @@ def main(game,ids):
     if not ks or set(ids)-set(ks):raise SystemExit(f'{game}: unknown line {sorted(set(ids)-set(ks))}, or a line this tool leaves alone')
     new={}
     for k in ks:
-        mp3(line(P[game,k],sp={'jesus-ministers':SPD,'jesus-dies-and-lives':SPX}.get(game,{}).get(k.split('/')[-1],1)),T+'/n.mp3','80k' if game=='moses' else '64k');new[k]=open(T+'/n.mp3','rb').read();print(game,k,flush=True)
+        y=line(P[game,k],sp={'jesus-ministers':SPD,'jesus-dies-and-lives':SPX}.get(game,{}).get(k.split('/')[-1],1))
+        if (game,k) in CLEAN:y=clean_d(y)
+        mp3(y,T+'/n.mp3','80k' if game=='moses' else '64k');new[k]=open(T+'/n.mp3','rb').read();print(game,k,flush=True)
     if game=='ark':
         f=R+'ark-away-test/index.html';s=open(f,encoding='utf8').read();D=json.JSONDecoder()
         i=s.index('const VO=')+9;VO,e=D.raw_decode(s[i:]);j=s.index('VD={',i)+3;VD,e2=D.raw_decode(s[j:])
