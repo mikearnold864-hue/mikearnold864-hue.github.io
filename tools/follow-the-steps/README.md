@@ -33,6 +33,13 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Hands stay in view** for the whole signal, held in front and away from the robe.
 - **People who touch** (a hug, a hand on a shoulder) don't sink into each other or cover a face.
 - **Big moments look big.** The full net tips the boat. The twelve baskets are large and heaped, and disciples carry them up the hill to the crowd. Show people doing the work, not only standing.
+- **Walks look like walking.** Watch them as a film strip (`kit/film.cjs`), not one picture. Nobody marches on the spot while a voice speaks, and slow walks take small steps. `kit/place.cjs <lesson>` lists anyone whose legs move while they stay put, or who slides.
+- **Getting on, sitting down and standing up** are checked every fifth of a second. Hips rise steadily, knees bend together, and nothing passes through the animal or the chair.
+- **The picture never races.** When a stop changes place, the camera cuts under the fade. Between shots it starts and stops softly.
+- **Flames flicker, rooms don't.** The light a flame throws stays steady. Rooms set `roomK` so one warm light from above gives soft shadows.
+- **Bread is really broken:** two halves with a pale inside, held up where everyone can see.
+- **Signals that swap things** (bread, then a cup) put the first down low and bring the next up in one movement.
+- **Forearms stay in front of the robe,** joined to their sleeves, and arms aren't thin. `reach()` in people.js looks after this now. Praying hands are palm to palm.
 - **Voices:** listen for odd words. "Beautiful" lost its t; `phon()` in `tools/voices/build.py` fixes it. `kit/bt.py` checks a recording with a speech recognizer.
 - When something is wrong in one lesson, check and fix it in all of them.
 
