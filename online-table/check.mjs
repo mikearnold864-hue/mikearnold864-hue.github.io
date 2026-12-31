@@ -18,6 +18,14 @@ let cheats=0;
  // drop off and come back
  const tok=b.seat.tok;b.ws.close();await a.til(()=>!a.s.on[1]);const b2=new P('/room/'+code,{t:'join',game:'flip',tok});await b2.til(()=>b2.s);assert.equal(b2.s.you,1);assert.deepEqual(b2.s.g,a.s.g);await a.til(()=>a.s.on[1]);
  b2.tx({t:'say',i:2});await a.til(()=>a.in.some(m=>m.t=='say'));b2.tx({t:'leave'});await a.til(()=>a.s.left==1);console.log('drop, return, say, leave ok')}
+// come back from another browser: by name, or to the only empty seat; switch colors
+{const[a,b,code]=await pair('backgammon',{match:'one'}),J=name=>new P('/room/'+code,{t:'join',game:'backgammon',name});
+ const x=J('Someone');await x.til(()=>x.closed);assert(x.in.some(m=>m.why=='full'));
+ const b2=J('trixi');await b2.til(()=>b2.s);assert.equal(b2.s.you,1);await b.til(()=>b.closed);assert.equal(b.closed.code,4000);
+ b2.ws.close();await a.til(()=>!a.s.on[1]);const b3=J('Trix');await b3.til(()=>b3.s);assert.equal(b3.s.you,1);await a.til(()=>a.s.on[1]&&a.s.players[1].name=='Trix');
+ const was=a.s.paint;b3.tx({t:'paint'});await a.til(()=>a.s.paint!=was);assert.equal(a.s.swap,1);
+ a.ws.close();b3.ws.close();await new Promise(r=>setTimeout(r,400));const y=J('Nobody');await y.til(()=>y.closed);assert(y.in.some(m=>m.why=='who'));
+ const a2=J('Mike b');await a2.til(()=>a2.s);assert.equal(a2.s.you,0);console.log('come back without a ticket, switch colors ok')}
 let dbl=0,rolls=0,undos=0,cube=0;
 for(const R of[{match:'b3'},{pts:5,cube:true},{match:'one',even:false,run:false,first:'loser'}]){const[a,b]=await pair('backgammon',R),P2=[a,b];
  for(let m=0;m<2;m++){while(a.s.g.phase!='over'){const g=a.s.g,me=P2[g.turn],ot=P2[1-g.turn];assert.equal(g.left,undefined);

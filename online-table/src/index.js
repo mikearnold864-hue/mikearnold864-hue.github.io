@@ -54,8 +54,13 @@ export class Room extends DurableObject{
     if(!this.alarmAt||Math.abs(t-this.alarmAt)>DAY/8){this.alarmAt=t;await this.ctx.storage.setAlarm(t)}}
   async alarm(){for(const w of this.ctx.getWebSockets())w.close(4001,'gone');this.r=null;await this.ctx.storage.deleteAll()}
   person(m){return{tok:crypto.randomUUID(),name:String(m.name??'').replace(/[^\p{L}\p{M}\p{N} .'’-]/gu,'').trim().slice(0,12)||'Player',av:Number.isInteger(m.av)&&m.av>0&&m.av<30?m.av:0}}
+  // someone with the code but no ticket: a player coming back from another browser, the Home Screen icon or a new phone.
+  // They get the seat with their name on it, or the only seat nobody is sitting in. -1: both players are here. -2: both are away, so ask for the name.
+  here(seat,not){const now=Date.now();return this.live(not).some(w=>{const a=w.deserializeAttachment();return a.seat==seat&&now-Math.max(a.at||0,+this.ctx.getWebSocketAutoResponseTimestamp(w)||0)<7e4})}
+  back(p,ws){const low=x=>x.name.toLowerCase(),same=[0,1].filter(i=>low(this.r.players[i])==low(p)),free=[0,1].filter(i=>!this.here(i,ws));
+    if(same.length==1)return same[0];const f=same.length?free:free.length>1?[]:free;return f.length?f[0]:free.length>1?-2:-1}
   sit(ws,seat){for(const w of this.live(ws))if(w.deserializeAttachment().seat==seat){w.serializeAttachment({seat:-1});w.close(4000,'elsewhere')}
-    ws.serializeAttachment({...ws.deserializeAttachment(),seat});this.send(ws,{t:'seat',code:this.r.code,tok:this.r.players[seat].tok,you:seat})}
+    ws.serializeAttachment({...ws.deserializeAttachment(),seat,at:Date.now()});this.send(ws,{t:'seat',code:this.r.code,tok:this.r.players[seat].tok,you:seat})}
 
   async webSocketMessage(ws,raw){
     if(typeof raw!='string'||raw.length>1000)return ws.close(1009,'too big');
@@ -68,7 +73,8 @@ export class Room extends DurableObject{
         await this.keep();this.sit(ws,0);return this.all()}
       if(at.how=='join'&&m.t=='join'){if(!r)return this.no(ws,'gone');
         let s=m.tok?r.players.findIndex(p=>p&&p.tok===m.tok):-1;
-        if(s<0){if(m.tok&&!m.name)return this.no(ws,'gone');if(r.left>=0)return this.no(ws,'gone');if(r.players[1])return this.no(ws,'full');if(m.game!=r.game)return this.no(ws,'game');r.players[1]=this.person(m);s=1;await this.keep()}
+        if(s<0){if(m.tok&&!m.name)return this.no(ws,'gone');if(r.left>=0)return this.no(ws,'gone');if(m.game!=r.game)return this.no(ws,'game');const p=this.person(m);
+          if(!r.players[1]){r.players[1]=p;s=1}else{s=this.back(p,ws);if(s<0)return this.no(ws,s==-1?'full':'who');Object.assign(r.players[s],{name:p.name,av:p.av||r.players[s].av})}await this.keep()}
         this.sit(ws,s);return this.all()}
       return this.no(ws,'order')}
     if(!r)return this.no(ws,'gone');const s=at.seat,G=GAMES[r.game];
@@ -81,6 +87,7 @@ export class Room extends DurableObject{
     if(m.t=='ready'){if(!G.ended(r.g)||m.no!==r.no||r.ready[s])return;r.ready[s]=true;
       if(r.ready[0]&&r.ready[1]){r.ready=[false,false];r.no++;r.n++;if(G.won(r.g)>=0)r.g=G.start(r.g.R,r.g);else G.next(r.g)}
       await this.keep();return this.all()}
+    if(m.t=='paint'){r.paint^=1;await this.keep();return this.all({swap:s})}
     if(m.t=='say'&&Number.isInteger(m.i)&&m.i>=0&&m.i<SAYS){const now=Date.now();if(now-(at.said||0)<1200)return;ws.serializeAttachment({...at,said:now});for(const w of this.live(ws))this.send(w,{t:'say',i:m.i})}}
   webSocketClose(ws,code){const s=ws.deserializeAttachment()?.seat;try{ws.close(code>=1000&&code<5000&&![1004,1005,1006,1015].includes(code)?code:1000)}catch(e){}if(this.r&&s>=0)this.all({},ws)}
   webSocketError(ws){this.webSocketClose(ws,1000)}

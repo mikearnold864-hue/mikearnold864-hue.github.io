@@ -3,6 +3,12 @@
 {const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const VER=window.TXVER;const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);
+// See the whole screen: Android, iPad and computers can hide the browser bar. An iPhone only does it for a Home Screen icon.
+{const D=document,R=D.documentElement,go=R.requestFullscreen||R.webkitRequestFullscreen,ok=D.fullscreenEnabled||D.webkitFullscreenEnabled,app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ip=/iPhone/.test(navigator.userAgent);
+if(!app&&(ok||ip))R.classList.add('fsx');
+D.addEventListener('click',e=>{if(!e.target.closest('.bFull'))return;
+  if(ok&&!ip){if(D.fullscreenElement||D.webkitFullscreenElement)(D.exitFullscreen||D.webkitExitFullscreen).call(D);else{const p=go.call(R,{navigationUI:'hide'});p&&p.catch&&p.catch(()=>{})}return}
+  const o=sheet('<h2>See the whole screen</h2><p>An iPhone only hides the web address bar when the game opens from its own icon.</p><p><b>1.</b> Tap the Share button. In Safari it may be behind the ••• button.</p><p><b>2.</b> Tap <b>Add to Home Screen</b>.</p><p><b>3.</b> Open the game from the new icon.</p><p>The icon keeps its own scores.</p><button class="big go b">OK</button>','See the whole screen');o.querySelector('button').onclick=()=>o.remove()})}
 //FEEDBACK  Same form in every TrixOn game. TESTING true: we ask who is writing. Set it to false at launch: players choose to stay anonymous or ask for a reply.
 const TESTING=true,WHO='trixon-feedback';
 document.addEventListener('click',e=>{if(!e.target.closest('#bFb'))return;
