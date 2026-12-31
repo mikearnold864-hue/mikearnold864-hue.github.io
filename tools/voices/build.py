@@ -15,8 +15,8 @@ def K():
 CAST={
  'grace':({'af_heart':.72,'af_bella':.28},.9,1,0),                       # tells the stories
  'thomas':({'am_michael':.5,'bm_george':.3,'am_fenrir':.2},.88,.97,0),   # the other storyteller a family can pick
- 'noah':({'am_michael':.75,'am_puck':.25},.77,.95,0),                    # warm and friendly, reading to a small child
- 'god':({'bm_george':.4,'am_onyx':.3,'am_michael':.3},.78,.77,1),        # strong and deep, never harsh
+ 'noah':({'am_michael':.5,'bm_george':.3,'am_fenrir':.2},.79,.97,0),      # the Thomas voice, slower: warm and friendly, reading to a small child
+ 'god':({'bm_george':.4,'am_onyx':.3,'am_michael':.3},.975,.77,1),       # strong and deep, never harsh. Mike asked for 1.25 times the first speed (.78)
  'reader':({'bm_george':.6,'bm_daniel':.4},.86,1,0),                     # Bible verses
  'moses':({'am_onyx':.75,'am_michael':.25},.88,.94,0),
  'pharaoh':({'am_adam':.4,'bm_george':.35,'bm_daniel':.25},.95,.95,0),

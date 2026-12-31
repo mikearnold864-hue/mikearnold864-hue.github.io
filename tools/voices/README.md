@@ -2,7 +2,7 @@
 
 Mike's casting (Dec 30 2026):
 
-- **Ark Away:** Trixi keeps her own recordings, and this tool never touches them. Noah is a warm, friendly computer voice, reading to a small child.
+- **Ark Away:** Trixi keeps her own recordings, and this tool never touches them. Noah is the Thomas voice from Follow the Steps, a little slower, as if reading to a small child (Mike picked it from three).
 - **Follow the Steps:** Grace tells the stories. The men are computer voices.
 - **God**, in every game: strong and deep, but gentle. Any line where God himself speaks goes to this voice, even inside a storyteller's line.
 
