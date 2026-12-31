@@ -43,6 +43,7 @@ FIX=[('LORD','Lord'),('’',"'"),('“',''),('”','')]
 def phon(t):
     for a,b in FIX:t=t.replace(a,b)
     p=K().tokenizer.phonemize(t,'en-us')
+    p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
     return p
 def lift(x,sr,wide):
@@ -113,8 +114,11 @@ for n,c in enumerate(J['ten']):
     a=J['lines'][f'c-{n+1}']['t'];x,y=a.split(c['v']);Q['wanderings',f'c-{n+1}']=[x.strip(),c['v'],y.strip()]
 for (l,k),q in Q.items():
     for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w if i%2==0 else 'god',t) for i,t in enumerate(q)]
+for l,k in(('beginnings','2-1'),('captivity','2-1'),('kingdoms','5-4')): # lines with the word beautiful
+    t=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines'][k]['t']
+    for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w,t)]
 # Jesus Ministers: every line is recorded here, apart from the shared 9- lines, which come from Jesus Comes
-SPD={'3-6':.82,'8-6':.86,'3-4':1.08,'6-7':1.06,'6-4':.94,'6-6':.92}
+SPD={'3-6':.82,'8-6':.86,'3-4':1.08,'6-7':1.06,'6-4':.94,'6-6':.92,**{f'p-{k}':.92 for k in range(1,7)}}
 for k,v in json.load(open(R+'follow-the-steps-jesus-ministers-test/script.json'))['lines'].items():
     if k[0]=='9' and k not in('9-4','9-9'):continue
     w=v['who']

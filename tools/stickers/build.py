@@ -42,7 +42,7 @@ if 'tts' in sys.argv:
         v=sum(K.get_voice_style(k)*w for k,w in mix.items()).astype('float32')
         for k,t in SAY.items():
             if len(sys.argv)>2 and k not in sys.argv[2:]:continue
-            ph=K.tokenizer.phonemize(t.replace('’',"'"),'en-us');ph=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',ph) if t.startswith('Hooray') else ph;x,sr=K.create(ph,voice=v,speed=sp/pt*(.9 if t.startswith('Hooray') else 1),is_phonemes=True);i=np.where(np.abs(x)>.008)[0];x=np.r_[x[max(0,i[0]-700):i[-1]+2600]];x[:300]*=np.linspace(0,1,300);x[-1800:]*=np.linspace(1,0,1800)**1.5;sf.write('/tmp/x.wav',x,sr)
+            ph=K.tokenizer.phonemize(t.replace('’',"'"),'en-us');ph=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',ph);ph=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',ph) if t.startswith('Hooray') else ph;x,sr=K.create(ph,voice=v,speed=sp/pt*(.9 if t.startswith('Hooray') else 1),is_phonemes=True);i=np.where(np.abs(x)>.008)[0];x=np.r_[x[max(0,i[0]-700):i[-1]+2600]];x[:300]*=np.linspace(0,1,300);x[-1800:]*=np.linspace(1,0,1800)**1.5;sf.write('/tmp/x.wav',x,sr)
             subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/x.wav','-af',f'asetrate={int(sr*pt)},aresample=44100,highpass=f=65,equalizer=f=190:t=q:w=1:g=2.2,equalizer=f=3400:t=q:w=1.2:g=-1.2,equalizer=f=7800:t=q:w=1.4:g=-2.5,acompressor=threshold=-20dB:ratio=2.2:attack=12:release=160:makeup=1.6,aecho=.92:.5:23|41:.07|.045,loudnorm=I=-17:TP=-1.5:LRA=9','-ac','1','-ar','44100','-b:a','64k',f'{OUT}/{d}/{k}.mp3'],check=True);print(d,k,round(len(x)/sr/pt,1),'s')
 for d in CAST:
     for k in SAY:assert os.path.exists(f'{OUT}/{d}/{k}.mp3'),f'{d}/{k}: run with tts'
