@@ -27,7 +27,7 @@ eng=rep(eng,"let cutNow = false;","let cutNow = false, quake = 0;")
 tail2=rep(tail2,"cam.position.y = Math.max(.6, cam.position.y);","cam.position.y = Math.max(.6, cam.position.y); if (quake > .01 && !reduce) { cam.position.x += quake * (.07 * Math.sin(now * 41) + .05 * Math.sin(now * 67)); cam.position.y += quake * .06 * Math.sin(now * 53); }")
 tail2=rep(tail2,"dim = gloom = 1; noGround","dim = gloom = 1; quake = 0; noGround")
 from ground import fix
-import engfix
+import engfix,engfix2
 for o,n in engfix.FIX:
     if o in eng:eng=rep(eng,o,n)
     elif o in tail1:tail1=rep(tail1,o,n)
@@ -44,6 +44,6 @@ tail2=rep(tail2,"  clearView(); gnd.visible","  roomE = cutNow || skyJump ? room
 tail2=rep(tail2,"sun.color.copy(a[5]).lerp(b[5], k);","sun.color.copy(a[5]).lerp(b[5], k); if (roomE > .001) { sun.color.lerp(warmC, roomE); sun.intensity = lerp(sun.intensity, 1.7, roomE); hemi.intensity = lerp(hemi.intensity, .34, roomE); }")
 tail2=rep(tail2,"let rkey = null;","let rkey = null; const warmC = lin('#ffd2a0');")
 eng=rep(eng,"let cutNow = false, quake = 0;","let cutNow = false, quake = 0, roomK = 0, roomE = 0;")
-open(D+'world.js','w',encoding='utf8').write(fix('\n'.join([eng,rd('props.js'),rd('props4.js'),rd('props5.js').replace('%%MAPP%%',MAPP).replace('%%MAP%%',MAPU),*sc,'',tail1,poses,tail2])))
+open(D+'world.js','w',encoding='utf8').write(engfix2.patch(fix('\n'.join([eng,rd('props.js'),rd('props4.js'),rd('props5.js').replace('%%MAPP%%',MAPP).replace('%%MAP%%',MAPU),*sc,'',tail1,poses,tail2]))))
 B={0:'captivity-test/bg0',1:'beginnings-test/bg0',2:'captivity-test/bg4',3:'beginnings-test/bg2',4:'captivity-test/bg6',5:'captivity-test/bg7',6:'captivity-test/bg5',7:'captivity-test/bg0'}
 for k,v in B.items():shutil.copy(R+'follow-the-steps-'+v+'.jpg',D+f'bg{k}.jpg')
