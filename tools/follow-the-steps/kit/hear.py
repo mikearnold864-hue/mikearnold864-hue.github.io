@@ -1,7 +1,7 @@
 import sys,json,re,difflib,subprocess
 from concurrent.futures import ProcessPoolExecutor
 from pocketsphinx import Decoder
-F='/home/claude/mikearnold864-hue.github.io/follow-the-steps-the-church-begins-test/';S=json.load(open(F+'script.json'));P=S['pack'];W=None
+F='/home/claude/mikearnold864-hue.github.io/follow-the-steps-the-letters-and-revelation-test/';S=json.load(open(F+'script.json'));P=S['pack'];W=None
 nm=lambda t:re.sub(r"[^a-z' ]",'',t.lower().replace('’',"'").replace('-',' ')).split()
 def go(k):
     global W

@@ -2,9 +2,9 @@
 
 Everything Mike has asked for so far, as of Dec 31 2026. A new lesson should have all of it before he sees it.
 
-**Next:** New Testament 5, The Letters and Revelation. Its eight stops are not chosen yet.
+**All five New Testament lessons are built.** The Letters and Revelation is the last: First Journey, Lydia, Songs in Prison, Shipwreck, Letters, Armor of God, John's Vision, All Things New.
 
-Start from `follow-the-steps-the-church-begins-test`. It is the newest and has every fix below. Mike has not reviewed it yet, so look for his notes first.
+Start any new lesson from `follow-the-steps-the-letters-and-revelation-test`. It is the newest and has every fix below. Mike has not reviewed The Church Begins or The Letters and Revelation yet, so look for his notes first.
 
 ## In every lesson
 
@@ -56,17 +56,18 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - Gentle for young children. For the Trial and the Cross: no blood or wounds up close, tell it simply, and move on to hope.
 - How Jesus Dies and Lives did it: the cross is only seen from far away with robed figures, the beating and mocking are left out and CHECK says so, and Lead your child has a part called The sad part. Peter, his friends and the women show the sadness.
 - How The Church Begins did Stephen: the stoning is not shown. The men lead him out of the city, he kneels and prays, then his friends remember him. CHECK and The sad part say so.
+- How The Letters and Revelation did its hard parts: Paul and Silas are "hurt" and nothing is shown, the jailer is only afraid, everyone in the shipwreck gets to land, and Revelation's beasts, battles and plagues are left out. God is shown as light, never as a person. Jesus in the vision keeps his usual face, in shining white. CHECK says all of this, and Lead your child calls it The hard parts.
 - References are shown, not spoken. Verses are the World English Bible, word for word.
 - Jesus' voice is `jesus` in `tools/voices/build.py`. Keep it the same in every lesson. God's own words use `god`.
 - Jesus' face, hair and red and white robe stay the same (`jes()` in `kit/src/props.js`). So do the disciples (`DISC`).
 
 ## The kit
 
-`kit/` holds what built The Church Begins (Jesus Dies and Lives is in the history, commit 54bb33d; Jesus Ministers, commit dc914c9). Copy it to a work folder outside the site (paths inside expect `/home/claude/l4`) and point it at the new lesson.
+`kit/` holds what built The Letters and Revelation (The Church Begins is in the history just before it; Jesus Dies and Lives, commit 54bb33d; Jesus Ministers, commit dc914c9). Copy it to a work folder outside the site (paths inside expect `/home/claude/l5`) and point it at the new lesson. `integ.py` does the sticker book, the links in every lesson and the card on the New Testament tab, and can run again after a rebase.
 
 The newest scenes of Jesus Dies and Lives are in `lesson3-src/`. Change those, not the older copies in the history.
 
-- `src/s1.js` to `s8.js` are the scenes, `props.js` and `props4.js` the people and things (`props4.js` is new: a pool with a full baptism, a carriage, chains, an iron gate, the great sheet, the heavens open), `pose.js` the signals, `tall.js` the phone cameras. `mk.py` puts them together into `world.js`. It expects `base_world.js`, the Jesus Comes `world.js` from before Dec 31 2026 (`git show 7bfa313:follow-the-steps-jesus-comes-test/world.js`), and adds `ground.py`.
+- `src/s1.js` to `s8.js` are the scenes, `props.js` and `props4.js` the people and things (`props4.js` is new: a pool with a full baptism, a carriage, chains, an iron gate, the great sheet, the heavens open), `props5.js` (new: ship, map, prison, stocks, writing desk that really writes, armor, golden city, angels, tree of life helpers), `pose.js` the signals, `tall.js` the phone cameras. `mk.py` puts them together into `world.js`. It expects `base_world.js`, the Jesus Comes `world.js` from before Dec 31 2026 (`git show 7bfa313:follow-the-steps-jesus-comes-test/world.js`), and adds `ground.py`.
 - `script.py` and `rec.py` write and record the lines. `app.py` makes `app.js`, `index.html`, `sw.js` and the manifest out of the lesson before, with the new pictures, sounds, music and words; run it again after a change and don't edit those files by hand. `hear.py` listens to every line with a speech recognizer.
 - `go.sh` takes pictures (`one.sh` without rebuilding), `z.sh` several close-ups at once, `first.cjs` and `icons.py` the front pictures, `play.cjs w h out from to` plays stops like a child (several runs side by side are quicker), `ahead_run.cjs` tests Skip ahead, `perf.cjs` shows how heavy each scene is (stay near 900 draws and 1.5 million triangles), `draws.cjs` the same for one stop, line by line. Walls of many blocks need `bake()`; back-row people `lite: 1`.
 - For a big sky moment, the last number in a shot goes below zero (about -1.1) so the camera sits low and looks up.

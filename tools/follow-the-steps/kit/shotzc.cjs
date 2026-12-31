@@ -1,5 +1,5 @@
 // node shot.cjs out "i:n:t,..." [w h]   n=-1 wide/ask, f=focus pose
-const {chromium}=require('/opt/npm-tools/node_modules/playwright');const http=require('http'),fs=require('fs'),path=require('path');const R='/home/claude/mikearnold864-hue.github.io';
+const {chromium}=require('/opt/node-tools/node_modules/playwright');const http=require('http'),fs=require('fs'),path=require('path');const R='/home/claude/mikearnold864-hue.github.io';
 const T={js:'text/javascript',json:'application/json',html:'text/html',jpg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg',woff2:'font/woff2',svg:'image/svg+xml'};
 (async()=>{const s=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';fs.readFile(R+p,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[p.split('.').pop()]||'text/plain','cache-control':'no-store'});r.end(b)})}).listen(0);const port=s.address().port;
 const [,,out,list,w=720,h=470]=process.argv,want=list.split(',').map(x=>x.split(':'));

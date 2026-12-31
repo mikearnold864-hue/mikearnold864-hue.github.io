@@ -1,0 +1,1 @@
+const {chromium}=require('/opt/node-tools/node_modules/playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),p=await b.newPage({viewport:{width:1220,height:610}});await p.goto('file:///tmp/w/icons.html');await p.screenshot({path:'/tmp/w/icons.png'});await b.close()})()

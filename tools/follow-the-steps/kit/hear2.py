@@ -1,6 +1,6 @@
 import json,subprocess,re
 from pocketsphinx import Decoder
-F='/home/claude/mikearnold864-hue.github.io/follow-the-steps-the-church-begins-test/';S=json.load(open(F+'script.json'));P=S['pack'];D=Decoder(samprate=16000,loglevel='FATAL')
+F='/home/claude/mikearnold864-hue.github.io/follow-the-steps-the-letters-and-revelation-test/';S=json.load(open(F+'script.json'));P=S['pack'];D=Decoder(samprate=16000,loglevel='FATAL')
 for k,pp in (('7-4',(1,1.15,1.3)),('6-3',(1,1.1)),('6-5',(1,1.1)),('5-8',(1,1.1)),('8-s',(1,.93)),('4-0',(1,.93)),('6-b',(1,.93))):
     p,o,n=P[f'voice/{k}.mp3'];b=open(F+p,'rb').read()[o:o+n];print(k,S['lines'][k]['t'])
     for q in pp:
