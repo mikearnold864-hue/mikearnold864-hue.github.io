@@ -1,0 +1,59 @@
+# Follow the Steps: read this before building the next lesson
+
+Everything Mike has asked for so far, as of Dec 31 2026. A new lesson should have all of it before he sees it.
+
+**Next:** New Testament 3, **Jesus Dies and Lives**. Planned stops: Palm Branches, Last Supper, Garden, Trial, Cross, Empty Tomb, Jesus Appears, Ascension. Then 4, **The Church Begins**: Pentecost, Lame Man Walks, Sharing, Stephen, Philip, Saul, Cornelius, Peter Freed. The full outline is in the [Lesson 1 script](https://claude.ai/artifact/9fSGMn4oWqvvLisMAm3Tto).
+
+Start from `follow-the-steps-jesus-ministers-test`. It is the newest and has every fix below.
+
+## In every lesson
+
+- Eight stops. Each has a story, one thing to tap, a verse, a hand signal, then the signals so far from the beginning.
+- Pause and 3 sec in every scene. Continue where the child left off. Full screen. Older-phone copy. Works offline.
+- Sticker book page, with the small T logo. Add the lesson to `tools/stickers/build.py` and the places in `tools/stickers/engine.js`.
+- "Let's walk on" lights up when the signals are done.
+- **Tell it back:** the order game, then the child teaches each place. **Skip ahead** plays it back by itself with the signals; Pause, 3 sec and My turn show while it runs.
+- Verses to remember, then Talk about it. Jesus Ministers also has the Lord's Prayer there ("trespasses", traditional wording).
+- Grown-ups behind a multiplication question: voice script, where each scene comes from, Submit feedback.
+- How to play, Lead your child, Hand signals, Settings with Grace and Thomas.
+- TrixOn Storytelling logo and copyright, "Demo version", "All rights reserved".
+- Exit menu in every lesson links to every other lesson. Add the new one to all of them.
+- Card on the New Testament tab (`main id="nt"` in the site's `index.html`).
+- Cards scroll up and down only. Check phone, small phone and sideways.
+
+## What Mike caught, so check it first
+
+Look at close-up pictures of every scene at several moments, not only the wide view.
+
+- **Nobody floats.** Feet on the ground, the boat or the floor. All four children, in every signal. The engine's `plant()` keeps the lowest foot on the stone; don't raise a signalling child with `hop`. Swaying moves the hips, never the feet.
+- **Anyone lying down rests on something.** Head on a pillow or the ground, back on the bed, both hands relaxed and folded. A blanket over the legs hides the robe's hem (`coverM`). Someone who has died is completely still, eyes closed.
+- **Nothing hangs in the air.** Nets need ropes, bags need hands, things people hold must disappear if the person is hidden behind the card (`a.hid`).
+- **Nothing shows through.** People through a boat, feet through a hull, a blanket through a robe, a head behind a sail.
+- **Buildings sit fully on their ground,** stairs included.
+- **Hands stay in view** for the whole signal, held in front and away from the robe.
+- **People who touch** (a hug, a hand on a shoulder) don't sink into each other or cover a face.
+- **Big moments look big.** The full net tips the boat. The twelve baskets are large and heaped, and disciples carry them up the hill to the crowd. Show people doing the work, not only standing.
+- **Voices:** listen for odd words. "Beautiful" lost its t; `phon()` in `tools/voices/build.py` fixes it. `kit/bt.py` checks a recording with a speech recognizer.
+- When something is wrong in one lesson, check and fix it in all of them.
+
+## Story
+
+- Accurate enough for a longtime Bible teacher. Every scene has its passage in CHECK, with anything simplified or our own said plainly there.
+- Gentle for young children. For the Trial and the Cross: no blood or wounds up close, tell it simply, and move on to hope.
+- References are shown, not spoken. Verses are the World English Bible, word for word.
+- Jesus' voice is `jesus` in `tools/voices/build.py`. Keep it the same in every lesson. God's own words use `god`.
+- Jesus' face, hair and red and white robe stay the same (`jes()` in `kit/src/props.js`). So do the disciples (`DISC`).
+
+## The kit
+
+`kit/` holds what built Jesus Ministers. Copy it to a work folder outside the site (paths inside expect `/home/claude/l2`) and point it at the new lesson.
+
+- `src/s1.js` to `s8.js` are the scenes, `props.js` the people and things, `pose.js` the signals, `tall.js` the phone cameras. `mk.py` puts them together into `world.js`. It expects `base_world.js`, the Jesus Comes `world.js` from before Dec 31 2026 (`git show 7bfa313:follow-the-steps-jesus-comes-test/world.js`), and adds `ground.py`.
+- `script.py` and `rec.py` write and record the lines. `app.py` made the first `app.js`; later changes (the prayer, Skip ahead) were made straight in the lesson's `app.js`, so copy that instead.
+- `go.sh` takes pictures, `goz.sh` close-ups (`ZOOM='[x,y,z,camx,camy,camz]'`), `play.cjs` plays the whole lesson like a child, `ahead_run.cjs` tests Skip ahead, `perf.cjs` shows how heavy each scene is (stay near 900 draws and 1.5 million triangles).
+
+## Before pushing
+
+1. `play.cjs` all the way through with no errors, then the menus and Skip ahead.
+2. `python3 tools/stickers/build.py`, then `tools/old-devices` for every lesson that changed.
+3. `git fetch` and rebase. Other chats push here too. Push to `main` and check the Pages deployment.
