@@ -2,9 +2,9 @@
 
 Everything Mike has asked for so far, as of Dec 31 2026. A new lesson should have all of it before he sees it.
 
-**Next:** New Testament 4, **The Church Begins**. Planned stops: Pentecost, Lame Man Walks, Sharing, Stephen, Philip, Saul, Cornelius, Peter Freed. The full outline is in the [Lesson 1 script](https://claude.ai/artifact/9fSGMn4oWqvvLisMAm3Tto).
+**Next:** New Testament 5, The Letters and Revelation. Its eight stops are not chosen yet.
 
-Start from `follow-the-steps-jesus-dies-and-lives-test`. It is the newest and has every fix below.
+Start from `follow-the-steps-the-church-begins-test`. It is the newest and has every fix below. Mike has not reviewed it yet, so look for his notes first.
 
 ## In every lesson
 
@@ -54,18 +54,22 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - Accurate enough for a longtime Bible teacher. Every scene has its passage in CHECK, with anything simplified or our own said plainly there.
 - Gentle for young children. For the Trial and the Cross: no blood or wounds up close, tell it simply, and move on to hope.
 - How Jesus Dies and Lives did it: the cross is only seen from far away with robed figures, the beating and mocking are left out and CHECK says so, and Lead your child has a part called The sad part. Peter, his friends and the women show the sadness.
+- How The Church Begins did Stephen: the stoning is not shown. The men lead him out of the city, he kneels and prays, then his friends remember him. CHECK and The sad part say so.
 - References are shown, not spoken. Verses are the World English Bible, word for word.
 - Jesus' voice is `jesus` in `tools/voices/build.py`. Keep it the same in every lesson. God's own words use `god`.
 - Jesus' face, hair and red and white robe stay the same (`jes()` in `kit/src/props.js`). So do the disciples (`DISC`).
 
 ## The kit
 
-`kit/` holds what built Jesus Dies and Lives (the Jesus Ministers scenes are in the history, commit dc914c9). Copy it to a work folder outside the site (paths inside expect `/home/claude/l3`) and point it at the new lesson.
+`kit/` holds what built The Church Begins (Jesus Dies and Lives is in the history, commit 54bb33d; Jesus Ministers, commit dc914c9). Copy it to a work folder outside the site (paths inside expect `/home/claude/l4`) and point it at the new lesson.
 
-- `src/s1.js` to `s8.js` are the scenes, `props.js` the people and things, `pose.js` the signals, `tall.js` the phone cameras. `mk.py` puts them together into `world.js`. It expects `base_world.js`, the Jesus Comes `world.js` from before Dec 31 2026 (`git show 7bfa313:follow-the-steps-jesus-comes-test/world.js`), and adds `ground.py`.
+- `src/s1.js` to `s8.js` are the scenes, `props.js` and `props4.js` the people and things (`props4.js` is new: a pool with a full baptism, a carriage, chains, an iron gate, the great sheet, the heavens open), `pose.js` the signals, `tall.js` the phone cameras. `mk.py` puts them together into `world.js`. It expects `base_world.js`, the Jesus Comes `world.js` from before Dec 31 2026 (`git show 7bfa313:follow-the-steps-jesus-comes-test/world.js`), and adds `ground.py`.
 - `script.py` and `rec.py` write and record the lines. `app.py` makes `app.js`, `index.html`, `sw.js` and the manifest out of the lesson before, with the new pictures, sounds, music and words; run it again after a change and don't edit those files by hand. `hear.py` listens to every line with a speech recognizer.
 - `go.sh` takes pictures (`one.sh` without rebuilding), `z.sh` several close-ups at once, `first.cjs` and `icons.py` the front pictures, `play.cjs w h out from to` plays stops like a child (several runs side by side are quicker), `ahead_run.cjs` tests Skip ahead, `perf.cjs` shows how heavy each scene is (stay near 900 draws and 1.5 million triangles), `draws.cjs` the same for one stop, line by line. Walls of many blocks need `bake()`; back-row people `lite: 1`.
 - For a big sky moment, the last number in a shot goes below zero (about -1.1) so the camera sits low and looks up.
+
+- `g.sh name "stop:line:seconds,..." columns width height` takes a whole sheet of pictures with three browsers at once, `z3.sh` does several close-ups, and `nn.sh 0,1,2,3` shows every signal close up for all four children. In shots, stops count from 0.
+- Things that cost time: the first stop can only use people from `people.json`. A sheep has no `critter()`, use `sheep()`. An animal's `look` is a point, not a number (a number makes its head vanish). Before a stop's story starts `since()` is -1, so a walk needs `T0 > 0` or people march on the spot.
 
 ## Before pushing
 

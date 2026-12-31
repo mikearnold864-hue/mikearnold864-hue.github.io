@@ -1,7 +1,7 @@
 import sys,json,re,difflib,subprocess
 from concurrent.futures import ProcessPoolExecutor
 from pocketsphinx import Decoder
-F='/home/claude/mikearnold864-hue.github.io/follow-the-steps-jesus-dies-and-lives-test/';S=json.load(open(F+'script.json'));P=S['pack'];W=None
+F='/home/claude/mikearnold864-hue.github.io/follow-the-steps-the-church-begins-test/';S=json.load(open(F+'script.json'));P=S['pack'];W=None
 nm=lambda t:re.sub(r"[^a-z' ]",'',t.lower().replace('’',"'").replace('-',' ')).split()
 def go(k):
     global W
@@ -13,5 +13,5 @@ def go(k):
     return k,len(r)/32000-.5,m.ratio(),[(' '.join(a[i:j]),' '.join(c[x:y])) for t,i,j,x,y in m.get_opcodes() if t!='equal']
 if __name__=='__main__':
     K=[k for k in P if k.startswith('voice/')and not k.startswith('voice/9-')]
-    with ProcessPoolExecutor(3) as e:
+    with ProcessPoolExecutor(4) as e:
         for k,d,r,x in e.map(go,K,chunksize=4):print(k[6:-4],round(d,1),round(r,2),x)
