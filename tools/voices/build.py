@@ -47,6 +47,7 @@ def phon(t):
     p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
     p=p.replace('dʒˈɔɪ','ʤˈY') # joy: otherwise it comes out as "jolly" or "johnny"
     p=p.replace('bɑːɹnˈɑːbəz','bˈɑːɹnəbəs');p=re.sub('fɪlˈɪpi(?!ə)','fˈɪlɪpaɪ',p);p=p.replace('sˈiːləz','sˈaɪləs') # names: BARN-a-bas, PHIL-i-pie and SY-lus (Trixi and Mike, Jan 1 2027), not barn-A-bas and Phil-I-ppi
+    for a,b in(('ɡˈɛθsɪmˌeɪn','ɡɛθsˈɛməni'),('pˈɪleɪt','pˈaɪlət'),('sˈaɪsɹɚ','sˈɪsəɹə'),('sˈaɪsɹə','sˈɪsəɹə'),('næftˈɑːli','nˈæftəlˌaɪ')):p=p.replace(a,b) # geth-SEM-uh-nee, PIE-lut, SIS-er-uh, NAF-tuh-lie
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
     return p
 def lift(x,sr,wide):
@@ -171,7 +172,7 @@ def main(game,ids):
             if b!=B[p]:open(F+p,'wb').write(b)
         open(F+'script.json','w',encoding='utf8').write(json.dumps(J,ensure_ascii=False,separators=(',',':'))+('\n' if raw.endswith('\n') else ''))
 # lines with names the voices said wrong, in both storytellers' voices
-for l,ks in {'the-church-begins':['3-5'],'the-letters-and-revelation':['1-1','1-6','1-b','2-3','3-1','3-2','3-b']}.items():
+for l,ks in {'promised-land':['3-2','5-2','5-5'],'the-church-begins':['3-5'],'the-letters-and-revelation':['1-1','1-6','1-b','2-3','3-1','3-2','3-b']}.items():
     J=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines']
     for k in ks:
         for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w,J[k]['t'])]
