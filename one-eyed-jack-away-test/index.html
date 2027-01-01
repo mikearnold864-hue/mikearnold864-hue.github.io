@@ -172,6 +172,8 @@ button{font:600 17px Outfit,system-ui,sans-serif;color:inherit;background:transp
 .fbw{border:0!important;background:#00000024;box-shadow:inset 0 2px 5px #0005;border-radius:18px!important;padding:4px;gap:4px;overflow:visible!important}.fbw button{border-radius:14px}.fbw [aria-pressed=true]{background:linear-gradient(180deg,#ffffff4d,#ffffff14 46%,#0000 50%),var(--f0)!important;box-shadow:inset 0 2px 1px #ffffff70,0 3px 0 var(--e0)}
 @media(max-height:690px){#title{gap:6px}#title .btns,#title .two{gap:9px}#title .big:not(.go){min-height:40px!important;height:40px;font-size:17px}#bPlay{min-height:50px}.logohome svg{width:104px!important}}
 #title{gap:clamp(6px,1.500vh,16px)}#title h1{width:var(--lw,300px);max-width:100%;font-size:0!important;line-height:0;margin:0;filter:drop-shadow(0 5px 6px #0005)}#title h1 svg{width:100%;height:auto;overflow:visible}
+/* Start stays in view while choosing, and hops when a kind of game is tapped, so that tap always shows something */
+#stgo{position:sticky;bottom:0;z-index:4;margin:12px -18px -24px;padding:10px 18px calc(var(--sb,0px) + 16px);background:var(--cream);border-top:1px solid var(--line);border-radius:0 0 24px 24px}#bStart.nudge{animation:nudge .45s ease-out}@keyframes nudge{35%{transform:scale(1.05);filter:brightness(1.15)}70%{transform:scale(.98)}}
 .big[aria-pressed=false]{--f:#fff;--e:#b9ad97;--hi:#fff;color:var(--ink)!important;text-shadow:none;background:linear-gradient(180deg,#fff 0,#fff7e6 50%,#f1e3c6 100%)!important}
 @media(orientation:landscape) and (max-height:560px){#title .btns{width:min(640px,100%)!important}#title .two{grid-template-columns:repeat(4,1fr)!important}#title .big:not(.go){min-height:40px!important;font-size:16px}#art,#fan{display:none!important}.chip{top:8px}}
 @media(orientation:landscape) and (max-height:560px){#title .btns .two+.two{grid-template-columns:1fr 1fr!important}}
@@ -434,20 +436,21 @@ const pickMe=(w,b)=>{meFor=w;meBack=b;show('me')};function drawMe(){$('meh').tex
 $('bMe').onclick=()=>pickMe(0,'title');$('bMeOk').onclick=()=>show(meBack);
 // ---- new quick game
 const KINDS={one:['One on one','You against one player'],pals:['Partners','You and a partner against two players'],three:['Three players','Everyone for themselves'],two:['Against each other','Pass the phone or iPad after each turn'],pair:['As partners','The two of you against two computer players']};
+const GO={one:'Start one on one',pals:'Start with partners',three:'Start with three players',two:'Start the game',pair:'Start as partners'};
 function drawSetup(){const g=A.slots.q,ks=who==1?['one','pals','three']:['two','pair'],k=A.kind,ppl=(f,t)=>`<h2>${t}</h2><div class="pk"><button data-p="${f}.0" aria-pressed="${!A[f]}"><span class="qm">?</span>Surprise me</button>${CAST.map((c,i)=>c?`<button data-p="${f}.${i}" aria-pressed="${A[f]==i}">${face(i)}${c.sn||c.n}</button>`:'').join('')}</div>`;
   $('sth').textContent=who==1?'Quick game':'2 players';
   $('stbody').innerHTML=(alive(g)?`<div class="next"><p>You have a game going: ${g.seats.map(s=>esc(full1(s.id))).join(', ')}.</p><button class="big go" id="bCont">Continue that game</button></div><h2>Or start a new one</h2>`:'')
-  +`<div class="stack" style="margin-bottom:18px">${ks.map(x=>`<button class="big" data-k="${x}" aria-pressed="${k==x}" style="min-height:64px;line-height:1.2;${k==x?'background:var(--i);color:#fff':''}">${KINDS[x][0]}<br><small style="font-size:15px;font-weight:500">${KINDS[x][1]}</small></button>`).join('')}</div>`
+  +`<div class="stack" style="margin-bottom:18px">${ks.map(x=>`<button class="big" data-k="${x}" aria-pressed="${k==x}" style="min-height:64px;line-height:1.2;${k==x?'background:var(--i);color:#fff':''}">${k==x?'✓ ':''}${KINDS[x][0]}<br><small style="font-size:15px;font-weight:500">${KINDS[x][1]}</small></button>`).join('')}</div>`
   +(who==2?`<h2>Names</h2><label class="note" for="n1">Player 1</label><input class="fld" id="n1" maxlength="12" value="${esc(A.name)}" placeholder="Player 1" autocomplete="off"><label class="note" for="n2">Player 2</label><input class="fld" id="n2" maxlength="12" value="${esc(A.name2)}" placeholder="Player 2" autocomplete="off"><button class="big" id="bMe2" style="margin-bottom:18px">Choose player 2’s character</button>`
    :(k=='pals'?ppl('pal','Your partner'):'')+ppl('opp',k=='one'?'Who do you want to play?':'Who sits across the table?'))
   +(k=='two'?'':seg('level','How tough?',['Easygoing','Normal','Tough'],'Season games always use each character’s own style.'))
-  +`<button class="big go" id="bStart">Start the game</button><button class="big" id="bLay2" style="margin-top:10px">Board: ${LAYOUTS[A.layout][0]}</button>`}
+  +`<button class="big" id="bLay2">Board: ${LAYOUTS[A.layout][0]}</button><div id="stgo"><button class="big go" id="bStart">${GO[k]}</button></div>`}
 // ---- board layouts, each with a little picture. Colors here are always one per suit so the pattern shows.
 const mini=b=>`<svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#210a20"/>${b.map((c,k)=>{const x=k%10*10,y=(k/10|0)*10;return c==JOKER?`<text x="${x+5}" y="${y+8.300}" font-size="9" text-anchor="middle" fill="#E0B963">★</text>`:`<rect x="${x+.5}" y="${y+.5}" width="9" height="9" rx="1" fill="${['#D9D6E3','#FFD9DE','#D3EFDC','#D6E4FF'][c/13|0]}"/><text x="${x+5}" y="${y+7.300}" font-size="6.600" font-weight="800" text-anchor="middle" fill="${['#17131c','#c8102e','#0a7a3c','#1257c4'][c/13|0]}">${RK[c%13]}</text>`}).join('')}</svg>`;
 function drawLayouts(){$('lybody').innerHTML=`<p>The rules are the same on every board. The bottom half is always the top half turned around, so a card’s twin is in the opposite spot.</p><div class="lys">${Object.entries(LAYOUTS).map(([k,[n,d,f]])=>`<button data-l="${k}" aria-pressed="${A.layout==k}">${mini(f())}<b>${n}</b><span>${d}</span></button>`).join('')}</div><p class="note">Colors show the suits: black spades, red hearts, green clubs, blue diamonds.${alive(A.slots.q)||alive(A.slots.l)?' A new layout starts with your next game.':''} Your standings never change.</p><button class="big go" data-go="back">Done</button>`}
 $('lybody').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;A.layout=b.dataset.l;Sound.play('tap');save();for(const x of $('lybody').querySelectorAll('[data-l]'))x.setAttribute('aria-pressed',x==b)};
 $('stbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;Sound.play('tap');if(b.id=='bCont'){A.mode='q';return show('play')}if(b.id=='bStart'){A.mode='q';return start()}if(b.id=='bMe2')return pickMe(1,'setup');if(b.id=='bLay2'){ret='setup';return show('layouts')}
-  if(b.dataset.k)A.kind=b.dataset.k;if(b.dataset.p){const[f,i]=b.dataset.p.split('.');A[f]=+i}if(b.dataset.g)setSeg(b);const y=scrollY;save();drawSetup();scrollTo(0,y)};
+  if(b.dataset.k)A.kind=b.dataset.k;if(b.dataset.p){const[f,i]=b.dataset.p.split('.');A[f]=+i}if(b.dataset.g)setSeg(b);const y=scrollY;save();drawSetup();scrollTo(0,y);if(b.dataset.k)$('bStart').classList.add('nudge')};
 $('stbody').oninput=e=>{if(e.target.id=='n1')A.name=e.target.value.trim();if(e.target.id=='n2')A.name2=e.target.value.trim();save()};
 const seg=(k,n,o,d)=>`<div class="sg"><b>${n}</b><div role="group" aria-label="${n}">${o.map((t,i)=>`<button data-g="${k}.${i}" aria-pressed="${A[k]==i}">${t}</button>`).join('')}</div>${d?`<small>${d}</small>`:''}</div>`,setSeg=b=>{const[k,i]=b.dataset.g.split('.');A[k]=+i;looks()};
 const looks=()=>{document.body.classList.toggle('four',A.suits==1);document.body.classList.toggle('still',!A.motion)};
@@ -591,7 +594,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.33 (Jan 1)';window.TXVER=VER;
+const VER='0.34 (Jan 1)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);
