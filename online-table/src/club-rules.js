@@ -87,10 +87,10 @@ const tell=(c,id,now,t,to,rr)=>{to=[...new Set(to)].filter(x=>x!=id&&!isGuest(x)
 // Takes someone off, along with the guests they brought, and gives back who moved up from the wait list. Walk-ins an admin added stay.
 const drop=(s,id,all)=>{const was=new Set(s.in),off=new Set([id]);for(const k in s.g||{})if(k===id||s.g[k].by==id&&(all||!s.g[k].walk)){off.add(k);delete s.g[k]}s.in=s.in.filter(x=>!off.has(x));s.w=s.w.filter(x=>!off.has(x));fit(s);return s.in.filter(x=>!was.has(x))};
 const named=(c,s,id)=>isGuest(id)?guestName(c,s,id):M(c,id).n;
-const leave=(c,id)=>{for(const f of c.fees||[])if(!Object.hasOwn(f.paid,id)){f.to=f.to.filter(x=>x!=id);delete f.said[id]}for(const s of c.ses)drop(s,id,true);c.members=c.members.filter(m=>m.id!=id);c.chat=c.chat.filter(x=>x.by!=id);c.msgs=c.msgs.filter(x=>x.by!=id);for(const m of c.msgs)for(const k of['to','yes','no'])m[k]=m[k].filter(x=>x!=id)};
+const leave=(c,id)=>{for(const f of c.fees||[])if(!Object.hasOwn(f.paid,id)){f.to=f.to.filter(x=>x!=id);delete f.said[id]}for(const s of c.ses){drop(s,id,true);if(s.no)cant(s,id,false)}c.members=c.members.filter(m=>m.id!=id);c.chat=c.chat.filter(x=>x.by!=id);c.msgs=c.msgs.filter(x=>x.by!=id);for(const m of c.msgs)for(const k of['to','yes','no'])m[k]=m[k].filter(x=>x!=id)};
 
 const STAFF=new Set('series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,invite,approve,rm,group,place,placeDel,robin,robinDel,robinTell,next,clock,fee,feePaid,feeTell,feeDel'.split(','));
-export const UNDO=new Set('in,out,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes,guest,unguest,robin,robinDel,next,score,fee,feePaid,feeSaid,feeDel'.split(','));
+export const UNDO=new Set('in,out,cant,uncant,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes,guest,unguest,robin,robinDel,next,score,fee,feePaid,feeSaid,feeDel'.split(','));
 // Does one thing for one person. Changes c and returns the words to show them; throws No if it isn't allowed.
 export function act(c,id,o,now,today){const me=c.members.find(m=>m.id==id&&m.s=='in');if(!me)no('You’re not in this group');if(!o||!Object.hasOwn(DO,o.t))no('Update the page and try again');
   if(STAFF.has(o.t)&&me.r=='member')no('Only the leader and admins can do that');const r=DO[o.t](c,me,o,now,today);if(o.t!='say'&&o.t!='unsay')c.rev++;return r}
@@ -99,10 +99,16 @@ const F=(c,o)=>(c.fees||[]).find(f=>f.id===o.id)||no('That request is gone');
 const coming=(s,today)=>s.d<today&&no('That play time is over');
 const below=(me,m)=>{if(m.r=='leader'||m.r=='admin'&&me.r!='leader')no('Only the leader can do that')};
 const at=s=>full(s.d)+', '+clock(s.a);
-const signup=(s,id)=>{if(!s.in.includes(id)&&!s.w.includes(id))(s.in.length<s.c?s.in:s.w).push(id);return s.in.includes(id)};
+// s.no: members who said they can't make it. Signing up takes them off it, and a new day or start time empties it, because they answered about the old one.
+const asks=(c,s,id,k)=>{for(const m of c.msgs)if(m.sid==s.id)m[k]=m[k].filter(x=>x!=id)};
+const cant=(s,id,on)=>{s.no=(s.no||[]).filter(x=>x!=id);if(on)s.no.push(id)};
+const signup=(s,id)=>{cant(s,id,false);if(!s.in.includes(id)&&!s.w.includes(id))(s.in.length<s.c?s.in:s.w).push(id);return s.in.includes(id)};
 const DO={
- in(c,me,o,now,today){const s=S(c,o);coming(s,today);if(s.x)no('That one is canceled');return signup(s,me.id)?`You’re in for ${at(s)}`:'You’re on the wait list'},
+ in(c,me,o,now,today){const s=S(c,o);coming(s,today);if(s.x)no('That one is canceled');asks(c,s,me.id,'no');return signup(s,me.id)?`You’re in for ${at(s)}`:'You’re on the wait list'},
  out(c,me,o){const s=S(c,o),g=Object.values(s.g||{}).filter(g=>g.by==me.id&&!g.walk).length,n=drop(s,me.id),w=g?`You and your ${many(g,'guest')} are off`:'You’re off the list';return n.length?`${w}. ${n.map(x=>named(c,s,x)).join(', ')} moved up from the wait list.`:w},
+ // Someone signed up or waiting comes off, with their guests, and the next person moves up. Anyone who asked them to play sees it too.
+ cant(c,me,o,now,today){const s=S(c,o);coming(s,today);if(s.x)no('That one is canceled');const on=s.in.includes(me.id)||s.w.includes(me.id),t=on?DO.out(c,me,o):'';cant(s,me.id,true);asks(c,s,me.id,'yes');return'You’re on the can’t make it list'+(on&&t!='You’re off the list'?'. '+t:'')},
+ uncant(c,me,o){const s=S(c,o);cant(s,me.id,false);asks(c,s,me.id,'no');return'Your answer is cleared'},
  // A member brings guests by signing up first. The leader and admins can also add a walk-in to any play time.
  guest(c,me,o,now,today){const s=S(c,o),staff=me.r!='member',walk=staff&&!!o.walk,max=staff?8:c.g.guests??GUESTS,G=Object.values(s.g||{});coming(s,today);if(s.x)no('That one is canceled');
    if(!walk&&!s.in.includes(me.id)&&!s.w.includes(me.id))no('Sign yourself up first, then add your guest');if(!walk&&!max)no('This group isn’t taking guests right now');if(!walk&&G.filter(g=>g.by==me.id&&!g.walk).length>=max)no(`You can bring up to ${many(max,'guest')}`);if(G.length>=40)no('That’s a lot of guests for one play time');
@@ -129,20 +135,20 @@ const DO={
  one(c,me,o,now,today){const t=times(o);if(!isDate(o.from)||o.from<today||o.from>plus(today,730))no('Pick a date from today on');const s={...slot({...t,id:null},o.from)};if(c.ses.some(x=>key(x)==key(s)))no('That time is already on the calendar');if(c.ses.length>=1500)no('The calendar is full');learn(c,t.p);c.ses.push(s);return`Added ${at(s)}`},
  series(c,me,o,now,today){if(c.series.length>=40)no('That’s the most repeating times one group can have');const r={id:uid(),...repeat(o)};if(r.to&&r.to<today)no('The last date has already passed');learn(c,r.p);c.series.push(r);const n=fill(c,today);return`Repeating time added, with ${many(n,'play time')} on the calendar so far`},
  seriesEdit(c,me,o,now,today){const r=c.series.find(x=>x.id===o.id)||no('That repeating time is gone'),n=repeat(o);learn(c,n.p);Object.assign(r,n);const hit=[],gone=new Set();
-   for(const s of c.ses)if(s.s==r.id&&s.d>=today&&!s.own){if(!falls(r,s.d)){gone.add(s.id);hit.push(...s.in,...s.w)}else{if(s.a!=r.a||s.b!=r.b||s.p!=r.p)hit.push(...s.in,...s.w);Object.assign(s,{a:r.a,b:r.b,p:r.p,c:r.c});fit(s)}}
+   for(const s of c.ses)if(s.s==r.id&&s.d>=today&&!s.own){if(!falls(r,s.d)){gone.add(s.id);hit.push(...s.in,...s.w)}else{if(s.a!=r.a||s.b!=r.b||s.p!=r.p)hit.push(...s.in,...s.w);if(s.a!=r.a)s.no=[];Object.assign(s,{a:r.a,b:r.b,p:r.p,c:r.c});fit(s)}}
    c.ses=c.ses.filter(s=>!gone.has(s.id));r.thru=null;const own=new Set(c.ses.filter(s=>s.s==r.id).map(s=>s.d)),skip=r.skip;r.skip=[...skip,...own];fill(c,today);r.skip=skip;
    const k=o.tell?tell(c,me.id,now,`Schedule change: our ${r.days.map(d=>DAYS[d]).join(', ')} time is now ${clock(r.a)} to ${clock(r.b)} at ${r.p}. Please check your sign-ups.`,hit):0;return'Repeating time changed'+(k?`, and ${many(k,'player')} told`:'')},
  seriesDel(c,me,o,now,today){const r=c.series.find(x=>x.id===o.id)||no('That repeating time is gone'),go=c.ses.filter(s=>s.s==r.id&&s.d>=today),hit=go.flatMap(s=>[...s.in,...s.w]);c.series=c.series.filter(x=>x!=r);c.ses=c.ses.filter(s=>!go.includes(s));
    if(o.tell)tell(c,me.id,now,`Our ${r.days.map(d=>DAYS[d]).join(', ')} ${clock(r.a)} time at ${r.p} has stopped.`,hit);return`Stopped, and ${many(go.length,'play time')} taken off`},
  change(c,me,o,now,today){const ids=new Set(list(o.ids,1500)),on=c.ses.filter(s=>ids.has(s.id)&&s.d>=today).sort((a,b)=>a.d<b.d?-1:1),hit=on.flatMap(s=>[...s.in,...s.w]);if(!on.length)no('Nothing to change');let w;
-   if(o.do=='time'){const t=times({...o,p:'x',c:4});on.forEach(s=>{s.a=t.a;s.b=t.b});w='now start at '+clock(t.a)}
+   if(o.do=='time'){const t=times({...o,p:'x',c:4});on.forEach(s=>{if(s.a!=t.a)s.no=[];s.a=t.a;s.b=t.b});w='now start at '+clock(t.a)}
    else if(o.do=='place'){const p=line(o.p,60)||no('Fill in the new place');learn(c,p);on.forEach(s=>s.p=p);w='moved to '+p}
    else if(o.do=='spots'){if(!whole(o.c,2,60))no('Choose how many can play');on.forEach(s=>{s.c=o.c;fit(s)});w='now have room for '+o.c}
    else if(o.do=='cancel'){on.forEach(s=>s.x=true);w='are canceled'}else if(o.do=='open'){on.forEach(s=>s.x=false);w='are back on'}
    else if(o.do=='del'){on.forEach(s=>forget(c,s));const g=new Set(on);c.ses=c.ses.filter(s=>!g.has(s));w='were taken off the calendar'}else no('Pick what should happen');
    on.forEach(s=>s.own=true);const k=o.tell?tell(c,me.id,now,`Schedule change: ${many(on.length,'play time')}, ${nice(on[0].d)} to ${nice(on[on.length-1].d)}, ${w}. Please check the schedule.`,hit):0;return`Changed ${many(on.length,'play time')}`+(k?`, and ${many(k,'player')} told`:'')},
  copy(c,me,o,now,today){if(!isDate(o.from)||!whole(o.n,1,26))no('Pick a week');const m=monday(o.from),have=new Set(c.ses.map(key));let n=0;for(const s of c.ses.filter(s=>s.d>=m&&s.d<plus(m,7)&&!s.x))for(let i=1;i<=o.n;i++){const t={...slot({...s,id:null},plus(s.d,7*i))};if(t.d<today||have.has(key(t))||c.ses.length>=1500)continue;have.add(key(t));c.ses.push(t);n++}if(!n)no('Those weeks already have these times');return`Added ${many(n,'play time')}`},
- edit(c,me,o,now,today){const s=S(c,o),t=times(o);if(!isDate(o.d)||o.d<today)no('Pick a date from today on');const moved=s.d!=o.d||s.a!=t.a||s.p!=t.p,old=at(s);if(o.d!=s.d)forget(c,s);learn(c,t.p);Object.assign(s,t,{d:o.d,own:true});fit(s);const k=moved&&o.tell?tell(c,me.id,now,`${old} is now ${at(s)} at ${s.p}.`,[...s.in,...s.w]):0;return'Saved'+(k?`, and ${many(k,'player')} told`:'')},
+ edit(c,me,o,now,today){const s=S(c,o),t=times(o);if(!isDate(o.d)||o.d<today)no('Pick a date from today on');const moved=s.d!=o.d||s.a!=t.a||s.p!=t.p,old=at(s);if(o.d!=s.d)forget(c,s);if(o.d!=s.d||t.a!=s.a)s.no=[];learn(c,t.p);Object.assign(s,t,{d:o.d,own:true});fit(s);const k=moved&&o.tell?tell(c,me.id,now,`${old} is now ${at(s)} at ${s.p}.`,[...s.in,...s.w]):0;return'Saved'+(k?`, and ${many(k,'player')} told`:'')},
  cancel(c,me,o,now){const s=S(c,o);s.x=!s.x;s.own=true;const k=o.tell?tell(c,me.id,now,`${at(s)} at ${s.p} is ${s.x?'canceled':'back on'}.`,[...s.in,...s.w]):0;return(s.x?'Canceled':'Back on')+(k?`, and ${many(k,'player')} told`:'')},
  del(c,me,o){const s=S(c,o);forget(c,s);c.ses=c.ses.filter(x=>x!=s);return'Deleted'},
  kick(c,me,o){const s=S(c,o);drop(s,o.who);return'Taken off'},
@@ -169,7 +175,7 @@ const DO={
    const to=list(o.to,300).filter(x=>x!=me.id&&c.members.some(m=>m.id==x&&m.s=='in'));if(!to.length)no('Choose who to ask');if(c.msgs.filter(m=>m.by==me.id&&m.k=='need'&&now-m.at<36e5).length>=10)no('That’s a lot of requests this hour. Try again later.');
    c.msgs.unshift({id:uid(),by:me.id,at:now,k:'need',sid:s?s.id:null,where,when,need:whole(o.need,1,20)?o.need:1,t:text(o.text,300),to,yes:[],no:[]});return'Sent to '+many(to.length,'person')},
  yes(c,me,o,now,today){const m=c.msgs.find(m=>m.id===o.id&&m.to.includes(me.id))||no('That request is gone');if(m.yes.includes(me.id))return'You’re in';let t=`You’re in. ${c.members.find(x=>x.id==m.by)?.n||'They'} can see it.`;if(m.sid){const s=S(c,{id:m.sid});coming(s,today);if(s.x)no('That one is canceled');t=signup(s,me.id)?'You’re in, and on the sign-up list':'It just filled up, so you’re on the wait list'}m.no=m.no.filter(x=>x!=me.id);m.yes.push(me.id);return t},
- no(c,me,o){const m=c.msgs.find(m=>m.id===o.id&&m.to.includes(me.id))||no('That request is gone');if(!m.no.includes(me.id)){m.no.push(me.id);m.yes=m.yes.filter(x=>x!=me.id)}return'OK, they’ll know'},
+ no(c,me,o,now,today){const m=c.msgs.find(m=>m.id===o.id&&m.to.includes(me.id))||no('That request is gone');if(!m.no.includes(me.id)){m.no.push(me.id);m.yes=m.yes.filter(x=>x!=me.id)}const s=m.sid&&c.ses.find(s=>s.id==m.sid);if(s&&!s.x&&s.d>=today&&!s.in.includes(me.id)&&!s.w.includes(me.id))cant(s,me.id,true);return'OK, they’ll know'},
  say(c,me,o,now){if(c.g.post=='admins'&&me.r=='member')no('Only the leader and admins can post right now');const t=text(o.text,600),pic=o.pic&&typeof o.pic.id=='string'&&whole(o.pic.w,1,4000)&&whole(o.pic.h,1,4000)?{id:o.pic.id,w:o.pic.w,h:o.pic.h}:null;if(!t&&!pic)no('Type a message first');const mine=c.chat.filter(x=>x.by==me.id);if(pic&&mine.filter(x=>x.pic&&now-x.at<36e5).length>=20)no('That’s a lot of photos this hour. Try again later.');if(mine.length&&now-mine[mine.length-1].at<600)no('One at a time');c.chat.push({id:uid(),by:me.id,at:now,t,...(pic?{pic}:{})});c.chat=c.chat.slice(-300);const P=c.chat.filter(x=>x.pic);P.slice(0,Math.max(0,P.length-PHOTOS)).forEach(x=>{delete x.pic;x.old=true});return''},
  unsay(c,me,o){const x=c.chat.find(x=>x.id===o.id)||no('Already gone');if(x.by!=me.id&&me.r=='member')no('You can only delete your own');c.chat=c.chat.filter(y=>y!=x);return'Message deleted'}
 };
