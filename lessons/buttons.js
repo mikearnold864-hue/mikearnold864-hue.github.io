@@ -1,4 +1,4 @@
-// The Full screen and Submit feedback buttons, shared by every Follow the Steps lesson. How to add it to a new lesson: tools/stickers/README.md
+// The Full screen, Submit feedback and Next chapter buttons, shared by every Follow the Steps lesson. How to add it to a new lesson: tools/stickers/README.md
 // Kept in plain older-style script, so the same file runs on old phones. It goes after app.js.
 (function () {
   var D = document, R = D.documentElement, nt = D.getElementById('nt'), GAME = D.title,
@@ -70,4 +70,25 @@
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b === full) toggle(); else if (b.dataset.fb === 'open') feedback(); else if (b.dataset.fb === 'send') send(b);
   });
+
+  // Next chapter: on the last card of a lesson, a gold button to the lesson that follows, in Bible order.
+  // The Moses story and Beginnings both lead into Wanderings. The last lesson has nothing after it, so no button. Add a new lesson at the end.
+  var PATH = [['beginnings', 'Beginnings'], ['wanderings', 'Wanderings'], ['promised-land', 'Promised Land'], ['kingdoms', 'Kingdoms'], ['captivity', 'Captivity'], ['jesus-comes', 'Jesus Comes'], ['jesus-ministers', 'Jesus Ministers'], ['jesus-dies-and-lives', 'Jesus Dies and Lives'], ['the-church-begins', 'The Church Begins'], ['the-letters-and-revelation', 'The Letters and Revelation']],
+    here = (location.pathname.match(/\/follow-the-steps-(?:(.+)-)?test\//) || [])[1] || 'beginnings', pn = q('pn'), then = null;
+  PATH.forEach(function (l, i) { if (l[0] === here) then = PATH[i + 1]; });
+  function offer() {
+    var again = pn.querySelector('.two [data-a=start]'); if (!again || pn.querySelector('.nxc')) return;
+    var a = D.createElement('a'); a.className = 'b nxc'; a.href = '/follow-the-steps-' + then[0] + '-test/';
+    a.innerHTML = '<span><small>Next chapter</small>' + then[1] + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    pn.insertBefore(a, again.parentNode); fit();
+  }
+  // On a short screen the card scrolls, and the button could be out of sight. There it moves up, right under the questions.
+  function fit() {
+    var a = pn.querySelector('.nxc'), ul = pn.querySelector('ul'), two = pn.querySelector('.two'); if (!a || !ul || !two) return;
+    pn.insertBefore(a, two); if (a.offsetTop + a.offsetHeight > pn.clientHeight) pn.insertBefore(a, ul.nextSibling);
+  }
+  if (then && pn) {
+    css.textContent += '.b.nxc{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;background:#ffd034;color:#1b2a49;box-shadow:0 6px 0 #c9920e}.b.nxc:active{box-shadow:0 1px 0 #c9920e}.nxc small{display:block;font-size:14px;font-weight:700;margin-bottom:1px}.nxc svg{flex:none;width:28px;height:28px;margin-left:14px}';
+    new MutationObserver(offer).observe(pn, { childList: true }); offer(); addEventListener('resize', fit);
+  }
 })();
