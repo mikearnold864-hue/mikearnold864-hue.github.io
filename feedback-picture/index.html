@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<!-- Shows one picture that came with feedback. The feedback email links here, with the picture's name after the #. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Feedback picture</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14213d;color:#fff;font:18px/1.5 system-ui,sans-serif}img{display:block;max-width:100%;height:auto}p{padding:24px;max-width:30em}</style></head>
+<body><script>
+var id=(location.hash.match(/^#([A-Z0-9]{24})$/)||[])[1],local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function none(){document.body.innerHTML='<p>This picture isn’t here. Feedback pictures are erased after 90 days.</p>'}
+if(id){var i=new Image;i.alt='Screenshot sent with feedback';i.onerror=none;i.src=(local?'http://localhost:8787':'https://mikearnold864-hue-github-io.mikearnold864.workers.dev')+'/feedback-picture/'+id;document.body.appendChild(i)}else none();
+addEventListener('hashchange',function(){location.reload()});
+</script></body></html>
