@@ -1,9 +1,9 @@
 /* © 2026 TrixOn Games. All rights reserved. TrixOn Games™ and the TrixOn logo are trademarks of TrixOn Games. The original artwork, characters, logos, text, sounds and code in this game may not be copied, changed or redistributed without written permission. Fonts and other third-party software belong to their owners and are used under license. */
-// Every sound is made here in the browser: cards, chimes, fanfares and a quiet lounge band.
+// Every sound is made here in the browser: cards, chimes, and fanfares.
 const Snd={on:true,mus:true,ctx:null,
  wake(){try{if(!this.ctx){const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.out=c.createDynamicsCompressor();this.out.threshold.value=-14;this.out.connect(c.destination);this.fx=c.createGain();this.fx.gain.value=.9;this.fx.connect(this.out);
    const n=c.sampleRate*1.9|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}this.rv=c.createConvolver();this.rv.buffer=b;const w=c.createGain();w.gain.value=.32;this.rv.connect(w).connect(this.out);
-   this.noise=c.createBuffer(1,c.sampleRate,c.sampleRate);const q=this.noise.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;this.band=c.createGain();this.band.gain.value=0;this.band.connect(this.out);this.band.connect(this.rv)}
+   this.noise=c.createBuffer(1,c.sampleRate,c.sampleRate);const q=this.noise.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;}
   if(this.ctx.state!='running')this.ctx.resume();this.music()}catch(e){}},
  ok(){return this.on&&this.ctx&&this.ctx.state=='running'},
  tone(f,d,len,v,type='sine',to=f,wet=.5,bus){const c=this.ctx,t=c.currentTime+d,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to!=f)o.frequency.exponentialRampToValueAtTime(to,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(bus||this.fx);if(wet){const w=c.createGain();w.gain.value=wet;g.connect(w).connect(this.rv)}o.start(t);o.stop(t+len+.03)},
@@ -35,10 +35,5 @@ const Snd={on:true,mus:true,ctx:null,
   else if(k=='letter'){B([392,440,494,587,659,784,880,988][n%8]*1.5,0,.07,.9);T(110,0,.12,.25,'sine',70,.2)}
   else if(k=='fly'){H(0,.5,.13,500,1,'bandpass',2200,.4)}
   else if(k=='dance'){[988,1319,1568,1976].forEach((f,i)=>B(f,i*.1,.035,1))}},
- // ---- the music: slow, warm chords with a few soft notes. No drums and no walking bass.
- pad(f,at,len,v){const c=this.ctx,o=c.createOscillator(),l=c.createBiquadFilter(),g=c.createGain();o.type='triangle';o.frequency.value=f;o.detune.value=Math.random()*6-3;l.type='lowpass';l.frequency.value=900;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+len*.35);g.gain.linearRampToValueAtTime(0,at+len);o.connect(l).connect(g).connect(this.band);o.start(at);o.stop(at+len+.05)},
- note(f,at,v){const c=this.ctx,o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.04);g.gain.exponentialRampToValueAtTime(.0001,at+2.6);o.connect(g).connect(this.band);o.start(at);o.stop(at+2.7)},
- music(){const c=this.ctx;if(!c)return;const go=this.mus&&this.on&&!document.hidden;this.band.gain.cancelScheduledValues(c.currentTime);this.band.gain.setTargetAtTime(go?.17:0,c.currentTime,go?1.6:.3);clearInterval(this.tm);if(!go)return;const BAR=5.2,CH=[[41,57,60,64,67],[38,57,60,65,69],[46,58,62,65,69],[48,58,62,64,67]],hz=m=>440*Math.pow(2,(m-69)/12);this.beat??=0;this.at=Math.max(this.at||0,c.currentTime+.2);
-  this.tm=setInterval(()=>{if(c.state!='running')return;if(this.at<c.currentTime)this.at=c.currentTime+.1;while(this.at<c.currentTime+.6){const k=CH[this.beat++%4],t=this.at;for(const m of k.slice(1))this.pad(hz(m),t,BAR*1.45,.045);this.pad(hz(k[0]),t,BAR*1.3,.07);
-   for(const q of[.25,.5,.75])if(Math.random()<.55)this.note(hz(k[1+(Math.random()*4|0)]+12),t+BAR*q,.035);this.at+=BAR}},200)}};
-document.addEventListener('visibilitychange',()=>Snd.ctx&&Snd.music());
+ // ---- the music is the shared card game music in /music.js, started from game.js
+ music(){}};

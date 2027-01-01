@@ -58,11 +58,12 @@ function tick(){var c=ctx,A=fill(get()),on=A.music&&!document.hidden,v=on?VOLS[A
  if(at<t)at=t+.1;
  while(at<t+.7)at+=BAR[now](step++,at)}
 
-function html(A,kind,d){fill(A,d);var bt=function(g,v,on,t){return'<button type="button" data-tune="'+g+'.'+v+'" aria-pressed="'+!!on+'">'+t+'</button>'},
+function html(A,kind,d){fill(A,d);var wide={Off:2,Marimba:3.7,Guitar:2.9,Piano:2.7},bt=function(g,v,on,t){return'<button type="button" style="padding-left:2px;padding-right:2px;flex:'+(wide[t]||1)+' 1 0" data-tune="'+g+'.'+v+'" aria-pressed="'+!!on+'">'+t+'</button>'},
   a=bt('m','off',!A.music,'Off')+KINDS.map(function(k){return bt('m',k[0],A.music&&A.tune==k[0],k[1])}).join(''),b=VOLS.map(function(k,i){return bt('v',i,A.mvol==i,k[0])}).join(''),
-  one=function(n,h,c){return kind=='seg'?'<h2 style="margin:22px 0 12px">'+n+'</h2><div class="seg" role="group" aria-label="'+n+'" style="grid-template-columns:repeat('+c+',minmax(0,1fr))">'+h+'</div>':'<div class="sg"><b>'+n+'</b><div role="group" aria-label="'+n+'">'+h+'</div>'},
+  one=function(n,h,c){ // the longest name gets the most room
+  return kind=='seg'?'<h2 style="margin:22px 0 12px">'+n+'</h2><div class="seg" role="group" aria-label="'+n+'" style="grid-template-columns:'+c+'">'+h+'</div>':'<div class="sg"><b>'+n+'</b><div role="group" aria-label="'+n+'">'+h+'</div>'},
   note=A.music?ABOUT[A.tune]+' It plays in the background.':'No music while you play.';
- return'<div data-tunes="'+kind+'">'+one('Music',a,4)+(kind=='seg'?'<p class="note" style="text-align:left">'+note+'</p>':'<small>'+note+'</small></div>')+(A.music?one('Music volume',b,3)+(kind=='seg'?'':'</div>'):'')+'</div>'}
+ return'<div data-tunes="'+kind+'">'+one('Music',a,'2fr 3.7fr 2.9fr 2.7fr')+(kind=='seg'?'<p class="note" style="text-align:left">'+note+'</p>':'<small>'+note+'</small></div>')+(A.music?one('Music volume',b,'1fr 1fr 1fr')+(kind=='seg'?'':'</div>'):'')+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tune]');if(!b||!get)return;var A=fill(get()),p=b.dataset.tune.split('.'),box=b.closest('[data-tunes]');
  if(p[0]=='v')A.mvol=+p[1];else{A.music=p[1]!='off';if(A.music)A.tune=p[1]}
  save();tick();if(box){var h=document.createElement('div');h.innerHTML=html(A,box.dataset.tunes);var nu=h.firstChild;box.parentNode.replaceChild(nu,box);nu.querySelector('[data-tune="'+b.dataset.tune+'"]').focus({preventScroll:true})}});

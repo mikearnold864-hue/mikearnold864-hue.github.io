@@ -26,7 +26,7 @@ Every app has its own feedback form, which names only that app. `feedback-shot.j
 
 ## Card game music
 
-`music.js` holds the quiet background music for Spades, Hearts, Euchre, Rummy, Cribbage, One-Eyed Jack, Golf, and Hand & Foot: three original tunes made in the browser (marimba, guitar, piano), plus the Music and Music volume choices in each game's Settings. Each game loads `/music.js` and names the tune it starts with. Pinochle and Fizz have their own music.
+`music.js` holds the quiet background music for Spades, Hearts, Euchre, Rummy, Cribbage, One-Eyed Jack, Golf, and Hand & Foot: three original tunes made in the browser (marimba, guitar, piano), plus the Music and Music volume choices in each game's Settings. Pinochle uses it too. Each game loads `/music.js` and names the tune it starts with. Fizz has its own music.
 
 ## Add to Home Screen
 
