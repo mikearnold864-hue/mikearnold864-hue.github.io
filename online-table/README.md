@@ -20,6 +20,6 @@ The same service also holds the Pickle Away groups, one Durable Object per group
 
 ## Feedback pictures
 
-`src/shots.js` keeps the pictures people attach to feedback, and the feedback email carries a link to each one. Nobody signs in to send one, so it takes only small JPEGs, 6 an hour from one person, 60 a day and 300 in all. Each is erased after 90 days. If a picture is refused, the words still go. Any TrixOn app on trixongames.com may use it. `check-shots.mjs` tests it.
+`src/shots.js` keeps the pictures people attach to feedback, and the feedback email carries a link to `/feedback-picture/` on the site, which shows it. Senders never see the link. Nobody signs in to send one, so it takes only small JPEGs, 6 an hour from one person, 60 a day and 300 in all. Each is erased after 90 days. If a picture is refused, the words still go. Any TrixOn app on trixongames.com may use it. `check-shots.mjs` tests it.
 
 © 2026 TrixOn Games. All rights reserved.

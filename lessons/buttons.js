@@ -51,11 +51,13 @@
   // Send feedback. Same form as the other TrixOn games, but only a grown-up can reach it, past the sum.
   // TESTING true: we ask who is writing. Set it to false at launch: the name becomes optional.
   var TESTING = true, WHO = 'trixon-feedback';
+  var shot = null, js = D.createElement('script'); js.src = '/feedback-shot.js'; D.head.appendChild(js);
   function feedback() {
     var w = {}; try { w = JSON.parse(localStorage.getItem(WHO)) || {}; } catch (e) { }
     // iPads show a warning when someone types while a web page is full screen
     if (/iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1)) leave();
     page('Submit feedback', '<div class="fbf"><label for="fbt">What was fun, confusing or broken?</label><textarea id="fbt" maxlength="2000"></textarea><label for="fbn">Your name' + (TESTING ? '' : ' <span>(optional)</span>') + '</label><input id="fbn" maxlength="40" autocomplete="name" autocapitalize="words" value="' + safe(w.name) + '"><label for="fbe">Your email <span>(only if you’d like a reply)</span></label><input id="fbe" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" value="' + safe(w.email) + '"><p class="er" id="fber" role="alert" hidden></p><p class="nt" id="fbno" role="status">For grown-ups only. Please leave out your child’s name. This goes by email to TrixOn Storytelling with your name, and your email if you add one. Our form service, Web3Forms, keeps a copy.</p></div><button class="b" data-fb="send">Send</button><button class="b alt" data-a="grown">Cancel</button>');
+    shot = window.FeedbackShot ? FeedbackShot(q('fbt'), { kids: true }) : null;
   }
   function wrong(t, f) { q('fber').textContent = t; q('fber').hidden = false; q(f).focus(); }
   function send(b) {
@@ -67,12 +69,15 @@
     var text = GAME + ' feedback\n\n' + t + '\n\nFrom: ' + (name || 'anonymous') + '\nReply to: ' + (mail || 'no email given') + '\nDemo version, screen ' + innerWidth + 'x' + innerHeight + (app ? ', Home Screen' : '');
     if (b.dataset.share) return share(text, n);
     b.disabled = true; b.textContent = 'Sending...';
-    var msg = { access_key: '42bf55eb-8761-4476-b26d-33bee88d3f88', subject: GAME + ' feedback from ' + (name || 'an anonymous player'), from_name: GAME, message: text }; if (name) msg.name = name; if (mail) msg.email = mail;
-    var over = false, fail = function () { if (over) return; over = true; b.disabled = false; b.dataset.share = 1; b.textContent = 'Share instead'; n.textContent = 'That didn’t go through. Tap Share instead to text or email it to the person who invited you.'; };
-    setTimeout(fail, 12000);
-    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(msg) })
+    var pic = shot, msg = { access_key: '42bf55eb-8761-4476-b26d-33bee88d3f88', subject: GAME + ' feedback from ' + (name || 'an anonymous player'), from_name: GAME, message: text }; if (name) msg.name = name; if (mail) msg.email = mail;
+    var over = false, fail = function () { if (over) return; over = true; b.disabled = false; b.dataset.share = 1; b.textContent = 'Share instead'; n.textContent = 'That didn’t go through. Tap Share instead to text or email it to the person who invited you.' + (pic ? pic.failed() : ''); };
+    (pic ? pic.up() : Promise.resolve()).then(function () {
+      if (pic) msg.message = pic.words(text);
+      setTimeout(fail, 12000);
+      return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(msg) });
+    })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.success) throw 0; }); })
-      .then(function () { over = true; if (D.contains(b)) page('Thank you' + (name ? ', ' + safe(name) : '') + '!', '<p>Your feedback was sent.' + (mail ? ' If you asked a question, we’ll write back to ' + safe(mail) + '.' : '') + '</p><button class="b" data-a="close">Done</button>'); })
+      .then(function () { over = true; if (D.contains(b)) page('Thank you' + (name ? ', ' + safe(name) : '') + '!', '<p>' + (pic ? pic.sent() : 'Your feedback was sent.') + (mail ? ' If you asked a question, we’ll write back to ' + safe(mail) + '.' : '') + '</p><button class="b" data-a="close">Done</button>'); })
       .catch(fail);
   }
   function share(text, n) {

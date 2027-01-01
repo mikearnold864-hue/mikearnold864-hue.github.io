@@ -19,6 +19,10 @@ Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on 
 - Pickle Away is in `pickle-away-test/`: `rules.js` is what a group is and who may do what, `app.js` is the screens. `pickle/` is the address in invites, so a text shows a picture to tap; it passes the code on to the app. After any change, raise the `?v=` number in `index.html` and at the top of `app.js`, so nobody gets half of an old version. `robin.js` works out the round robin games in the browser, and `rules.js` checks them. The live groups run in `online-table/src/club.js`. After changing `rules.js`, run `npm run rules` in `online-table`, then `npm run dev` and `node check-club.mjs`.
 - Alerts: `pickle-away-test/sw.js` shows them and `online-table/src/push.js` sends them. The signing key makes itself the first time and lives only in the service's own storage. The manifest has no `start_url` on purpose: an iPhone's Home Screen icon then opens the address showing when it was added, which signs that person in.
 
+## Feedback and screenshots
+
+Every app has its own feedback form, which names only that app. `feedback-shot.js` adds the "Attach a screenshot" button to all of them (Pickle Away has its own copy inside `app.js`), and its first lines say how to use it. The pictures are kept by `online-table/src/shots.js`, and the email links to `feedback-picture/`.
+
 ## Card game music
 
 `music.js` holds the quiet background music for Spades, Hearts, Euchre, Rummy, Cribbage, One-Eyed Jack, Golf, and Hand & Foot: three original tunes made in the browser (chords, guitar, piano), plus the Music and Music volume choices in each game's Settings. Each game loads `/music.js` and names the tune it starts with. Pinochle and Fizz have their own music.
@@ -29,6 +33,6 @@ Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on 
 
 ## Mail Away, newer version
 
-`mail-away-new-test/` is the next Mail Away (0.27.1, with the daily route; the older one is 0.26.1) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
+`mail-away-new-test/` is the next Mail Away (0.28.1, with the daily route; the older one is 0.27.1) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
 
 Both versions share one master list, `tools/mail-away/topics.txt`. Change it there, run `node tools/mail-away/build.cjs`, then rebuild `old.html`. Add new topics at the end: saved games remember a topic by its place in the list. A new route skips the topics of the player's last 8 routes and the words of the last 4. Each topic has 15 or more words (Months has 12) and never deals a set it dealt the last 15 times it came up.

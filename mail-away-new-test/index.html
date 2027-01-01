@@ -2,7 +2,7 @@
 <!-- © 2026 TrixOn Games. All rights reserved. TrixOn Games™ and the TrixOn logo are trademarks of TrixOn Games. The original artwork, characters, logos, text, sounds and code in this game may not be copied, changed or redistributed without written permission. Fonts and other third-party software belong to their owners and are used under license. -->
 <html lang="en">
 <head>
-<meta charset="utf-8"><script>/* older browsers get old.html */if((![].at||!window.structuredClone)&&!/old.html/.test(location.pathname))location.replace("old.html"+location.search+location.hash)</script>
+<meta charset="utf-8"><script>/* older browsers get old.html */if((![].at||!window.structuredClone)&&!/old.html/.test(location.pathname))location.replace("old.html"+location.search+location.hash)</script><script src="/feedback-shot.js" defer></script>
 <title>Mail Away 0.27 test</title>
 <meta name="claude:search" content="Playable 3D sample of Mail Away, a word-category solitaire game in a hometown post office. Players sort word postcards into characters' mailboxes by topic, using four columns and a mailbag. Airmail look with a moving sky, a wood desk, hinged mailboxes and an airmail plane. A daily route gives everyone the same puzzle each day, with streaks and a result to share. A practice round teaches one move at a time. Similar to word solitaire and association card games.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#4a9be0"><meta name="description" content="Demo version of Mail Away, a word sorting game by TrixOn Games.">
@@ -331,7 +331,7 @@ function chat(f,k,chance=1){if(!A.chat||tut)return;if(Math.random()>chance*(A.ch
 const LV=[{n:'Short route',g:4,sz:[3,4],deal:[2,3,4,4]},{n:'Regular route',g:6,sz:[4,5],deal:[3,4,5,6]},{n:'Tough route',g:8,sz:[4,6],deal:[4,5,6,7]},{n:'Practice round'},{n:'Daily route',g:5,sz:[4,5],deal:[3,4,4,5]}];
 const FIVE=5,face=f=>'<img src="faces/'+f+'.webp" alt="">',copy=o=>JSON.parse(JSON.stringify(o));
 let S,lv=1,past=[],sel=null,busy=false,hintN=0;
-const VER='0.27.1 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailawaynew1||'{}'))}catch{}const keep=()=>{try{localStorage.mailawaynew1=JSON.stringify(A)}catch{}};
+const VER='0.28.1 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailawaynew1||'{}'))}catch{}const keep=()=>{try{localStorage.mailawaynew1=JSON.stringify(A)}catch{}};
 const GL=!!window.Post&&Post.init($('gl'));document.body.classList.toggle('gl',GL);$(GL?'scene':'gl').remove();
 
 // ---------- the rules, shared by the player and the game's own route checker
@@ -594,7 +594,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#bFb'))return;
     ${TESTING?'':'<div class="fbw" role="group" aria-label="Would you like a reply?"><button data-w="0" aria-pressed="true">Stay anonymous</button><button data-w="1" aria-pressed="false">I’d like a reply</button></div>'}
     <div id="fbme"${TESTING?'':' hidden'}><label for="fbn">Your name</label><input id="fbn" maxlength="40" autocomplete="name" autocapitalize="words" value="${esc2(w.name)}"><label for="fbe">Your email${TESTING?' <span>(only if you’d like a reply)</span>':''}</label><input id="fbe" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc2(w.email)}"></div>
     <p class="fberr" role="alert" hidden></p><button class="big go" id="fbs">Send</button><button class="big" id="fbc">Cancel</button><p class="note" style="margin:0" role="status"></p>`);const o=$('sheet'),q=x=>o.querySelector(x);
-  const note=()=>q('.note').textContent=(TESTING||reply?`This goes by email to TrixOn Games with your name${TESTING?', route':''} and email, if you add one.`:'This goes to TrixOn Games without your name, so we can’t write back.')+' Our form service, Web3Forms, keeps a copy.';note();
+  const note=()=>q('.note').textContent=(TESTING||reply?`This goes by email to TrixOn Games with your name${TESTING?', route':''} and email, if you add one.`:'This goes to TrixOn Games without your name, so we can’t write back.')+' Our form service, Web3Forms, keeps a copy.';note();const shot=window.FeedbackShot?.(q('#fbt'));
   const wrong=(t,f)=>{q('.fberr').textContent=t;q('.fberr').hidden=false;q(f).focus()};
   o.onclick=(e=>{const b=e.target.closest('[data-w]');if(!b)return;reply=b.dataset.w=='1';for(const x of o.querySelectorAll('[data-w]'))x.setAttribute('aria-pressed',x==b);q('#fbme').hidden=!reply;q('.fberr').hidden=true;note()});
   q('#fbc').onclick=()=>close();
@@ -608,12 +608,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('#bFb'))return;
     const g='Mail Away',from=who?`From: ${name}\nReply to: ${mail||'no email given'}`:'From: anonymous player';
     const text=`${g} feedback\n\n${t}\n\n${from}\n${TESTING&&me?me+'\n':''}Demo version ${VER}, screen ${innerWidth}x${innerHeight}${matchMedia('(display-mode:standalone)').matches||navigator.standalone===true?', Home Screen':''}`;
     const b=q('#fbs'),n=q('.note');
-    if(!b.dataset.share){b.disabled=true;b.textContent='Sending...';
+    if(!b.dataset.share){b.disabled=true;b.textContent='Sending...';await shot?.up();
       try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:(c=>(setTimeout(()=>c.abort(),12000),c.signal))(new AbortController()),
-          body:JSON.stringify({access_key:'42bf55eb-8761-4476-b26d-33bee88d3f88',subject:`${g} feedback from ${name||'an anonymous player'}`,from_name:g,...(name?{name}:{}),...(mail?{email:mail}:{}),message:text})}),d=await r.json();
+          body:JSON.stringify({access_key:'42bf55eb-8761-4476-b26d-33bee88d3f88',subject:`${g} feedback from ${name||'an anonymous player'}`,from_name:g,...(name?{name}:{}),...(mail?{email:mail}:{}),message:shot?shot.words(text):text})}),d=await r.json();
         if(!r.ok||!d.success)throw 0;
-        o.innerHTML=`<h2>Thank you${name?', '+esc2(name):''}!</h2><p>Your feedback was sent.${mail?' If you asked a question, we’ll write back to '+esc2(mail)+'.':''}</p><button class="big go">Done</button>`;q('button').onclick=()=>close();q('button').focus();return}
-      catch(e){b.disabled=false;b.dataset.share=1;b.textContent='Share instead';n.textContent='That didn\u2019t go through. Tap Share instead to text or email it to the person who invited you.';return}}
+        o.innerHTML=`<h2>Thank you${name?', '+esc2(name):''}!</h2><p>${shot?shot.sent():'Your feedback was sent.'}${mail?' If you asked a question, we’ll write back to '+esc2(mail)+'.':''}</p><button class="big go">Done</button>`;q('button').onclick=()=>close();q('button').focus();return}
+      catch(e){b.disabled=false;b.dataset.share=1;b.textContent='Share instead';n.textContent='That didn\u2019t go through. Tap Share instead to text or email it to the person who invited you.'+(shot?shot.failed():'');return}}
     try{if(navigator.share){await navigator.share({text});return close()}await navigator.clipboard.writeText(text);n.textContent='Copied. Paste it into a message to the person who invited you.'}
     catch(e){if(e.name!='AbortError'){q('#fbt').value=text;q('#fbt').select();n.textContent='Copy this and paste it into a message.'}}}});
 //FEEDBACKEND
