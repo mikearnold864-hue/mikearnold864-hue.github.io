@@ -62,7 +62,12 @@ export function join(c,o){const w=who(o.n,o.p);let m=c.members.find(x=>x.p==w.p)
 
 const fit=s=>{const all=[...s.in,...s.w];s.in=all.slice(0,s.c);s.w=all.slice(s.c)};
 const key=s=>s.d+'|'+s.a+'|'+s.p;
-export const falls=(r,d)=>d>=r.from&&(!r.to||d<=r.to)&&r.days.includes(dow(d))&&!r.skip.includes(d)&&(r.every!=2||Math.round((Date.parse(monday(d))-Date.parse(monday(r.from)))/6048e5)%2==0);
+// US holidays a repeating time can skip, on the day itself. MAJOR is what's picked to begin with.
+export const HOLIDAYS=[['ny','New Year’s Day'],['mlk','MLK Day'],['pres','Presidents’ Day'],['easter','Easter'],['mem','Memorial Day'],['june','Juneteenth'],['jul4','July 4th'],['labor','Labor Day'],['colu','Columbus Day'],['vets','Veterans Day'],['thx','Thanksgiving'],['fri','Day after Thanksgiving'],['eve','Christmas Eve'],['xmas','Christmas'],['nye','New Year’s Eve']],MAJOR=['ny','easter','mem','jul4','labor','thx','xmas'];
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return`${y}-${String(Math.floor(n/31)).padStart(2,'0')}-${String(n%31+1).padStart(2,'0')}`};
+export const holiday=d=>{const md=d.slice(5),m=+d.slice(5,7),n=+d.slice(8),w=dow(d),k=Math.ceil(n/7),f={'01-01':'ny','06-19':'june','07-04':'jul4','11-11':'vets','12-24':'eve','12-25':'xmas','12-31':'nye'}[md];if(f)return f;
+  if(w==0){if(m==1&&k==3)return'mlk';if(m==2&&k==3)return'pres';if(m==5&&n>24)return'mem';if(m==9&&k==1)return'labor';if(m==10&&k==2)return'colu'}if(m==11&&w==3&&k==4)return'thx';if(m==11&&w==4&&n>22&&n<30)return'fri';return w==6&&d==easter(+d.slice(0,4))?'easter':''};
+export const falls=(r,d)=>!(r.hol?.length&&r.hol.includes(holiday(d)))&&d>=r.from&&(!r.to||d<=r.to)&&r.days.includes(dow(d))&&!r.skip.includes(d)&&(r.every!=2||Math.round((Date.parse(monday(d))-Date.parse(monday(r.from)))/6048e5)%2==0);
 const slot=(r,d)=>({id:uid(),d,a:r.a,b:r.b,p:r.p,c:r.c,in:[],w:[],x:false,s:r.id});
 // Repeating times keep the calendar filled 12 weeks ahead. thru is the last day already filled in.
 export function fill(c,today){const end=plus(today,AHEAD),have=new Set(c.ses.map(key));let n=0;
@@ -74,7 +79,7 @@ export function preview(c,r,today){const have=new Set(c.ses.map(key)),o=[];let d
 
 function times(o){if(!whole(o.a,0,1439)||!whole(o.b,1,1440))no('Pick a start and end time');if(o.b<=o.a)no('The end time is before the start time');const p=line(o.p,60);if(!p)no('Fill in the place');if(!whole(o.c,2,60))no('Choose how many can play');return{a:o.a,b:o.b,p,c:o.c}}
 function repeat(o){const days=[...new Set((Array.isArray(o.days)?o.days:[]).filter(d=>whole(d,0,6)))].sort();if(!days.length)no('Pick at least one day of the week');if(!isDate(o.from))no('Pick a first date');if(o.to&&(!isDate(o.to)||o.to<o.from))no('The last date is before the first date');
-  return{...times(o),days,every:o.every==2?2:1,from:o.from,to:o.to||null,skip:list(o.skip,120).filter(isDate).sort()}}
+  return{...times(o),days,every:o.every==2?2:1,from:o.from,to:o.to||null,skip:list(o.skip,120).filter(isDate).sort(),hol:list(o.hol,20).filter(k=>HOLIDAYS.some(h=>h[0]==k))}}
 const learn=(c,p)=>{if(!c.places.some(x=>x.n==p)){if(c.places.length>=40)no('Remove a place in Settings first');c.places.push({id:uid(),n:p,addr:''})}};
 const tell=(c,id,now,t,to,rr)=>{to=[...new Set(to)].filter(x=>x!=id&&!isGuest(x));if(to.length)c.msgs.unshift({id:uid(),by:id,at:now,k:'note',t,to,yes:[],no:[],...(rr?{rr}:{})});return to.length};
 // Takes someone off, along with the guests they brought, and gives back who moved up from the wait list. Walk-ins an admin added stay.
