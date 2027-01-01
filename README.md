@@ -25,4 +25,4 @@ Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on 
 
 ## Mail Away, newer version
 
-`mail-away-new-test/` is the next Mail Away (0.23, with the daily route) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
+`mail-away-new-test/` is the next Mail Away (0.25, with the daily route; the older one is 0.24) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
