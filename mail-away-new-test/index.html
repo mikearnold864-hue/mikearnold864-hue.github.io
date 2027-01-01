@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><script>/* older browsers get old.html */if((![].at||!window.structuredClone)&&!/old.html/.test(location.pathname))location.replace("old.html"+location.search+location.hash)</script>
-<title>Mail Away 0.23 test</title>
+<title>Mail Away 0.25 test</title>
 <meta name="claude:search" content="Playable 3D sample of Mail Away, a word-category solitaire game in a hometown post office. Players sort word postcards into characters' mailboxes by topic, using four columns and a mailbag. Airmail look with a moving sky, a wood desk, hinged mailboxes and an airmail plane. A daily route gives everyone the same puzzle each day, with streaks and a result to share. A practice round teaches one move at a time. Similar to word solitaire and association card games.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#4a9be0"><meta name="description" content="Demo version of Mail Away, a word sorting game by TrixOn Games.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -217,7 +217,7 @@ function chat(f,k,chance=1){if(!A.chat||tut)return;if(Math.random()>chance*(A.ch
 const LV=[{n:'Short route',g:4,sz:[3,4],deal:[2,3,4,4]},{n:'Regular route',g:6,sz:[4,5],deal:[3,4,5,6]},{n:'Tough route',g:8,sz:[4,6],deal:[4,5,6,7]},{n:'Practice round'},{n:'Daily route',g:5,sz:[4,5],deal:[3,4,4,5]}];
 const FIVE=5,face=f=>'<img src="faces/'+f+'.webp" alt="">',copy=o=>JSON.parse(JSON.stringify(o));
 let S,lv=1,past=[],sel=null,busy=false,hintN=0;
-const VER='0.23 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailawaynew1||'{}'))}catch{}const keep=()=>{try{localStorage.mailawaynew1=JSON.stringify(A)}catch{}};
+const VER='0.25 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailawaynew1||'{}'))}catch{}const keep=()=>{try{localStorage.mailawaynew1=JSON.stringify(A)}catch{}};
 const GL=!!window.Post&&Post.init($('gl'));document.body.classList.toggle('gl',GL);$(GL?'scene':'gl').remove();
 
 // ---------- the rules, shared by the player and the game's own route checker
@@ -289,7 +289,7 @@ function paint(){
  const CH=chh(),W=wide(),H=$('cols').clientHeight-(W?28:10);W?$('play').style.setProperty('--ch',CH+'px','important'):$('play').style.removeProperty('--ch');
  $('cols').innerHTML=S.cols.map((c,i)=>{const up=c.filter(x=>x.up).length,dn=c.length-up,ds=W?Math.max(8,Math.min(24,(H-CH-(up-1)*24)/Math.max(1,dn))):CH>120?24:CH>62?17:11,st=Math.max(18,Math.min(CH>120?58:CH>90?42:CH>62?38:30,(H-CH-dn*ds)/Math.max(1,up-1)));let y=0;
   return `<div class="col" data-to="c${i}">`+c.map((x,k)=>card(x,k<c.length-1).replace('<div ',`<div style="top:${(y+=k?(c[k-1].up?st:ds):0,y)}px" `)).join('')+'</div>'}).join('');
- mark();coach();if(!tut)stash();$('undo').disabled=!past.length;$('undo').style.opacity=past.length?1:.55}
+ mark();coach();if(!tut){stash();tipSoon()}$('undo').disabled=!past.length;$('undo').style.opacity=past.length?1:.55}
 function where(id){if(S.waste.length&&top(S.waste).id===id)return{from:'w',n:1};
  for(let i=0;i<4;i++){const c=S.cols[i],k=c.findIndex(x=>x.id===id);if(k>=0){const n=c.length-k;const r=run(c);return c[k].up&&n<=r?{from:i,n:r}:null}}return null}
 const el=id=>document.querySelector(`.cd[data-id="${id}"]`),ids=p=>grab(S,p.from,p.n).map(c=>c.id);
@@ -345,7 +345,7 @@ function tryMove(p,to,from){const cs=grab(S,p.from,p.n),r=can(S,cs,to);sel=null;
  if(to==='bag'){put(S,p.from,p.n,to);glide(paint,from);snd('draw');return}
  if(to[0]!=='b'){put(S,p.from,p.n,to);glide(paint,from);snd('put');return}
  // into a mailbox: the door drops, the card slides in, the flag goes up when the box is full
- if(GL){const i=+to[1],id=cs.map(c=>c.id),g=cs[0].g,opened=cs.some(c=>c.tag),before=S.boxes[i]?.have||0,at=S,full=put(S,p.from,p.n,to)!==null;snd('door');if(opened)snd('open');Post.post(id,i,{t:G(g).t,f:G(g).f,need:S.need[g],have:full?S.need[g]:S.boxes[i].have},full,()=>{if(S!==at)return;if(full){snd('full');setTimeout(()=>snd('plane'),350);chat(G(g).f,'t')}if(!S.left){busy=true;setTimeout(()=>{if(S===at)won()},2700)}});if(!S.left)busy=true;paint();if(!full)chat(G(g).f,opened?'o':'m',opened?1:.55);return}
+ if(GL){const i=+to[1],id=cs.map(c=>c.id),g=cs[0].g,opened=cs.some(c=>c.tag),before=S.boxes[i]?.have||0,at=S,full=put(S,p.from,p.n,to)!==null;snd('door');if(opened)snd('open');Post.post(id,i,{t:G(g).t,f:G(g).f,need:S.need[g],have:full?S.need[g]:S.boxes[i].have},full,()=>{if(S!==at)return;if(full){snd('full');setTimeout(()=>snd('plane'),350);chat(G(g).f,'t')}if(!S.left){busy=true;let once=0;const end=()=>{if(!once++&&S===at)won()};setTimeout(()=>{if(S===at&&!once){Post.collect();end()}},6000);setTimeout(()=>Post.pickedUp(()=>setTimeout(end,700)),60)}});if(!S.left)busy=true;paint();if(!full)chat(G(g).f,opened?'o':'m',opened?1:.55);return}
  const bx=document.querySelector(`[data-to=${to}]`),B=bx.getBoundingClientRect(),boxTopic=cs[0].g;
  const fl=cs.map(c=>{const e=el(c.id),a=from?.[c.id]||e.getBoundingClientRect(),k=e.cloneNode(true);k.className=k.className.replace(/sel|drag/g,'')+' fly';k.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.width}px;right:auto`;k.removeAttribute('data-id');k.style.transform='none';document.body.append(k);return[k,a]});
  const done=put(S,p.from,p.n,to),full=done!==null;paint();snd('put');
@@ -356,16 +356,22 @@ function tryMove(p,to,from){const cs=grab(S,p.from,p.n),r=can(S,cs,to);sel=null;
  if(full){busy=S.left===0;setTimeout(()=>{nb.classList.add('up');snd('full');say(G(boxTopic).f,G(boxTopic).s,3200)},420);const at=S;setTimeout(()=>{if(S===at&&nb.isConnected)paint();if(S===at&&!S.left)won()},S.left?1700:2600)}}
 
 // ---------- hints make you think first, and cost a stamp only when they show cards
+// An empty bag is never the end: every card left is in the columns, and the bag takes cards back.
+const EMPTY='The mailbag is empty, but you can still finish. Drag a card you can’t use into the bag to see what’s under it. Tap the bag to get that card back.',LAST=n=>n===1?'The bag is empty and this is the very last card. It does have a mailbox! Move it up there to finish your route.':`The bag is empty and these are the last ${n} cards. Every one of them has a mailbox, so you can finish from here.`,
+ // the number of cards left once the bag is empty and nothing is face down
+ lastFew=()=>{const c=S.cols.flat();return S.left&&!S.bag.length&&!S.waste.length&&c.length<5&&c.every(x=>x.up)?c.length:0},emptyBag=()=>{const n=lastFew();snd('draw');say('mayor',n?LAST(n):EMPTY,7000)};
+function stuck(){if(tut||!S.left||S.bag.length||S.waste.length)return false;const v=sight();return !v.some(a=>S.boxes.some(b=>b?b.g===a.g:a.tag))&&!v.some(a=>v.some(b=>b!==a&&b.g===a.g))}
+let tip;const tipSoon=()=>{clearTimeout(tip);if(!tut&&(stuck()||lastFew())){const at=S,m=S.moves;tip=setTimeout(()=>{if(S===at&&S.moves===m&&!busy&&!dr&&!sel&&$('veil').hidden&&!$('play').hidden)emptyBag()},lastFew()?6000:2500)}};
 function sight(){const o=S.cols.filter(c=>c.length).map(c=>top(c));if(S.waste.length)o.push(top(S.waste));return o}
 $('hint').onclick=()=>{if(busy)return;
  const v=sight(),pair=v.find(a=>v.some(b=>b!==a&&b.g===a.g)),boxed=v.find(a=>S.boxes.some(b=>b&&b.g===a.g)),tag=v.find(a=>a.tag)&&S.boxes.some(b=>!b),any=boxed||pair;
- if(!hintN||!any){hintN=1;say('popsie',boxed?'Something you can see belongs in an open mailbox. Tap Hint again to narrow it down for 1 stamp.':pair?'Two cards in sight share a topic. Tap Hint again to narrow it down for 1 stamp.':tag?'You have a gold topic card and a free mailbox. Is that the one you want to open?':'Nothing in sight matches. Tap the mailbag for a new card, or drop a card you can’t use into the bag to see what’s under it.',4600);return}
+ if(!hintN||!any){hintN=1;say('popsie',boxed?'Something you can see belongs in an open mailbox. Tap Hint again to narrow it down for 1 stamp.':pair?'Two cards in sight share a topic. Tap Hint again to narrow it down for 1 stamp.':tag?'You have a gold topic card and a free mailbox. Is that the one you want to open?':!S.bag.length&&!S.waste.length?EMPTY:'Nothing in sight matches. Tap the mailbag for a new card, or drop a card you can’t use into the bag to see what’s under it.',4600);return}
  if(S.stamps<2)return say('popsie','That’s your last stamp. Keep it. Look at what the cards have in common.',4000);
  S.stamps--;past.forEach(q=>q.stamps=Math.min(q.stamps,S.stamps));hintN=0;paint();const other=shuf(v.filter(x=>x!==any)).find(x=>boxed?!S.boxes.some(b=>b&&b.g===x.g):x.g!==any.g);
  const show=boxed?[any,other]:[any,v.find(b=>b!==any&&b.g===any.g),other];show.filter(Boolean).forEach(c=>el(c.id)?.classList.add('glow'));
  say('popsie',boxed?(other?'One of these two goes in an open mailbox.':'This one goes in an open mailbox.'):other?'Two of these three belong together.':'These two belong together.',4200)};
 $('undo').onclick=()=>{if(busy||!past.length)return;S=past.pop();sel=null;hintN=0;if(GL){Post.calm();const b=$('boxes').getBoundingClientRect();opt={from:{x:b.x+b.width/2,y:b.y+b.height/2,z:60}}}glide(paint);snd('draw')};
-$('bag').onclick=()=>{if(busy||skip)return;if(sel&&sel.from!=='w')return tryMove(sel,'bag');if(!S.bag.length&&!S.waste.length)return;if(tut){if(STEP[tut-1].id!=='bag')return nudge();tut++}save();sel=null;hintN=0;const b=$('bag').getBoundingClientRect(),n=S.bag.length?top(S.bag).id:null,o={};document.querySelectorAll('.cd').forEach(e=>o[e.dataset.id]=e.getBoundingClientRect());if(n!==null)o[n]=b;draw(S);if(GL)Post.squash();glide(paint,o);snd('draw')};
+$('bag').onclick=()=>{if(busy||skip)return;if(sel&&sel.from!=='w')return tryMove(sel,'bag');if(!S.bag.length&&!S.waste.length)return tut||!S.left?0:emptyBag();if(tut){if(STEP[tut-1].id!=='bag')return nudge();tut++}save();sel=null;hintN=0;const b=$('bag').getBoundingClientRect(),n=S.bag.length?top(S.bag).id:null,o={};document.querySelectorAll('.cd').forEach(e=>o[e.dataset.id]=e.getBoundingClientRect());if(n!==null)o[n]=b;draw(S);if(GL)Post.squash();glide(paint,o);snd('draw')};
 
 // ---------- touch: drag a card, or tap it and then tap where it goes
 let dr=null;
