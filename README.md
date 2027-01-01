@@ -23,8 +23,12 @@ Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on 
 
 `music.js` holds the quiet background music for Spades, Hearts, Euchre, Rummy, Cribbage, One-Eyed Jack, Golf, and Hand & Foot: three original tunes made in the browser (chords, guitar, piano), plus the Music and Music volume choices in each game's Settings. Each game loads `/music.js` and names the tune it starts with. Pinochle and Fizz have their own music.
 
+## Add to Home Screen
+
+`homescreen.js` is the Add to Home Screen button for every app, Spades, Hearts and Euchre included. A page loads it with `<script src="/homescreen.js" defer></script>` in the head, and takes the name and picture from its own `apple-mobile-web-app-title` and `apple-touch-icon`. It puts the button on the title screen (opposite "Play as", or in the row of small buttons in a lesson), and any button with the class `bAdd` does the same job. A new app or lesson needs that one line. Android and computers can add the icon from the button. An iPhone only allows it from the Share menu, so there the button shows the steps. Pickle Away calls it from `addIcon` in its `app.js`, so the icon signs the person in.
+
 ## Mail Away, newer version
 
-`mail-away-new-test/` is the next Mail Away (0.27, with the daily route; the older one is 0.26) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
+`mail-away-new-test/` is the next Mail Away (0.27.1, with the daily route; the older one is 0.26.1) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
 
 Both versions share one master list, `tools/mail-away/topics.txt`. Change it there, run `node tools/mail-away/build.cjs`, then rebuild `old.html`. Add new topics at the end: saved games remember a topic by its place in the list. A new route skips the topics of the player's last 8 routes and the words of the last 4. Each topic has 15 or more words (Months has 12) and never deals a set it dealt the last 15 times it came up.

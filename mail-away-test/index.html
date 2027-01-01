@@ -6,7 +6,7 @@
 <title>Mail Away</title>
 <meta name="claude:search" content="Playable 3D sample of Mail Away, a word-category solitaire game in a hometown post office. Players sort word postcards into characters' mailboxes by topic, using four columns and a mailbag. Airmail look with a moving sky, a wood desk, hinged mailboxes and an airmail plane. A practice round teaches one move at a time. Similar to word solitaire and association card games.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#4a9be0"><meta name="description" content="Demo version of Mail Away, a word sorting game by TrixOn Games.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mail Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -329,7 +329,7 @@ function chat(f,k,chance=1){if(!A.chat||tut)return;if(Math.random()>chance*(A.ch
 const LV=[{n:'Short route',g:4,sz:[3,4],deal:[2,3,4,4]},{n:'Regular route',g:6,sz:[4,5],deal:[3,4,5,6]},{n:'Tough route',g:8,sz:[4,6],deal:[4,5,6,7]},{n:'Practice round'}];
 const FIVE=5,face=f=>'<img src="faces/'+f+'.webp" alt="">',copy=o=>JSON.parse(JSON.stringify(o));
 let S,lv=1,past=[],sel=null,busy=false,hintN=0;
-const VER='0.26 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
+const VER='0.26.1 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
 const GL=!!window.Post&&Post.init($('gl'));document.body.classList.toggle('gl',GL);$(GL?'scene':'gl').remove();
 
 // ---------- the rules, shared by the player and the game's own route checker
