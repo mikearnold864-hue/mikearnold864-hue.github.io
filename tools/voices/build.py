@@ -2,7 +2,7 @@
 """Records the computer voices for Ark Away and Follow the Steps, and puts them in the games. See README.md.
     python3 tools/voices/build.py ark            every Noah and God line in Ark Away
     python3 tools/voices/build.py moses 3-3 3-5  only those lines
-Games: ark, moses, beginnings, wanderings, promised-land, kingdoms, captivity, jesus-comes, jesus-ministers, jesus-dies-and-lives"""
+Games: ark, moses, beginnings, wanderings, promised-land, kingdoms, captivity, jesus-comes, jesus-ministers, jesus-dies-and-lives, the-church-begins, the-letters-and-revelation"""
 import re,json,os,sys,base64,subprocess,tempfile,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../');T=tempfile.mkdtemp()
@@ -46,6 +46,7 @@ def phon(t):
     p=K().tokenizer.phonemize(t,'en-us')
     p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
     p=p.replace('dʒˈɔɪ','ʤˈY') # joy: otherwise it comes out as "jolly" or "johnny"
+    p=p.replace('bɑːɹnˈɑːbəz','bˈɑːɹnəbəs');p=re.sub('fɪlˈɪpi(?!ə)','fˈɪlɪpi',p) # names: BARN-a-bas and PHIL-i-ppi (Trixi, Jan 1 2027), not barn-A-bas and Phil-I-ppi
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
     return p
 def lift(x,sr,wide):
@@ -169,6 +170,11 @@ def main(game,ids):
             for k in sorted((k for k in K if K[k][0]==p),key=lambda k:K[k][1]):K[k]=[p,len(b),len(data[k])];b+=data[k]
             if b!=B[p]:open(F+p,'wb').write(b)
         open(F+'script.json','w',encoding='utf8').write(json.dumps(J,ensure_ascii=False,separators=(',',':'))+('\n' if raw.endswith('\n') else ''))
+# lines with names the voices said wrong, in both storytellers' voices
+for l,ks in {'the-church-begins':['3-5'],'the-letters-and-revelation':['1-1','1-6','1-b','2-3','3-1']}.items():
+    J=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines']
+    for k in ks:
+        for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w,J[k]['t'])]
 if __name__=='__main__':
     if len(sys.argv)<2:raise SystemExit(__doc__)
     main(sys.argv[1],sys.argv[2:])

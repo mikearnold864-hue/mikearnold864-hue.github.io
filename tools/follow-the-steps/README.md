@@ -66,6 +66,10 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Signal hands don't spin.** `kit/signalspin.cjs <lesson folder> ...` counts how far each signal hand turns about its own fingers. Anything over one turn is wrong.
 - **What someone holds stays with them** through the whole stop. Don't show a basket for one line only.
 - **A loaf given away** follows the real hand, then rests in the lap of the one who got it. Kneel down to reach someone sitting on the ground.
+- **Clothes don't flicker.** Slower devices redraw shadows only every second or third picture, and a walking person stepped into their own old shadow. `onTheMove()` in world.js redraws them every time while anyone moves. A fast computer never shows this fault, so check with `World.R.shadowMap.autoUpdate = false`.
+- **Talking hands.** Both open hands held at about .2 to .45 up set off `palmsUp()`, which is meant for praise, and the wrists look broken. For a speaker use `offer(a)`: hands held out at the waist, palms up. `kit/palms.cjs <lesson>` lists and photographs hands like that.
+- **A sleeper under a blanket up to the shoulders** keeps both arms at the sides under it (`clasp()` with the last value `true`). One hand on the chest pushed the sleeve through.
+- **Bible names:** BARN-a-bas and PHIL-i-ppi. `phon()` in `tools/voices/build.py` says them right.
 - When something is wrong in one lesson, check and fix it in all of them.
 
 ## Story
