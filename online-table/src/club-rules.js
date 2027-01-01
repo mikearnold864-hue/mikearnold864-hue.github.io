@@ -30,6 +30,23 @@ export const SETTLE=5,SWITCH=3,LIMIT=120,roundsIn=(mins,game)=>Math.max(0,Math.f
 // The first round that can still be made again: everything up to the last score, and a round whose clock was started, stays.
 export const kept=r=>Math.max(0,r.ck?r.ck.r+1:0,...Object.keys(r.sc).map(k=>parseInt(k)+1));
 
+// How often, and when last, each player in r.p has sat out. Someone who came late (r.j: their first round) starts level with the others.
+export const sitOuts=r=>{const n=r.p.length,sat=Array(n).fill(0),last=Array(n).fill(-9),from=x=>r.j?.[x]||0,F=r.r.map(q=>new Set(q.flat())),first=r.p.map((_,x)=>x).filter(x=>!from(x));
+  for(let x=0;x<n;x++){const j=from(x);if(j&&first.length)sat[x]=first.reduce((t,y)=>t+F.slice(0,j).filter(f=>!f.has(y)).length,0)/first.length;for(let i=j;i<F.length;i++)if(!F[i].has(x)){sat[x]++;last[x]=i}}return{sat,last}};
+// Up and down the river: how high each player stands. Lower is better, and court 1 is the top. Winners go up a court and losers go down; a court with no score stays put.
+export const levels=r=>{const L=r.p.map((_,x)=>r.j?.[x]?99:x/4);r.r.forEach((q,i)=>q.forEach((g,c)=>{const z=r.sc[i+'-'+c];g.forEach((x,k)=>{L[x]=!z?c+.25:k<2==z[0]>z[1]?(c?c-.5:0):c+1})}));return L};
+// The next round on the river, from the scores so far. Partners split up whenever they can.
+export const river=(r,on)=>{const C=Math.min(r.courts,Math.floor(on.length/4));if(C<1)return null;const L=levels(r),{sat,last}=sitOuts(r),luck=r.p.map(()=>Math.random()),T={};
+  r.r.forEach((q,i)=>q.forEach(([a,b,c,d])=>{for(const[x,y,w]of[[a,b,8],[c,d,8],[a,c,1],[a,d,1],[b,c,1],[b,d,1]]){const k=Math.min(x,y)+'-'+Math.max(x,y);T[k]=(T[k]||0)+w+(w==8&&i==r.r.length-1?50:0)}}));const t=(x,y,w)=>(T[Math.min(x,y)+'-'+Math.max(x,y)]||0)*w;
+  const off=new Set([...on].sort((x,y)=>sat[x]-sat[y]||last[x]-last[y]||luck[x]-luck[y]).slice(0,on.length-4*C)),l=on.filter(x=>!off.has(x)).sort((x,y)=>L[x]-L[y]||luck[x]-luck[y]);
+  return Array.from({length:C},(_,c)=>{const[a,b,d,e]=l.slice(4*c,4*c+4);return[[a,b,d,e],[a,d,b,e],[a,e,b,d]].map(g=>[t(g[0],g[1],1)+t(g[2],g[3],1),Math.random(),g]).sort((x,y)=>x[0]-y[0]||x[1]-y[1])[0][2]})};
+export const fullRound=(r,i)=>r.r[i].every((_,c)=>r.sc[i+'-'+c]),totalRounds=r=>r.how=='river'?roundsIn(r.mins,r.game):r.r.length;
+// The round to look at now: the newest on the river, otherwise the first unfinished one from the last round that was started.
+export const roundNow=r=>{const end=r.r.length-1;if(r.how=='river')return end;let i=Math.max(0,kept(r)-1);while(i<end&&fullRound(r,i))i++;return i};
+const grow=s=>{const r=s.rr;if(r.r.length>=totalRounds(r))return false;const q=river(r,r.on.filter(x=>s.in.includes(x)).map(x=>r.p.indexOf(x)));if(q)r.r.push(q);return!!q};
+// One player's own game in a round, in words. Empty if they aren't in it.
+export const seat=(c,s,i,id)=>{const r=s.rr,x=r.p.indexOf(id),n=y=>{const k=r.p[y];return isGuest(k)?s.g?.[k]?.n||guestName(c,s,k):c.members.find(m=>m.id==k)?.n||'Former member'};if(x<0||!r.on.includes(id))return'';const k=r.r[i].findIndex(g=>g.includes(x));if(k<0)return`Round ${i+1}: you sit out this one`;const g=r.r[i][k],me=g.indexOf(x),[a,b,d]=me<2?[g[1-me],g[2],g[3]]:[g[5-me],g[0],g[1]];return`Round ${i+1}: Court ${k+1} with ${n(a)}, against ${n(b)} and ${n(d)}`};
+
 export function create(o){const m={id:uid(),...who(o.n,o.p),r:'leader',s:'in',txt:true},n=line(o.group,60);if(!n)no('Give your group a name');
   const c={v:1,rev:1,filled:'',g:{n,about:'',tz:line(o.tz,60)||'America/New_York',approve:false,hide:true,post:'all'},members:[m],places:[],series:[],ses:[],msgs:[],chat:[]};
   if(line(o.place,60))c.places.push({id:uid(),n:line(o.place,60),addr:line(o.addr,160)});return c}
@@ -53,14 +70,14 @@ function times(o){if(!whole(o.a,0,1439)||!whole(o.b,1,1440))no('Pick a start and
 function repeat(o){const days=[...new Set((Array.isArray(o.days)?o.days:[]).filter(d=>whole(d,0,6)))].sort();if(!days.length)no('Pick at least one day of the week');if(!isDate(o.from))no('Pick a first date');if(o.to&&(!isDate(o.to)||o.to<o.from))no('The last date is before the first date');
   return{...times(o),days,every:o.every==2?2:1,from:o.from,to:o.to||null,skip:list(o.skip,120).filter(isDate).sort()}}
 const learn=(c,p)=>{if(!c.places.some(x=>x.n==p)){if(c.places.length>=40)no('Remove a place in Settings first');c.places.push({id:uid(),n:p,addr:''})}};
-const tell=(c,id,now,t,to)=>{to=[...new Set(to)].filter(x=>x!=id&&!isGuest(x));if(to.length)c.msgs.unshift({id:uid(),by:id,at:now,k:'note',t,to,yes:[],no:[]});return to.length};
+const tell=(c,id,now,t,to,rr)=>{to=[...new Set(to)].filter(x=>x!=id&&!isGuest(x));if(to.length)c.msgs.unshift({id:uid(),by:id,at:now,k:'note',t,to,yes:[],no:[],...(rr?{rr}:{})});return to.length};
 // Takes someone off, along with the guests they brought, and gives back who moved up from the wait list. Walk-ins an admin added stay.
 const drop=(s,id,all)=>{const was=new Set(s.in),off=new Set([id]);for(const k in s.g||{})if(k===id||s.g[k].by==id&&(all||!s.g[k].walk)){off.add(k);delete s.g[k]}s.in=s.in.filter(x=>!off.has(x));s.w=s.w.filter(x=>!off.has(x));fit(s);return s.in.filter(x=>!was.has(x))};
 const named=(c,s,id)=>isGuest(id)?guestName(c,s,id):M(c,id).n;
 const leave=(c,id)=>{for(const s of c.ses)drop(s,id,true);c.members=c.members.filter(m=>m.id!=id);c.chat=c.chat.filter(x=>x.by!=id);c.msgs=c.msgs.filter(x=>x.by!=id);for(const m of c.msgs)for(const k of['to','yes','no'])m[k]=m[k].filter(x=>x!=id)};
 
-const STAFF=new Set('series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,invite,approve,rm,group,place,placeDel,robin,robinDel,clock'.split(','));
-export const UNDO=new Set('in,out,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes,guest,unguest,robin,robinDel,score'.split(','));
+const STAFF=new Set('series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,invite,approve,rm,group,place,placeDel,robin,robinDel,robinTell,next,clock'.split(','));
+export const UNDO=new Set('in,out,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes,guest,unguest,robin,robinDel,next,score'.split(','));
 // Does one thing for one person. Changes c and returns the words to show them; throws No if it isn't allowed.
 export function act(c,id,o,now,today){const me=c.members.find(m=>m.id==id&&m.s=='in');if(!me)no('You’re not in this group');if(!o||!Object.hasOwn(DO,o.t))no('Update the page and try again');
   if(STAFF.has(o.t)&&me.r=='member')no('Only the leader and admins can do that');const r=DO[o.t](c,me,o,now,today);if(o.t!='say'&&o.t!='unsay')c.rev++;return r}
@@ -81,14 +98,20 @@ const DO={
  // has who was signed up then and on which of them were there to play.
  robin(c,me,o,now,today){const s=S(c,o);coming(s,today);if(s.x)no('That one is canceled');const was=s.rr,keep=was?kept(was):0,p=list(o.p,80),mins=keep?was.mins:o.mins,game=keep?was.game:o.game;if(was&&o.keep!==keep)no('Someone just changed this round robin. Look again, then try once more.');
    if(!whole(mins,30,LIMIT))no('A round robin can be up to 2 hours');if(!whole(game,8,25))no('Choose how long each game is');if(!whole(o.courts,1,15))no('Choose how many courts you have');if(keep&&was.p.some((x,i)=>x!==p[i]))no('Look again, then try once more');
-   const fresh=Array.isArray(o.r)?o.r:[],max=roundsIn(mins,game);if(!fresh.length||keep+fresh.length>max)no('That’s too many games for the time');
+   const how=(keep?was.how:o.how)=='river'?'river':'mix',on=list(o.on,80).filter(x=>s.in.includes(x)&&p.includes(x)),max=roundsIn(mins,game);if(how=='river'&&on.length<(keep?4:8))no(keep?'You need at least 4 players':'Up and down the river needs at least 8 players');if(how=='river'&&!keep&&o.courts<2)no('Up and down the river needs at least 2 courts');if(keep>=max)no('Every round has been played');
+   const fresh=how=='river'?[]:Array.isArray(o.r)?o.r:[];if(how!='river'&&!fresh.length||keep+fresh.length>max)no('That’s too many games for the time');
    for(const r of fresh){const f=Array.isArray(r)?r.flat():[];if(!f.length||r.length>o.courts||r.some(g=>!Array.isArray(g)||g.length!=4)||new Set(f).size!=f.length||f.some(i=>!whole(i,0,p.length-1)||!s.in.includes(p[i])))no('The list of players just changed. Try again.')}
-   s.rr={p,r:[...(keep?was.r.slice(0,keep):[]),...fresh.map(r=>r.map(g=>[...g]))],sc:keep?was.sc:{},courts:o.courts,mins,game,by:me.id,ck:keep?was.ck:null,has:[...s.in],on:list(o.on,80).filter(x=>s.in.includes(x))};
-   const k=o.tell?tell(c,me.id,now,`The round robin for ${at(s)} at ${s.p} is ${was?'updated':'ready'}. Open it on the schedule to see your games.`,s.in):0;return(was?'Round robin updated':'Round robin made')+(k?`, and ${many(k,'player')} told`:'')},
+   s.rr={p,r:[...(keep?was.r.slice(0,keep):[]),...fresh.map(r=>r.map(g=>[...g]))],sc:keep?was.sc:{},courts:o.courts,mins,game,by:me.id,ck:keep?was.ck:null,has:[...s.in],on,how,buzz:!!o.buzz,j:{...(keep?was.j:{}),...Object.fromEntries(keep?p.slice(was.p.length).map((_,i)=>[was.p.length+i,keep]):[])}};
+   if(how=='river'){if(keep&&was.skip===keep-1)s.rr.skip=was.skip;if(!keep||fullRound(s.rr,keep-1)||s.rr.skip===keep-1)grow(s)}
+   const k=o.tell?tell(c,me.id,now,`The round robin for ${at(s)} at ${s.p} is ${was?'updated':'ready'}. Open it on the schedule to see your games.`,on,s.id):0;return(was?'Round robin updated':'Round robin made')+(k?`, and ${many(k,'player')} told`:'')},
  robinDel(c,me,o){const s=S(c,o);if(!s.rr)no('Already gone');delete s.rr;return'Round robin deleted'},
+ robinTell(c,me,o,now,today){const s=S(c,o),r=s.rr||no('That round robin is gone');coming(s,today);if(r.told&&now-r.told<6e4)no('You just sent it. Give it a minute.');r.told=now;const k=tell(c,me.id,now,`The round robin for ${at(s)} at ${s.p} is ready. Open it on the schedule to see your games.`,r.on.filter(x=>s.in.includes(x)),s.id);if(!k)no('There’s nobody else to send it to');return`Sent to ${many(k,'player')}`},
+ next(c,me,o){const s=S(c,o),r=s.rr||no('That round robin is gone');if(r.how!='river'||o.r!==r.r.length-1)no('The next round is already there');r.skip=o.r;if(!grow(s))no('That was the last round');return`Round ${r.r.length} is ready`},
  clock(c,me,o,now){const r=S(c,o).rr||no('That round robin is gone');if(o.r===null)r.ck=null;else{if(!whole(o.r,0,r.r.length-1))no('Pick a round');r.ck={r:o.r,end:now+r.game*6e4}}return o.r===null?'Clock stopped':`Round ${o.r+1} has started`},
  score(c,me,o){const s=S(c,o),r=s.rr||no('That round robin is gone');if(me.r=='member'&&!r.p.includes(me.id))no('Only the players and admins can put in scores');if(!whole(o.r,0,r.r.length-1)||!whole(o.c,0,r.r[o.r].length-1))no('That game isn’t there any more');const k=o.r+'-'+o.c;
-   if(JSON.stringify(o.g)!=JSON.stringify(r.r[o.r][o.c]))no('That game was just changed. Look again.');if(o.a===null){delete r.sc[k];return'Score cleared'}if(!whole(o.a,0,99)||!whole(o.b,0,99))no('Put in both scores');if(o.a==o.b)no('It can’t end in a tie. Play one more point.');r.sc[k]=[o.a,o.b];return'Score saved'},
+   if(JSON.stringify(o.g)!=JSON.stringify(r.r[o.r][o.c]))no('That game was just changed. Look again.');// On the river, the last score of a round makes the next one. Fixing a score makes it again, unless it has started.
+   const then=w=>{if(r.how!='river')return w;const end=r.r.length-1,done=()=>fullRound(r,o.r)||r.skip===o.r;if(o.r==end-1&&kept(r)<=end)r.r.pop();else if(o.r!=end)return w;return done()&&grow(s)?`${w}. Round ${r.r.length} is ready.`:w};
+   if(o.a===null){delete r.sc[k];return then('Score cleared')}if(!whole(o.a,0,99)||!whole(o.b,0,99))no('Put in both scores');if(o.a==o.b)no('It can’t end in a tie. Play one more point.');if(r.sc[k]?.[0]===o.a&&r.sc[k][1]===o.b)return'Score saved';r.sc[k]=[o.a,o.b];return then('Score saved')},
  one(c,me,o,now,today){const t=times(o);if(!isDate(o.from)||o.from<today||o.from>plus(today,730))no('Pick a date from today on');const s={...slot({...t,id:null},o.from)};if(c.ses.some(x=>key(x)==key(s)))no('That time is already on the calendar');if(c.ses.length>=1500)no('The calendar is full');learn(c,t.p);c.ses.push(s);return`Added ${at(s)}`},
  series(c,me,o,now,today){if(c.series.length>=40)no('That’s the most repeating times one group can have');const r={id:uid(),...repeat(o)};if(r.to&&r.to<today)no('The last date has already passed');learn(c,r.p);c.series.push(r);const n=fill(c,today);return`Repeating time added, with ${many(n,'play time')} on the calendar so far`},
  seriesEdit(c,me,o,now,today){const r=c.series.find(x=>x.id===o.id)||no('That repeating time is gone'),n=repeat(o);learn(c,n.p);Object.assign(r,n);const hit=[],gone=new Set();

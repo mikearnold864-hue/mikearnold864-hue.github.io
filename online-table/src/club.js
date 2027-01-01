@@ -1,7 +1,7 @@
 // Pickle Away groups: one Durable Object holds one group. © 2026 TrixOn Media. All rights reserved.
 // Every change goes through act() in club-rules.js, which checks who is asking. Sign-in tickets are only kept as fingerprints.
 import{DurableObject}from'cloudflare:workers';
-import{No,UNDO,act,clock,create,fill,full,guestName,isGuest,join,stale,todayIn,view}from'./club-rules.js';
+import{No,UNDO,act,clock,create,fill,full,guestName,isGuest,join,roundNow,seat,stale,todayIn,view}from'./club-rules.js';
 import{newKeys,okSub,send}from'./push.js';
 const YEAR=365*864e5,ABC='BCDFGHJKMNPQRTVWXYZ2346789';
 export const code=n=>{let s='';while(s.length<n){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<ABC.length*9)s+=ABC[x%ABC.length]}return s};
@@ -15,7 +15,7 @@ export class Club extends DurableObject{
   async keep(){await this.ctx.storage.put({c:this.c,k:this.k});const t=Date.now()+YEAR;if(!this.al||t-this.al>864e5){this.al=t;await this.ctx.storage.setAlarm(t)}}
   async alarm(){await this.wipe()}
   async wipe(){for(const w of this.ctx.getWebSockets())w.close(4001,'gone');this.c=this.k=this.undo=null;await this.ctx.storage.deleteAlarm();await this.ctx.storage.deleteAll()}
-  see(id){const v=view(this.c,id);if(v&&!v.wait&&this.c.members.find(m=>m.id==id).r!='member')v.key=this.k.key;return v}
+  see(id){const v=view(this.c,id);if(v&&!v.wait&&this.c.members.find(m=>m.id==id).r!='member'){v.key=this.k.key;v.buzz=[...new Set(Object.values(this.k.push||{}).filter(p=>p.on.news).map(p=>p.id))]}return v}
   all(){for(const w of this.ctx.getWebSockets()){const id=w.deserializeAttachment()?.id;if(!id)continue;const v=this.see(id);try{v?w.send(JSON.stringify({view:v})):w.close(4001,'gone')}catch(e){}}}
   async ticket(id){const t=crypto.randomUUID()+crypto.randomUUID(),f=await print(t);const mine=Object.keys(this.k.tok).filter(x=>this.k.tok[x]==id);if(mine.length>=8){delete this.k.tok[mine[0]];delete this.k.push?.[mine[0]]}this.k.tok[f]=id;return t}
   // One extra object, not a group, holds the key that signs alerts, and sends them. Groups hand it up to 40 at a time.
@@ -29,9 +29,11 @@ export class Club extends DurableObject{
     let gone=false;for(const[[f,sub],s]of all)if((s==404||s==410)&&this.k?.push?.[f]?.sub.endpoint==sub.endpoint){delete this.k.push[f];gone=true}if(gone)await this.keep();return all.map(x=>x[1])}
   // What just happened that somebody would want to hear about.
   news(was,c,id,op){const l=[],n=x=>c.members.find(m=>m.id==x)?.n||'Someone',g=c.g.n,at=s=>`${full(s.d)}, ${clock(s.a)}, ${s.p}`,old=new Set(was.msgs.map(m=>m.id)),W=new Map(was.ses.map(s=>[s.id,s]));
-    for(const m of c.msgs)if(!old.has(m.id)){const s=m.sid&&c.ses.find(s=>s.id==m.sid);for(const to of m.to)l.push(m.k=='need'?[to,'ask',`${n(m.by)} needs ${m.need} more`,(s?at(s):`${m.when}, ${m.where}`)+(m.t?'. '+m.t:''),'ask']:[to,'news',g,m.t,'sched'])}
+    for(const m of c.msgs)if(!old.has(m.id)){if(m.rr){const s=c.ses.find(s=>s.id==m.rr);for(const to of m.to)l.push([to,'news',`Round robin, ${full(s.d)}, ${clock(s.a)}`,(seat(c,s,roundNow(s.rr),to)||m.t)+`. ${g}`,'rr-'+s.id]);continue}const s=m.sid&&c.ses.find(s=>s.id==m.sid);for(const to of m.to)l.push(m.k=='need'?[to,'ask',`${n(m.by)} needs ${m.need} more`,(s?at(s):`${m.when}, ${m.where}`)+(m.t?'. '+m.t:''),'ask']:[to,'news',g,m.t,'sched'])}
     if(op.t=='say'){const x=c.chat[c.chat.length-1];for(const m of c.members)if(m.id!=id&&m.s=='in')l.push([m.id,'chat',`${n(id)}, ${g}`,x.t,'chat'])}
     if(op.t=='yes'){const m=c.msgs.find(m=>m.id===op.id),b=was.msgs.find(m=>m.id===op.id);if(m&&!b.yes.includes(id))l.push([m.by,'ask',`${n(id)} can play`,m.sid?at(c.ses.find(s=>s.id==m.sid)):`${m.when}, ${m.where}`,'ask'])}
+    // On the river nobody knows their next court until the scores are in, so each player hears where to go.
+    if(op.t=='score'||op.t=='next'){const s=c.ses.find(s=>s.id===op.id),r=s.rr,i=r.r.length-1,b=W.get(s.id)?.rr;if(r.how=='river'&&r.buzz&&i&&JSON.stringify(b?.r[i])!=JSON.stringify(r.r[i]))for(const x of r.on)if(x!=id&&!isGuest(x)&&s.in.includes(x))l.push([x,'news',`Round ${i+1} is ready`,seat(c,s,i,x),'rr-'+s.id])}
     for(const s of c.ses){const b=W.get(s.id);if(b?.w.length)for(const x of s.in)if(x!=id&&b.w.includes(x))isGuest(x)?s.g?.[x]&&s.g[x].by!=id&&l.push([s.g[x].by,'news',guestName(c,s,x)+' is in! A spot opened up',at(s),'sched']):l.push([x,'news','You’re in! A spot opened up',at(s),'sched'])}return l}
   slow(){const n=Date.now();if(!this.miss||n-this.miss.at>6e4)this.miss={at:n,n:0};return this.miss.n>=30}
   async fetch(q){const u=new URL(q.url);this.name=u.pathname.split('/').pop();
