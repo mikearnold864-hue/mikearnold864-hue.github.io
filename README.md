@@ -12,6 +12,10 @@ Everything for children (Ark Away, every Follow the Steps lesson, and any new on
 - The website shows both logos side by side, and the Children's programming tab switches to the TrixOn Storytelling copyright line.
 - Spanish Ark Away is `ark-away-es-test/`. It is its own copy with its own sticker book inside the page (saved under `trixon-bible-book-es`), so a change to the English game or to `/stickers` does not reach it.
 
+## Stray Away
+
+`stray-away-test/`: edit `index.html` directly and raise `VER` with every update. `boards.js` holds every puzzle (500 levels, 104 season, 180 daily). Saves under `strayaway1`. Levels are remembered by their place in the list, so add new ones at the end and never reorder them. The tools that made the boards, cats, logo and quilts are in `tools/stray-away/`.
+
 ## Demo apps
 
 Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on the end) and go out under TrixOn Media: the swoosh and gold star logo, and "© 2026 TrixOn Media. All rights reserved."
