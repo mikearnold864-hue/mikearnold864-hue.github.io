@@ -76,6 +76,7 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 
 ## Story
 
+- **The lessons run in sequence and never overlap** (Mike, Jan 1 2027). Each one starts where the last one ended. Old Testament: 1 Beginnings, 2 Deliverance (the Moses lesson, folder `follow-the-steps-test`), 3 Wanderings, 4 Promised Land, 5 Kingdoms, 6 Captivity. The New Testament lessons have their own numbers, 1 to 5. Deliverance ends with the singing by the sea, and Wanderings starts there with Manna and Rock. It used to tell the basket, the bush and the Passover again.
 - Accurate enough for a longtime Bible teacher. Every scene has its passage in CHECK, with anything simplified or our own said plainly there.
 - Gentle for young children. For the Trial and the Cross: no blood or wounds up close, tell it simply, and move on to hope.
 - How Jesus Dies and Lives did it: the cross is only seen from far away with robed figures, the beating and mocking are left out and CHECK says so, and Lead your child has a part called The sad part. Peter, his friends and the women show the sadness.

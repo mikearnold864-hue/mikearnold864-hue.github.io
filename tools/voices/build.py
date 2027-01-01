@@ -119,7 +119,7 @@ P['ark','S13']=[('noah','Yum!','joy'),.1,('noah','Yum!','warm')]
 for l,ks in {'beginnings':['3-v','5-v','7-v'],'wanderings':['1-v','2-v','3-v','4-v','5-v'],'promised-land':['1-v'],'kingdoms':['4-v'],'captivity':['2-v'],'jesus-comes':['7-v']}.items():
     J=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines']
     for k in ks:P[l,f'voice/{k}']=[('god',J[k]['t'])]
-Q={('beginnings','1-2'):['God said,','Let there be light,','and there was light!'],('beginnings','2-3'):['Then they were ashamed, and they hid from God. God called out,','Where are you?'],('promised-land','1-1'):['Moses had died, and God chose Joshua to lead his people. God told him,','Be strong, and very brave. I will be with you.']}
+Q={('beginnings','1-2'):['God said,','Let there be light,','and there was light!'],('beginnings','2-3'):['Then they were ashamed, and they hid from God. God called out,','Where are you?'],('promised-land','1-1'):['Now Joshua was the leader of God’s people. God told him,','Be strong, and very brave. I will be with you.']}
 J=json.load(open(R+'follow-the-steps-wanderings-test/script.json'))
 for n,c in enumerate(J['ten']):
     a=J['lines'][f'c-{n+1}']['t'];x,y=a.split(c['v']);Q['wanderings',f'c-{n+1}']=[x.strip(),c['v'],y.strip()]
@@ -128,6 +128,11 @@ for (l,k),q in Q.items():
 for l,k in(('beginnings','2-1'),('captivity','2-1'),('kingdoms','5-4')): # lines with the word beautiful
     t=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines'][k]['t']
     for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w,t)]
+# Wanderings: its first two stops (Manna and Rock), and the lines around them
+for k,v in J['lines'].items():
+    if k[:2] in('1-','2-') and v['who']!='Scripture' or k in('0-1','3-1','7-3'):
+        w={'Father':'father','Moses':'moses'}.get(v['who'])
+        for d,g in((('voice',w),) if w else (('voice','grace'),('voice2','thomas'))):P['wanderings',f'{d}/{k}']=[(g,v['t'])]
 # Jesus Ministers: every line is recorded here, apart from the shared 9- lines, which come from Jesus Comes
 SPD={'3-6':.82,'8-6':.86,'3-4':1.08,'6-7':1.06,'6-4':.94,'6-6':.92,**{f'p-{k}':.92 for k in range(1,7)}}
 for k,v in json.load(open(R+'follow-the-steps-jesus-ministers-test/script.json'))['lines'].items():
