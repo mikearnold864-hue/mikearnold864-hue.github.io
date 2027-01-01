@@ -17,7 +17,7 @@
   var NAME = meta('meta[name=apple-mobile-web-app-title]', 'content') || D.title, ICON = meta('link[rel=apple-touch-icon]', 'href'), ADD = T('Add to Home Screen', 'Añadir a la pantalla de inicio');
 
   var css = D.createElement('style');
-  css.textContent = '.a2no .bAdd{display:none!important}.bAdd+.bFull{margin-top:12px!important}' +
+  css.textContent = '.bAdd+.bFull{margin-top:12px!important}' +
     '@media(max-width:359px){#title h1{pointer-events:none}}#a2hs.chip{cursor:pointer}#a2hs svg{display:block;width:30px;height:34px;margin:2px auto 4px}#a2hs.chip{width:78px!important;padding-left:0!important;padding-right:0!important;font-size:12px!important;line-height:1.1!important;text-align:center;white-space:normal!important}' +
     '#a2hs.own{position:absolute;z-index:3;width:76px;padding:6px 2px 7px;border:0;border-radius:18px;background:#fff;color:#1b2a49;font:700 12px/1.1 Outfit,system-ui,sans-serif;text-align:center;box-shadow:0 4px 0 #0003,0 7px 10px #0003;cursor:pointer}' +
     '.a2o{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;background:#0a0f20b8;background:rgba(10,15,32,.72);padding:12px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:auto}' +
@@ -65,7 +65,13 @@
     var e = offer; if (!e) return; offer = null; close();
     e.prompt(); // the browser sends a fresh offer if the person says no
   }
-  function start(o) { if (offer) ask(); else steps(o || {}); }
+  // Opened from the icon already: say so, and say how to add it somewhere else
+  function here() {
+    var site = location.host + location.pathname.replace(/(index|old)\.html$/, '');
+    open(T('You’re using the icon now', 'Ya estás usando el ícono'), '<p>' + T(safe(NAME) + ' is already on this device, so there’s nothing more to add here.', safe(NAME) + ' ya está en este dispositivo, así que no hay nada más que añadir aquí.') + '</p><p>' +
+      T('To add it to another phone, tablet or computer, open this address in its browser, then tap ' + ADD + ':', 'Para añadirlo a otro teléfono, tableta o computadora, abre esta dirección en su navegador y toca ' + ADD + ':') + '<br><b style="overflow-wrap:anywhere">' + safe(site) + '</b></p>');
+  }
+  function start(o) { if (app) here(); else if (offer) ask(); else steps(o || {}); }
   W.addToHome = start;
 
   W.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offer = e; var b = box && box.querySelector('[data-x=now]'); if (b) b.hidden = false; });
@@ -74,8 +80,8 @@
     open(T('Your icon is on the way', 'Tu ícono está en camino'), '<p>' + (AND ? T('Look for ' + safe(NAME) + ' on your Home Screen or with your other apps. It can take a few seconds.', 'Busca ' + safe(NAME) + ' en tu pantalla de inicio o con tus otras apps. Puede tardar unos segundos.') : T('Look for ' + safe(NAME) + ' with your other apps.', 'Busca ' + safe(NAME) + ' con tus otras apps.')) + '</p>');
   });
 
-  if (app) { mark(); D.documentElement.classList.add('a2no'); return; } // already opened from its icon
   D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.bAdd')) start(); });
+  if (app) { mark(); D.documentElement.classList.add('a2no'); return; } // already opened from its icon, so no button on the title screen
 
   // The button on the title screen: in the row of small buttons in a Follow the Steps lesson, and opposite "Play as" everywhere else
   var title = D.getElementById('title'), row = D.querySelector('#menu .sm3'), me = D.getElementById('bMe');
