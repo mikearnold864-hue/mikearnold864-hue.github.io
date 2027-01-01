@@ -1,7 +1,7 @@
 // Pickle Away groups: one Durable Object holds one group. © 2026 TrixOn Media. All rights reserved.
 // Every change goes through act() in club-rules.js, which checks who is asking. Sign-in tickets are only kept as fingerprints.
 import{DurableObject}from'cloudflare:workers';
-import{No,UNDO,act,clock,create,fill,full,join,stale,todayIn,view}from'./club-rules.js';
+import{No,UNDO,act,clock,create,fill,full,guestName,isGuest,join,stale,todayIn,view}from'./club-rules.js';
 import{newKeys,okSub,send}from'./push.js';
 const YEAR=365*864e5,ABC='BCDFGHJKMNPQRTVWXYZ2346789';
 export const code=n=>{let s='';while(s.length<n){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<ABC.length*9)s+=ABC[x%ABC.length]}return s};
@@ -32,7 +32,7 @@ export class Club extends DurableObject{
     for(const m of c.msgs)if(!old.has(m.id)){const s=m.sid&&c.ses.find(s=>s.id==m.sid);for(const to of m.to)l.push(m.k=='need'?[to,'ask',`${n(m.by)} needs ${m.need} more`,(s?at(s):`${m.when}, ${m.where}`)+(m.t?'. '+m.t:''),'ask']:[to,'news',g,m.t,'sched'])}
     if(op.t=='say'){const x=c.chat[c.chat.length-1];for(const m of c.members)if(m.id!=id&&m.s=='in')l.push([m.id,'chat',`${n(id)}, ${g}`,x.t,'chat'])}
     if(op.t=='yes'){const m=c.msgs.find(m=>m.id===op.id),b=was.msgs.find(m=>m.id===op.id);if(m&&!b.yes.includes(id))l.push([m.by,'ask',`${n(id)} can play`,m.sid?at(c.ses.find(s=>s.id==m.sid)):`${m.when}, ${m.where}`,'ask'])}
-    for(const s of c.ses){const b=W.get(s.id);if(b?.w.length)for(const x of s.in)if(x!=id&&b.w.includes(x))l.push([x,'news','You’re in! A spot opened up',at(s),'sched'])}return l}
+    for(const s of c.ses){const b=W.get(s.id);if(b?.w.length)for(const x of s.in)if(x!=id&&b.w.includes(x))isGuest(x)?s.g?.[x]&&s.g[x].by!=id&&l.push([s.g[x].by,'news',guestName(c,s,x)+' is in! A spot opened up',at(s),'sched']):l.push([x,'news','You’re in! A spot opened up',at(s),'sched'])}return l}
   slow(){const n=Date.now();if(!this.miss||n-this.miss.at>6e4)this.miss={at:n,n:0};return this.miss.n>=30}
   async fetch(q){const u=new URL(q.url);this.name=u.pathname.split('/').pop();
     if(q.headers.get('Upgrade')=='websocket'){if(!this.c)return new Response('Gone',{status:404});if(this.ctx.getWebSockets().length>=600)return new Response('Busy',{status:429});const[a,b]=Object.values(new WebSocketPair());this.ctx.acceptWebSocket(b);b.serializeAttachment({});return new Response(null,{status:101,webSocket:a})}

@@ -22,6 +22,14 @@ const whole=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 const list=(v,n)=>Array.isArray(v)?[...new Set(v.filter(x=>typeof x=='string'))].slice(0,n):[];
 const who=(n,p)=>{n=line(n,40);p=digits(p);if(!n)no('Enter a name');if(p.length!=10)no('Enter a 10-digit cell number');return{n,p}};
 
+// Guests have a place in s.in and s.w like anyone else, under an id that starts with g. s.g holds their name and who brought them.
+export const isGuest=id=>id[0]=='g',GUESTS=3;
+export const guestName=(c,s,id)=>{const g=s.g&&Object.hasOwn(s.g,id)?s.g[id]:null,h=g&&c.members.find(m=>m.id==g.by)?.n;return!g?'A guest':g.n?g.n+(g.walk||!h?' (guest)':` (guest of ${h})`):h&&!g.walk?h+'’s guest':'A guest'};
+// Round robins: 5 minutes to settle in, then timed games with 3 minutes between them, never past 2 hours.
+export const SETTLE=5,SWITCH=3,LIMIT=120,roundsIn=(mins,game)=>Math.max(0,Math.floor((mins-SETTLE)/(game+SWITCH)));
+// The first round that can still be made again: everything up to the last score, and a round whose clock was started, stays.
+export const kept=r=>Math.max(0,r.ck?r.ck.r+1:0,...Object.keys(r.sc).map(k=>parseInt(k)+1));
+
 export function create(o){const m={id:uid(),...who(o.n,o.p),r:'leader',s:'in',txt:true},n=line(o.group,60);if(!n)no('Give your group a name');
   const c={v:1,rev:1,filled:'',g:{n,about:'',tz:line(o.tz,60)||'America/New_York',approve:false,hide:true,post:'all'},members:[m],places:[],series:[],ses:[],msgs:[],chat:[]};
   if(line(o.place,60))c.places.push({id:uid(),n:line(o.place,60),addr:line(o.addr,160)});return c}
@@ -45,12 +53,14 @@ function times(o){if(!whole(o.a,0,1439)||!whole(o.b,1,1440))no('Pick a start and
 function repeat(o){const days=[...new Set((Array.isArray(o.days)?o.days:[]).filter(d=>whole(d,0,6)))].sort();if(!days.length)no('Pick at least one day of the week');if(!isDate(o.from))no('Pick a first date');if(o.to&&(!isDate(o.to)||o.to<o.from))no('The last date is before the first date');
   return{...times(o),days,every:o.every==2?2:1,from:o.from,to:o.to||null,skip:list(o.skip,120).filter(isDate).sort()}}
 const learn=(c,p)=>{if(!c.places.some(x=>x.n==p)){if(c.places.length>=40)no('Remove a place in Settings first');c.places.push({id:uid(),n:p,addr:''})}};
-const tell=(c,id,now,t,to)=>{to=[...new Set(to)].filter(x=>x!=id);if(to.length)c.msgs.unshift({id:uid(),by:id,at:now,k:'note',t,to,yes:[],no:[]});return to.length};
-const drop=(s,id)=>{const next=s.w[0],was=s.in.includes(id);s.in=s.in.filter(x=>x!=id);s.w=s.w.filter(x=>x!=id);fit(s);return was&&next&&next!=id&&s.in.includes(next)?next:''};
-const leave=(c,id)=>{for(const s of c.ses)drop(s,id);c.members=c.members.filter(m=>m.id!=id);c.chat=c.chat.filter(x=>x.by!=id);c.msgs=c.msgs.filter(x=>x.by!=id);for(const m of c.msgs)for(const k of['to','yes','no'])m[k]=m[k].filter(x=>x!=id)};
+const tell=(c,id,now,t,to)=>{to=[...new Set(to)].filter(x=>x!=id&&!isGuest(x));if(to.length)c.msgs.unshift({id:uid(),by:id,at:now,k:'note',t,to,yes:[],no:[]});return to.length};
+// Takes someone off, along with the guests they brought, and gives back who moved up from the wait list. Walk-ins an admin added stay.
+const drop=(s,id,all)=>{const was=new Set(s.in),off=new Set([id]);for(const k in s.g||{})if(k===id||s.g[k].by==id&&(all||!s.g[k].walk)){off.add(k);delete s.g[k]}s.in=s.in.filter(x=>!off.has(x));s.w=s.w.filter(x=>!off.has(x));fit(s);return s.in.filter(x=>!was.has(x))};
+const named=(c,s,id)=>isGuest(id)?guestName(c,s,id):M(c,id).n;
+const leave=(c,id)=>{for(const s of c.ses)drop(s,id,true);c.members=c.members.filter(m=>m.id!=id);c.chat=c.chat.filter(x=>x.by!=id);c.msgs=c.msgs.filter(x=>x.by!=id);for(const m of c.msgs)for(const k of['to','yes','no'])m[k]=m[k].filter(x=>x!=id)};
 
-const STAFF=new Set('series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,invite,approve,rm,group,place,placeDel'.split(','));
-export const UNDO=new Set('in,out,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes'.split(','));
+const STAFF=new Set('series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,invite,approve,rm,group,place,placeDel,robin,robinDel,clock'.split(','));
+export const UNDO=new Set('in,out,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes,guest,unguest,robin,robinDel,score'.split(','));
 // Does one thing for one person. Changes c and returns the words to show them; throws No if it isn't allowed.
 export function act(c,id,o,now,today){const me=c.members.find(m=>m.id==id&&m.s=='in');if(!me)no('You’re not in this group');if(!o||!Object.hasOwn(DO,o.t))no('Update the page and try again');
   if(STAFF.has(o.t)&&me.r=='member')no('Only the leader and admins can do that');const r=DO[o.t](c,me,o,now,today);if(o.t!='say'&&o.t!='unsay')c.rev++;return r}
@@ -61,7 +71,24 @@ const at=s=>full(s.d)+', '+clock(s.a);
 const signup=(s,id)=>{if(!s.in.includes(id)&&!s.w.includes(id))(s.in.length<s.c?s.in:s.w).push(id);return s.in.includes(id)};
 const DO={
  in(c,me,o,now,today){const s=S(c,o);coming(s,today);if(s.x)no('That one is canceled');return signup(s,me.id)?`You’re in for ${at(s)}`:'You’re on the wait list'},
- out(c,me,o){const n=drop(S(c,o),me.id);return n?`You’re off. ${M(c,n).n} moved up from the wait list.`:'You’re off the list'},
+ out(c,me,o){const s=S(c,o),g=Object.values(s.g||{}).filter(g=>g.by==me.id&&!g.walk).length,n=drop(s,me.id),w=g?`You and your ${many(g,'guest')} are off`:'You’re off the list';return n.length?`${w}. ${n.map(x=>named(c,s,x)).join(', ')} moved up from the wait list.`:w},
+ // A member brings guests by signing up first. The leader and admins can also add a walk-in to any play time.
+ guest(c,me,o,now,today){const s=S(c,o),staff=me.r!='member',walk=staff&&!!o.walk,max=staff?8:c.g.guests??GUESTS,G=Object.values(s.g||{});coming(s,today);if(s.x)no('That one is canceled');
+   if(!walk&&!s.in.includes(me.id)&&!s.w.includes(me.id))no('Sign yourself up first, then add your guest');if(!walk&&!max)no('This group isn’t taking guests right now');if(!walk&&G.filter(g=>g.by==me.id&&!g.walk).length>=max)no(`You can bring up to ${many(max,'guest')}`);if(G.length>=40)no('That’s a lot of guests for one play time');
+   const id='g'+uid(),n=line(o.n,40);s.g={...s.g,[id]:{n,by:me.id,...(walk?{walk:true}:{})}};const r=signup(s,id);return`${n||'Your guest'} is ${r?'in':'on the wait list'}`},
+ unguest(c,me,o){const s=S(c,o),g=s.g&&Object.hasOwn(s.g,o.who)?s.g[o.who]:no('Already off');if(g.by!=me.id&&me.r=='member')no('You can only take off your own guests');const n=drop(s,o.who);return(g.n||'Your guest')+' is off'+(n.length?`. ${n.map(x=>named(c,s,x)).join(', ')} moved up from the wait list.`:'')},
+ // The page works out the games; this checks them. s.rr: p the players, r rounds of courts of four places in p, sc the scores, ck the running clock,
+ // has who was signed up then and on which of them were there to play.
+ robin(c,me,o,now,today){const s=S(c,o);coming(s,today);if(s.x)no('That one is canceled');const was=s.rr,keep=was?kept(was):0,p=list(o.p,80),mins=keep?was.mins:o.mins,game=keep?was.game:o.game;if(was&&o.keep!==keep)no('Someone just changed this round robin. Look again, then try once more.');
+   if(!whole(mins,30,LIMIT))no('A round robin can be up to 2 hours');if(!whole(game,8,25))no('Choose how long each game is');if(!whole(o.courts,1,15))no('Choose how many courts you have');if(keep&&was.p.some((x,i)=>x!==p[i]))no('Look again, then try once more');
+   const fresh=Array.isArray(o.r)?o.r:[],max=roundsIn(mins,game);if(!fresh.length||keep+fresh.length>max)no('That’s too many games for the time');
+   for(const r of fresh){const f=Array.isArray(r)?r.flat():[];if(!f.length||r.length>o.courts||r.some(g=>!Array.isArray(g)||g.length!=4)||new Set(f).size!=f.length||f.some(i=>!whole(i,0,p.length-1)||!s.in.includes(p[i])))no('The list of players just changed. Try again.')}
+   s.rr={p,r:[...(keep?was.r.slice(0,keep):[]),...fresh.map(r=>r.map(g=>[...g]))],sc:keep?was.sc:{},courts:o.courts,mins,game,by:me.id,ck:keep?was.ck:null,has:[...s.in],on:list(o.on,80).filter(x=>s.in.includes(x))};
+   const k=o.tell?tell(c,me.id,now,`The round robin for ${at(s)} at ${s.p} is ${was?'updated':'ready'}. Open it on the schedule to see your games.`,s.in):0;return(was?'Round robin updated':'Round robin made')+(k?`, and ${many(k,'player')} told`:'')},
+ robinDel(c,me,o){const s=S(c,o);if(!s.rr)no('Already gone');delete s.rr;return'Round robin deleted'},
+ clock(c,me,o,now){const r=S(c,o).rr||no('That round robin is gone');if(o.r===null)r.ck=null;else{if(!whole(o.r,0,r.r.length-1))no('Pick a round');r.ck={r:o.r,end:now+r.game*6e4}}return o.r===null?'Clock stopped':`Round ${o.r+1} has started`},
+ score(c,me,o){const s=S(c,o),r=s.rr||no('That round robin is gone');if(me.r=='member'&&!r.p.includes(me.id))no('Only the players and admins can put in scores');if(!whole(o.r,0,r.r.length-1)||!whole(o.c,0,r.r[o.r].length-1))no('That game isn’t there any more');const k=o.r+'-'+o.c;
+   if(JSON.stringify(o.g)!=JSON.stringify(r.r[o.r][o.c]))no('That game was just changed. Look again.');if(o.a===null){delete r.sc[k];return'Score cleared'}if(!whole(o.a,0,99)||!whole(o.b,0,99))no('Put in both scores');if(o.a==o.b)no('It can’t end in a tie. Play one more point.');r.sc[k]=[o.a,o.b];return'Score saved'},
  one(c,me,o,now,today){const t=times(o);if(!isDate(o.from)||o.from<today||o.from>plus(today,730))no('Pick a date from today on');const s={...slot({...t,id:null},o.from)};if(c.ses.some(x=>key(x)==key(s)))no('That time is already on the calendar');if(c.ses.length>=1500)no('The calendar is full');learn(c,t.p);c.ses.push(s);return`Added ${at(s)}`},
  series(c,me,o,now,today){if(c.series.length>=40)no('That’s the most repeating times one group can have');const r={id:uid(),...repeat(o)};if(r.to&&r.to<today)no('The last date has already passed');learn(c,r.p);c.series.push(r);const n=fill(c,today);return`Repeating time added, with ${many(n,'play time')} on the calendar so far`},
  seriesEdit(c,me,o,now,today){const r=c.series.find(x=>x.id===o.id)||no('That repeating time is gone'),n=repeat(o);learn(c,n.p);Object.assign(r,n);const hit=[],gone=new Set();
@@ -90,7 +117,7 @@ const DO={
  lead(c,me,o){if(me.r!='leader')no('Only the leader can do that');const m=M(c,o.who);if(m==me||m.s!='in')no('They need to join first');m.r='leader';me.r='admin';return m.n+' is the leader now'},
  leave(c,me){if(me.r=='leader')no('Make someone else the leader first, or delete the group');leave(c,me.id);return'You left the group'},
  me(c,me,o){const w=who(o.n,o.p);if(c.members.some(m=>m!=me&&m.p==w.p))no('Someone in the group already has that number');me.n=w.n;me.p=w.p;me.txt=!!o.txt;return'Saved'},
- group(c,me,o){const g=c.g;if('n'in o){const n=line(o.n,60);if(!n)no('Give your group a name');g.n=n}if('about'in o)g.about=text(o.about,600);for(const k of['approve','hide'])if(k in o)g[k]=!!o[k];if('post'in o)g.post=o.post=='admins'?'admins':'all';return'Saved'},
+ group(c,me,o){const g=c.g;if('n'in o){const n=line(o.n,60);if(!n)no('Give your group a name');g.n=n}if('about'in o)g.about=text(o.about,600);for(const k of['approve','hide'])if(k in o)g[k]=!!o[k];if('guests'in o)g.guests=whole(o.guests,0,6)?o.guests:GUESTS;if('post'in o)g.post=o.post=='admins'?'admins':'all';return'Saved'},
  place(c,me,o){const n=line(o.n,60),addr=line(o.addr,160);if(!n)no('Give the place a name');if(c.places.some(p=>p.n==n&&p.id!==o.id))no('You already have a place with that name');let p=o.id&&c.places.find(p=>p.id===o.id);if(p){for(const s of[...c.ses,...c.series])if(s.p==p.n)s.p=n;p.n=n;p.addr=addr}else{if(c.places.length>=40)no('That’s the most places one group can have');p={id:uid(),n,addr};c.places.push(p)}if(o.main)c.places=[p,...c.places.filter(x=>x!=p)];return'Saved'},
  placeDel(c,me,o,now,today){const p=c.places.find(p=>p.id===o.id)||no('Already gone');if(c.series.some(r=>r.p==p.n)||c.ses.some(s=>s.p==p.n&&s.d>=today))no('There are play times at that place. Move them first with Change many.');c.places=c.places.filter(x=>x!=p);return'Removed'},
  ask(c,me,o,now,today){const s=o.sid?c.ses.find(x=>x.id===o.sid)||no('That play time is gone'):null;if(s){coming(s,today);if(s.x)no('That one is canceled')}const where=line(o.where,120),when=line(o.when,80);if(!s&&(!where||!when))no('Add where and when');

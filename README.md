@@ -16,7 +16,7 @@ Everything for children (Ark Away, every Follow the Steps lesson, and any new on
 
 Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on the end) and go out under TrixOn Media: the swoosh and gold star logo, and "© 2026 TrixOn Media. All rights reserved."
 
-- Pickle Away is in `pickle-away-test/`: `rules.js` is what a group is and who may do what, `app.js` is the screens. The live groups run in `online-table/src/club.js`. After changing `rules.js`, run `npm run rules` in `online-table`, then `npm run dev` and `node check-club.mjs`.
+- Pickle Away is in `pickle-away-test/`: `rules.js` is what a group is and who may do what, `app.js` is the screens. `robin.js` works out the round robin games in the browser, and `rules.js` checks them. The live groups run in `online-table/src/club.js`. After changing `rules.js`, run `npm run rules` in `online-table`, then `npm run dev` and `node check-club.mjs`.
 - Alerts: `pickle-away-test/sw.js` shows them and `online-table/src/push.js` sends them. The signing key makes itself the first time and lives only in the service's own storage. The manifest has no `start_url` on purpose: an iPhone's Home Screen icon then opens the address showing when it was added, which signs that person in.
 
 ## Card game music

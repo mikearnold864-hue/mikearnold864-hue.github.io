@@ -30,6 +30,20 @@ ok('series edit moves the rest, keeps the edited date, and a deleted date stays 
 r=await L({t:'seriesEdit',id:sr.id,days:[0],every:2,from:sr.from,to:null,skip:[],a:570,b:690,p:'Park',c:6});ok('every other Monday: '+(r.view.ses.length-1),r.view.ses.length-1>=6&&r.view.ses.length-1<=7);
 r=await L({t:'place',id:r.view.places[0].id,n:'Big Park',addr:'2 Main'});ok('renaming a place renames it everywhere',r.view.series[0].p=='Big Park'&&!r.view.ses.some(s=>s.p=='Park'));
 r=await a.do({t:'ask',sid:S,need:1,to:[b.view.me,'nobody'],text:'come'});ok('ask reaches only real members',r.view.msgs[0].to.length==1);r=await b.do({t:'no',id:r.view.msgs[0].id});r=await b.do({t:'yes',id:r.view.msgs[0].id});ok('yes signs them up',r.view.ses.find(s=>s.id==S).in.includes(b.view.me));ok('Cal can’t see it',!(await post(g.code,{t:'get',tok:c.tok})).view.msgs.some(m=>m.k=='need'));
+// Guests and round robins, on a play time of their own.
+{const day1=day(1),P='Robin Park';r=await L({t:'one',days:[],a:540,b:660,p:P,c:5,every:0,from:day1});const id=r.view.ses.find(s=>s.p==P).id,at=v=>v.view.ses.find(s=>s.id==id),me=a.view.me;
+ok('guest needs the member first',(await a.do({t:'guest',id,n:'Pat'})).s==409);await L({t:'in',id});await a.do({t:'in',id});r=await a.do({t:'guest',id,n:'Pat'});ok('a guest counts as a player',at(r).in.length==3&&at(r).in[2][0]=='g');
+await a.do({t:'guest',id,n:'Lee'});await b.do({t:'in',id});r=await a.do({t:'guest',id,n:'Kim'});ok('a guest waits when it’s full',at(r).in.length==5&&at(r).w.length==1);ok('three guests at most',(await a.do({t:'guest',id,n:'Four'})).s==409);
+const pat=at(r).in[2];ok('only the host or an admin takes a guest off',(await b.do({t:'unguest',id,who:pat})).s==409&&(await b.do({t:'unguest',id,who:'__proto__'})).s==409);
+const G=()=>at(r).in,mk=(x={})=>({t:'robin',id,keep:0,p:G(),on:G(),r:[[[0,1,2,3]],[[1,4,2,0]]],courts:1,mins:120,game:12,...x});
+ok('members can’t make a round robin',(await b.do(mk())).s==409);ok('no more than 2 hours',(await L(mk({mins:135}))).s==409&&(await L(mk({r:Array(9).fill([[0,1,2,3]])}))).s==409);
+ok('bad games refused',(await L(mk({r:[[[0,0,1,2]]]}))).s==409&&(await L(mk({r:[[[0,1,2,9]]]}))).s==409&&(await L(mk({p:['x','y','z','q']}))).s==409&&(await L(mk({r:[[[0,1,2,3]],'x']}))).s==409);
+r=await L(mk({tell:true}));ok('round robin made, members told',at(r).rr.r.length==2&&/2 players told/.test(r.msg));const g0=[0,1,2,3];
+ok('no ties, and someone not in it can’t score',(await b.do({t:'score',id,r:0,c:0,g:g0,a:7,b:7})).s==409&&(await c.do({t:'score',id,r:0,c:0,g:g0,a:9,b:7})).s==409);r=await b.do({t:'score',id,r:0,c:0,g:g0,a:9,b:7});ok('a player puts in a score',at(r).rr.sc['0-0'][0]==9);
+ok('a played round can’t be made again',(await L(mk())).s==409);r=await L({t:'clock',id,r:1});ok('clock starts for everyone',at(r).rr.ck.end>Date.now()+7e5);await L({t:'clock',id,r:null});
+r=await L(mk({keep:1,r:[[[3,1,4,0]]]}));ok('later rounds can, and the score stays',at(r).rr.r.length==2&&at(r).rr.sc['0-0'][1]==7&&at(r).rr.r[1][0][0]==3);
+r=await L({t:'guest',id,n:'Walk In',walk:true});ok('admin adds a walk-in',at(r).w.length==2);r=await a.do({t:'out',id});ok('guests leave with their host, and the walk-in moves up',at(r).in.length==3&&!at(r).w.length&&!at(r).in.includes(me)&&/2 guests|3 guests/.test(r.msg)&&/Walk In/.test(r.msg));
+await L({t:'group',guests:0});await a.do({t:'in',id});ok('guests can be turned off',(await a.do({t:'guest',id,n:'No'})).s==409);r=await L({t:'robinDel',id});ok('round robin deleted',!at(r).rr);await L({t:'del',id})}
 await L({t:'group',post:'admins'});ok('chat can be leader only',(await b.do({t:'say',text:'x'})).s==409);
 await L({t:'admin',who:b.view.me});ok('admin can’t remove the leader or make admins',(await b.do({t:'rm',who:g.view.me})).s==409&&(await b.do({t:'admin',who:a.view.me})).s==409);
 let k=await post(g.code,{t:'link',tok:b.tok,who:a.view.me});ok('admin makes a sign-in link',k.k?.length==12);let z=await post(g.code,{t:'signin',k:k.k});ok('it signs that person in',z.view.me==a.view.me);ok('only once',(await post(g.code,{t:'signin',k:k.k})).s==403);
