@@ -9,10 +9,10 @@
 (function () {
   var D = document, LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), API = (LOCAL ? 'http://localhost:8787' : 'https://mikearnold864-hue-github-io.mikearnold864.workers.dev') + '/feedback-picture',
     MAIL = '<a href="mailto:admin@trixongames.com" style="color:inherit">admin@trixongames.com</a>';
-  var EN = { add: 'Attach a screenshot', off: 'Take off the screenshot', alt: 'Your screenshot', wait: 'Getting your picture...', bad: 'That picture couldn’t be used. Try another one.',
+  var EN = { add: 'Attach a screenshot (optional)', off: 'Remove screenshot', alt: 'Your screenshot', wait: 'Getting your picture...', bad: 'That picture couldn’t be used. Try another one.',
       note: 'Please check that it doesn’t show anything private. It’s kept on a server run for us by Cloudflare, and erased after 90 days.', kids: 'Please check that it doesn’t show your child’s name or face. It’s kept on a server run for us by Cloudflare, and erased after 90 days.',
       sent: 'Your feedback was sent.', both: 'Your feedback and screenshot were sent.', lost: 'Your words were sent, but the screenshot didn’t go through. You can email it to ' + MAIL + '.', share: ' Your screenshot isn’t in it, so add that yourself.' },
-    ES = { add: 'Agregar una captura', off: 'Quitar la captura', alt: 'Tu captura de pantalla', wait: 'Cargando la imagen...', bad: 'No se pudo usar esa imagen. Prueba con otra.',
+    ES = { add: 'Agregar una captura (opcional)', off: 'Quitar la captura', alt: 'Tu captura de pantalla', wait: 'Cargando la imagen...', bad: 'No se pudo usar esa imagen. Prueba con otra.',
       kids: 'Revisa que no muestre el nombre ni la cara de tu hijo o hija. Se guarda en un servidor de Cloudflare y se borra después de 90 días.',
       sent: 'Tu comentario fue enviado.', both: 'Tu comentario y la captura fueron enviados.', lost: 'Tu comentario fue enviado, pero la captura no. Puedes mandarla por correo a ' + MAIL + '.', share: ' La captura no va incluida, así que agrégala tú.' };
   ES.note = ES.kids;
