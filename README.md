@@ -22,3 +22,7 @@ Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on 
 ## Card game music
 
 `music.js` holds the quiet background music for Spades, Hearts, Euchre, Rummy, Cribbage, One-Eyed Jack, Golf, and Hand & Foot: three original tunes made in the browser (chords, guitar, piano), plus the Music and Music volume choices in each game's Settings. Each game loads `/music.js` and names the tune it starts with. Pinochle and Fizz have their own music.
+
+## Mail Away, newer version
+
+`mail-away-new-test/` is the next Mail Away (0.23, with the daily route) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.

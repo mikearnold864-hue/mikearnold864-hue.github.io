@@ -3,7 +3,7 @@
 const fs=require('fs'),path=require('path'),es=require('esbuild'),pc=require('postcss'),sharp=require('sharp'),ROOT=path.join(__dirname,'../..');
 const T=['safari11','chrome61'],SNIP='<script>/* older browsers get old.html */if((![].at||!window.structuredClone)&&!/old\.html/.test(location.pathname))location.replace("old.html"+location.search+location.hash)</script>';
 // small corrections for one game, only in its older-device copy
-const EXTRA={'mail-away-test':'#stamps svg{flex:0 1 auto;width:21px;height:26px}'};
+const MAIL='#stamps svg{flex:0 1 auto;width:21px;height:26px}',EXTRA={'mail-away-test':MAIL,'mail-away-new-test':MAIL};
 const only=process.argv.slice(2),AR={},CQ={};
 const js=(c,n,mod)=>{const r=es.transformSync(c,{target:T,minifyWhitespace:true,charset:'utf8',legalComments:'inline',supported:{'dynamic-import':true,'import-meta':true},loader:'js',...(mod?{format:'esm'}:{})});r.warnings.forEach(w=>console.log('  note',n,w.text,w.location&&w.location.line));return r.code};
 // :is(a,b) written out in full
