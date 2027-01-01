@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Records the computer voices for Ark Away and Follow the Steps, and puts them in the games. See README.md.
-    python3 tools/voices/build.py ark            every Noah and God line in Ark Away
+    python3 tools/voices/build.py ark            every Noah line in Ark Away
     python3 tools/voices/build.py moses 3-3 3-5  only those lines
-Games: ark, moses, beginnings, wanderings, promised-land, kingdoms, captivity, jesus-comes, jesus-ministers, jesus-dies-and-lives, the-church-begins, the-letters-and-revelation"""
+Games: ark, ark-es (only the four verses where God speaks, in Spanish), moses, beginnings, wanderings, promised-land, kingdoms, captivity, jesus-comes, jesus-ministers, jesus-dies-and-lives, the-church-begins, the-letters-and-revelation"""
 import re,json,os,sys,base64,subprocess,tempfile,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../');T=tempfile.mkdtemp()
@@ -17,6 +17,7 @@ CAST={
  'thomas':({'am_michael':.5,'bm_george':.3,'am_fenrir':.2},.88,.97,0),   # the other storyteller a family can pick
  'noah':({'am_michael':.5,'bm_george':.3,'am_fenrir':.2},.79,.97,0),      # the Thomas voice, slower: warm and friendly, reading to a small child
  'god':({'bm_george':.4,'am_onyx':.3,'am_michael':.3},.975,.77,1),       # strong and deep, never harsh. Mike asked for 1.25 times the first speed (.78)
+ 'dora':({'ef_dora':1},.9,1,0),                                          # the storyteller in Spanish Ark Away. She reads every verse
  'reader':({'bm_george':.6,'bm_daniel':.4},.86,1,0),                     # Bible verses
  'moses':({'am_onyx':.75,'am_michael':.25},.88,.94,0),
  'pharaoh':({'am_adam':.4,'bm_george':.35,'bm_daniel':.25},.95,.95,0),
@@ -41,8 +42,9 @@ SAY={'L':'warm','M':'joy warm','O':'shout joy joy','T':'joy',
  'S15':'joy story','S16':'count','S17':'count','S18':'joy','S19':'shout','S20':'story soft','S21':'soft joy','S22':'ask','S23':'soft warm','S24':'joy joy','S25':'joy soft','S26':'joy soft','S27':'story joy','S28':'ask',
  'S29':'joy joy','S30':'joy warm','S31':'joy joy','S32':'joy joy','S33':'joy joy','S34':'story','S35':'soft','S36':'soft','T5':'story','T6':'joy warm'}
 FIX=[('LORD','Lord'),('’',"'"),('“',''),('”','')]
-def phon(t):
+def phon(t,lang='en-us'):
     for a,b in FIX:t=t.replace(a,b)
+    if lang=='es':return K().tokenizer.phonemize(t.replace('SEÑOR','Señor'),'es')
     p=K().tokenizer.phonemize(t,'en-us')
     p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
     p=re.sub('dʒ(?=ˈɔɪ)','ʤ',p);p=p.replace('ɔɪ','Y') # the "oy" sound: otherwise joy comes out as "jolly" and "a baby boy" as "a baby by" (Trixi, Jan 1 2027)
@@ -62,7 +64,7 @@ def lift(x,sr,wide):
     call([m,t],'Replace pitch tier');return call(m,'Get resynthesis (overlap-add)').values[0]
 def raw(who,t,sp=1,mood=None):
     mix,s,pt,_=CAST[who];md=MOOD.get(mood,(1,1,1,0));s*=md[0];pt*=md[1];v=sum(K().get_voice_style(k)*w for k,w in mix.items()).astype('float32')
-    x,sr=K().create(phon(t),voice=v,speed=float(np.clip(s*sp/pt,.5,2)),is_phonemes=True)
+    x,sr=K().create(phon(t,'es' if who=='dora' else 'en-us'),voice=v,speed=float(np.clip(s*sp/pt,.5,2)),is_phonemes=True)
     i=np.where(np.abs(x)>.008)[0];x=np.r_[x[max(0,i[0]-700):i[-1]+2600]].astype('float64')
     if md[2]!=1:x=lift(x,sr,md[2])
     x[:300]*=np.linspace(0,1,300);x[-1800:]*=np.linspace(1,0,1800)**1.5
@@ -108,18 +110,19 @@ P['moses','2-3']=[('grace','God called to him out of the bush,'),('god','Moses!'
 s=open(R+'ark-away-test/index.html').read()
 L=json.JSONDecoder().raw_decode(s[s.index('LNS={"A1"')+4:])[0]
 for k,t in L.items():
-    if k in('P2','Q11','R2','R10'):P['ark',k]=[('god',t)]
-    elif k[0] in 'LMNOST':
+    if k[0] in 'LMNOST': # every other line, the four verses where God speaks included, is Trixi's own recording
         q=re.findall(r'[^.!?]+[.!?]+',t);w=(SAY.get(k) or SAY.get(k[0],'warm')).split();P['ark',k]=[('noah',a.strip(),w[min(i,len(w)-1)]) for i,a in enumerate(q)]
 for k,t in(('N2','Two! Four!'),('N3','Two! Four! Six!'),('N4','Two! Four! Six! Eight!')):
     q=[]
     for w in t.split():q+=[('noah',w,'count'),.32]
     P['ark',k]=q[:-1]
+es=open(R+'ark-away-es-test/index.html',encoding='utf8').read();L=json.JSONDecoder().raw_decode(es[es.index('LNS={')+4:])[0]
+for k in('P2','Q11','R2','R10'):P['ark-es',k]=[('dora',L[k])]
 P['ark','S13']=[('noah','Yum!','joy'),.1,('noah','Yum!','warm')]
 for l,ks in {'beginnings':['3-v','5-v','7-v'],'wanderings':['1-v','2-v','3-v','4-v','5-v'],'promised-land':['1-v'],'kingdoms':['4-v'],'captivity':['2-v'],'jesus-comes':['7-v']}.items():
     J=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines']
     for k in ks:P[l,f'voice/{k}']=[('god',J[k]['t'])]
-Q={('beginnings','1-2'):['God said,','Let there be light,','and there was light!'],('beginnings','2-3'):['Then they were ashamed, and they hid from God. God called out,','Where are you?'],('promised-land','1-1'):['Moses had died, and God chose Joshua to lead his people. God told him,','Be strong, and very brave. I will be with you.']}
+Q={('beginnings','1-2'):['God said,','Let there be light,','and there was light!'],('beginnings','2-3'):['Then they were ashamed, and they hid from God. God called out,','Where are you?'],('promised-land','1-1'):['Now Joshua was the leader of God’s people. God told him,','Be strong, and very brave. I will be with you.']}
 J=json.load(open(R+'follow-the-steps-wanderings-test/script.json'))
 for n,c in enumerate(J['ten']):
     a=J['lines'][f'c-{n+1}']['t'];x,y=a.split(c['v']);Q['wanderings',f'c-{n+1}']=[x.strip(),c['v'],y.strip()]
@@ -128,6 +131,11 @@ for (l,k),q in Q.items():
 for l,k in(('beginnings','2-1'),('captivity','2-1'),('kingdoms','5-4')): # lines with the word beautiful
     t=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines'][k]['t']
     for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w,t)]
+# Wanderings: its first two stops (Manna and Rock), and the lines around them
+for k,v in J['lines'].items():
+    if k[:2] in('1-','2-') and v['who']!='Scripture' or k in('0-1','3-1','7-3'):
+        w={'Father':'father','Moses':'moses'}.get(v['who'])
+        for d,g in((('voice',w),) if w else (('voice','grace'),('voice2','thomas'))):P['wanderings',f'{d}/{k}']=[(g,v['t'])]
 # Jesus Ministers: every line is recorded here, apart from the shared 9- lines, which come from Jesus Comes
 SPD={'3-6':.82,'8-6':.86,'3-4':1.08,'6-7':1.06,'6-4':.94,'6-6':.92,**{f'p-{k}':.92 for k in range(1,7)}}
 for k,v in json.load(open(R+'follow-the-steps-jesus-ministers-test/script.json'))['lines'].items():
@@ -156,8 +164,8 @@ def main(game,ids):
         y=line(P[game,k],sp={'jesus-ministers':SPD,'jesus-dies-and-lives':SPX}.get(game,{}).get(k.split('/')[-1],1))
         if (game,k) in CLEAN:y=clean_d(y)
         mp3(y,T+'/n.mp3','80k' if game=='moses' else '64k');new[k]=open(T+'/n.mp3','rb').read();print(game,k,flush=True)
-    if game=='ark':
-        f=R+'ark-away-test/index.html';s=open(f,encoding='utf8').read();D=json.JSONDecoder()
+    if game in('ark','ark-es'):
+        f=R+{'ark':'ark-away-test','ark-es':'ark-away-es-test'}[game]+'/index.html';s=open(f,encoding='utf8').read();D=json.JSONDecoder()
         i=s.index('const VO=')+9;VO,e=D.raw_decode(s[i:]);j=s.index('VD={',i)+3;VD,e2=D.raw_decode(s[j:])
         for k,b in new.items():VO[k]=base64.b64encode(b).decode();VD[k]=ms(b)
         s=s[:j]+json.dumps(VD)+s[j+e2:];s=s[:i]+json.dumps(VO)+s[i+e:];open(f,'w',encoding='utf8').write(s)
