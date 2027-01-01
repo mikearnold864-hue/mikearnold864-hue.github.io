@@ -46,7 +46,7 @@ def phon(t):
     p=K().tokenizer.phonemize(t,'en-us')
     p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
     p=p.replace('dʒˈɔɪ','ʤˈY') # joy: otherwise it comes out as "jolly" or "johnny"
-    p=p.replace('bɑːɹnˈɑːbəz','bˈɑːɹnəbəs');p=re.sub('fɪlˈɪpi(?!ə)','fˈɪlɪpi',p) # names: BARN-a-bas and PHIL-i-ppi (Trixi, Jan 1 2027), not barn-A-bas and Phil-I-ppi
+    p=p.replace('bɑːɹnˈɑːbəz','bˈɑːɹnəbəs');p=re.sub('fɪlˈɪpi(?!ə)','fˈɪlɪpaɪ',p) # names: BARN-a-bas and PHIL-i-pie (Trixi and Mike, Jan 1 2027), not barn-A-bas and Phil-I-ppi
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
     return p
 def lift(x,sr,wide):
