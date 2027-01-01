@@ -26,6 +26,10 @@ tail2=rep(tail2,'if (raw < .5) step(Math.min(.066, sdt));','step(raw < .5 ? Math
 eng=rep(eng,"let cutNow = false;","let cutNow = false, quake = 0;")
 tail2=rep(tail2,"cam.position.y = Math.max(.6, cam.position.y);","cam.position.y = Math.max(.6, cam.position.y); if (quake > .01 && !reduce) { cam.position.x += quake * (.07 * Math.sin(now * 41) + .05 * Math.sin(now * 67)); cam.position.y += quake * .06 * Math.sin(now * 53); }")
 tail2=rep(tail2,"dim = gloom = 1; noGround","dim = gloom = 1; quake = 0; noGround")
+k=eng.index('\n',eng.index('const clasp = '))+1;eng=eng[:k]+"// A speaker's open hands, held out at the waist with the palms up. Use this for talking: both hands held higher set off palmsUp(), which is for praise, and bend the wrists too far\nconst offer = (a, x = .5, u = 1.36) => { const s = Math.sin(now * 1.9) * .05; for (const [h, e] of [[0, 1], [1, -1]]) { bodyAt(a, e * (x + s * .5), u + e * s * .6, .5, tcv); clasp(a, h, tcv, [e * .4, .2, .88], [e * -.1, .95, -.2], .6); } a.curlN = [.14, .14]; };\n"+eng[k:]
+# shadows are redrawn every time while anyone moves, or clothes flicker on slower devices
+tail2=rep(tail2,'if (s > 1 && fc++ % s === 0)','if (s > 1 && (fc++ % s === 0 || onTheMove()))')
+tail2=rep(tail2,'let pn2 = 0; function frame(ms)','// On slower devices shadows are redrawn only every second or third picture. A walking person had then already stepped into their own old shadow, and the clothes flickered dark and light. So while anyone in view moves, shadows are redrawn every time\nconst onTheMove = () => { let m = false; scene.traverseVisible(o => { if (!o.isSkinnedMesh || !o.castShadow) return; const e = o.skeleton.bones[Math.min(1, o.skeleton.bones.length - 1)].matrixWorld.elements, q = o.shAt || (o.shAt = [1e9, 0, 0]); if (Math.abs(e[12] - q[0]) + Math.abs(e[13] - q[1]) + Math.abs(e[14] - q[2]) > .006) m = true; q[0] = e[12]; q[1] = e[13]; q[2] = e[14]; }); return m; };\n'+'let pn2 = 0; function frame(ms)')
 from ground import fix
 import engfix,engfix2
 for o,n in engfix.FIX:
