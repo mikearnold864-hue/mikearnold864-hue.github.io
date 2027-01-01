@@ -353,8 +353,10 @@ function sayGo(G){const p=G.turn,q=1-p,last=G.seq.at(-1).p,silent=!G.hands[p].le
   if(!moves4(G,q).length){lastOne(G,last,'Go');return stopCount(G,last)}G.turn=q}
 function clearCount(G){const p=G.last,q=1-p;G.done.push(...G.seq);G.seq=[];G.count=0;G.go=[false,false];
   if(!G.hands[0].length&&!G.hands[1].length){G.phase='show';for(const x of G.sum)x.pn++;return openShow(G,0)}G.phase='play';G.turn=G.hands[q].length?q:p}
-// ---- counting: the other hand first, then the dealer's hand, then the crib
-function openShow(G,step){const p=step?G.dealer:1-G.dealer,crib=step==2,cs=crib?G.crib:G.keep[p];G.show={step,p,crib,cs,...tally(cs,G.starter,crib,G.R),claim:null,mug:0}}
+// ---- counting: your cards first. On your deal that is your hand, your crib, then their hand.
+// The rules let the other hand go first on your deal, so it still does when it could reach the end of the game.
+function showOrder(G){const d=G.dealer,q=1-d;return d||G.scores[q]+tally(G.keep[q],G.starter,false,G.R).n>=G.R.target?[[q,0],[d,0],[d,1]]:[[d,0],[d,1],[q,0]]}
+function openShow(G,step){if(!step)G.order=showOrder(G);const[p,c]=(G.order||[[1-G.dealer,0],[G.dealer,0],[G.dealer,1]])[step],crib=!!c,cs=crib?G.crib:G.keep[p];G.show={step,p,crib,cs,...tally(cs,G.starter,crib,G.R),claim:null,mug:0}}
 const missed=(G,p)=>G.R.count=='self'&&Math.random()<(G.st?.[p]?.miss||0);
 // what a computer player says the hand is worth. A forgetful one leaves out a line.
 function claimOf(G){const s=G.show,l=s.lines;return l.length>1&&missed(G,s.p)?s.n-l[fast(l.length)].p:s.n}
@@ -578,7 +580,7 @@ ${hrow([6,20],'Fifteen: 2 points','Cards that add up to exactly 15, like a 7 and
 ['Turn over the cut card.','One card is flipped up. Both players get to use it when they count their hands.'],
 ['Take turns playing a card.','Add each card to a running count. If you make 15, a pair or a run with the cards just played, you score right away.'],
 ['Don’t go past 31.','If none of your cards fit, that’s called a <b>Go</b>, and the other player keeps playing. Hitting exactly 31 scores 2. Otherwise, whoever plays the last card scores 1. Then the count starts over at 0.'],
-['Count your hands.','When all the cards are played, each player adds up their 4 cards plus the cut card. The dealer goes second, then counts the crib too.']])}
+['Count your hands.','When all the cards are played, each player adds up their 4 cards plus the cut card. Whoever dealt counts the crib too. Your cards are counted first, unless the other player could win the game on your deal. Then they go first.']])}
 <h2>Counting a hand</h2><p>Every fifteen, pair and run counts, and you can use the same card more than once.</p>
 <div class="htk"><div class="hcs wide">${[[4,'Cut card'],[31,''],[19,''],[46,''],[23,'']].map(([c,n])=>hcard(c,{n})).join('')}</div><p><b>Example:</b> 7 and 8 make 15, for 2. Jack and 5 make 15, for 2 more. 5, 6, 7, 8 is a run, for 4. That’s <b>8 points</b>.</p></div>
 <p>${R.count=='auto'?'The game counts for you and shows every point.':'Your house rules have you count your own hands. New to the game? Set Counting hands to Count for me.'}</p><p>Stuck? Tap <b>Hint</b> during the game.</p>`,
@@ -797,7 +799,7 @@ function drawCount(){const G=A.G,s=G.show,p=s.p,self=G.R.count=='self',asked=s.c
   else if(open)mid=lineRows(s);else mid=`<div class="ask"><b>Counting...</b></div>`;
   if(open){const gap=s.n-s.claim;if(s.over)mid+=`<p class="mis">You said ${s.said}, but it’s ${s.n}.</p>`;else if(gap)mid+=`<p class="mis">${p?N[1]:'You'} counted ${s.claim} and missed ${gap}. ${s.mug?`Muggins! ${p?'You take':N[1]+' takes'} ${s.mugGot}.`:''}</p>`;else if(s.judged=='wrong')mid+='<p class="mis">Nothing was missed that time.</p>'}
   if(open){const T=TALK[G.ids[1]].map(x=>oneOf(x,s));talk=p==1?(s.n==0?T[1]:s.n>=12?T[0]:''):s.n>=12?T[2]:s.n==0?'Nineteen! My favorite number.':'';if(G.ids[1]==11&&p==0&&s.n==0)talk='Nineteen! Okay, next hand!'}
-  const nx=G.phase=='over'?'See the result':s.step==0?(G.dealer?`Count ${N[1]}’s hand`:'Now count your hand'):s.step==1?(G.dealer?`Count ${N[1]}’s crib`:'Now count your crib'):'Next hand';
+  const nx=G.phase=='over'?'See the result':s.step==2?'Next hand':(([q,c])=>(q?`Count ${N[1]}’s `:'Now count your ')+(c?'crib':'hand'))((G.order||[[1-G.dealer,0],[G.dealer,0],[G.dealer,1]])[s.step+1]);
   btn=asked?'<button class="big go" data-m="claim">Count it</button>':judge?`<div class="two"><button class="big go" data-m="mug">Muggins!</button><button class="big" data-m="fine">Looks right</button></div>`:`<button class="big go" data-m="next" ${open?'':'disabled'}>${nx}</button>`;
   $('cnt').innerHTML=`<div class="ct"><h2>${title}</h2><strong>${s.claim!=null?'+'+s.claim:''}</strong></div><div class="cc">${cs.map((c,i)=>`<div>${cardEl(c,i?'':'stq')}${i?'':'<span class="lab">Cut card</span>'}</div>`).join('')}</div><div class="cb">${mid}</div>${talk?`<div class="tk"><div>${face(G.ids[1],s.p==1&&s.n>=12?'glad':'')}</div><p>“${talk}”</p></div>`:''}<div class="cx">${btn}</div>`;
   const C=$('cnt'),cb=C.querySelector('.cb'),over=()=>cb.scrollHeight>cb.clientHeight+1||C.scrollHeight>C.clientHeight+1;C.className='';
@@ -888,7 +890,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.33 (Jan 1)';window.TXVER=VER;
+const VER='0.34 (Jan 1)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
