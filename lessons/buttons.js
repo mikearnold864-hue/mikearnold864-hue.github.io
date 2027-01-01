@@ -93,13 +93,13 @@
   });
 
   // Next chapter: on the last card of a lesson, a gold button to the lesson that follows, in Bible order.
-  // The Moses story and Beginnings both lead into Wanderings. The last lesson has nothing after it, so no button. Add a new lesson at the end.
-  var PATH = [['beginnings', 'Beginnings'], ['wanderings', 'Wanderings'], ['promised-land', 'Promised Land'], ['kingdoms', 'Kingdoms'], ['captivity', 'Captivity'], ['jesus-comes', 'Jesus Comes'], ['jesus-ministers', 'Jesus Ministers'], ['jesus-dies-and-lives', 'Jesus Dies and Lives'], ['the-church-begins', 'The Church Begins'], ['the-letters-and-revelation', 'The Letters and Revelation']],
-    here = (location.pathname.match(/\/follow-the-steps-(?:(.+)-)?test\//) || [])[1] || 'beginnings', pn = q('pn'), then = null;
+  // Deliverance (the Moses story) has the plain folder name, follow-the-steps-test, so its name here is empty. The last lesson has nothing after it, so no button. Add a new lesson at the end.
+  var PATH = [['beginnings', 'Beginnings'], ['', 'Deliverance'], ['wanderings', 'Wanderings'], ['promised-land', 'Promised Land'], ['kingdoms', 'Kingdoms'], ['captivity', 'Captivity'], ['jesus-comes', 'Jesus Comes'], ['jesus-ministers', 'Jesus Ministers'], ['jesus-dies-and-lives', 'Jesus Dies and Lives'], ['the-church-begins', 'The Church Begins'], ['the-letters-and-revelation', 'The Letters and Revelation']],
+    here = (location.pathname.match(/\/follow-the-steps-(?:(.+)-)?test\//) || [])[1] || '', pn = q('pn'), then = null;
   PATH.forEach(function (l, i) { if (l[0] === here) then = PATH[i + 1]; });
   function offer() {
     var again = pn.querySelector('.two [data-a=start]'); if (!again || pn.querySelector('.nxc')) return;
-    var a = D.createElement('a'); a.className = 'b nxc'; a.href = '/follow-the-steps-' + then[0] + '-test/';
+    var a = D.createElement('a'); a.className = 'b nxc'; a.href = '/follow-the-steps-' + (then[0] && then[0] + '-') + 'test/';
     a.innerHTML = '<span><small>Next chapter</small>' + then[1] + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     pn.insertBefore(a, again.parentNode); fit();
   }
