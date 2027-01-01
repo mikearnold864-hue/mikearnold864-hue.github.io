@@ -46,7 +46,7 @@
   },
   "2-1": {
    "who": "Storyteller",
-   "t": "Many years later, Moses was taking care of sheep near the mountain of God."
+   "t": "Many years later, Moses was taking care of sheep near Mount Horeb, the mountain of God, also called Mount Sinai."
   },
   "2-2": {
    "who": "Storyteller",
@@ -134,7 +134,7 @@
   },
   "4-2": {
    "who": "Storyteller",
-   "t": "They stayed inside all night, and ate the meal together, dressed and ready to go."
+   "t": "They stayed inside all night. To honor God with thanks for delivering them, they prayed and prepared their Passover meal, with a lamb, unleavened bread, and herbs. They ate it together, dressed and ready to go."
   },
   "4-3": {
    "who": "Storyteller",
@@ -218,7 +218,7 @@
   },
   "6-2": {
    "who": "Storyteller",
-   "t": "Moses and all the people sang to God."
+   "t": "Moses and all the people were grateful, and celebrated to worship God!"
   },
   "6-3": {
    "who": "Storyteller",
@@ -238,15 +238,15 @@
   },
   "6-7": {
    "who": "Storyteller",
-   "t": "Song! Shake a tambourine up high."
+   "t": "Celebrate! Shake a tambourine up high."
   },
   "6-8": {
    "who": "Storyteller",
-   "t": "Song!"
+   "t": "Celebrate!"
   },
   "6-9": {
    "who": "Storyteller",
-   "t": "Song. The people sang to God."
+   "t": "Celebrate. The people were grateful and celebrated to worship God!"
   },
   "7-1": {
    "who": "Storyteller",
@@ -438,7 +438,7 @@
    "back": "5-11"
   },
   {
-   "word": "Song",
+   "word": "Celebrate",
    "ref": "Exodus 15:2",
    "story": [
     "6-1",
@@ -450,7 +450,7 @@
     "6-6"
    ],
    "move": "Shake a tambourine up high.",
-   "sum": "The people sang to God.",
+   "sum": "The people were grateful and celebrated to worship God!",
    "verse": "6-4",
    "vt": [
     "Yahweh is my strength and song.",
