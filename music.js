@@ -1,14 +1,15 @@
 /* © 2026 TrixOn Games. All rights reserved. The original music and code in this file may not be copied, changed or redistributed without written permission. */
-// Quiet background music for the card games, made here in the browser from original tunes: soft chords, guitar and piano. No drums, no recordings.
+// Quiet background music for the card games, made here in the browser from original tunes: marimba, guitar and piano. No drums, no recordings.
 // A game loads this file, puts Tunes.html(A,'seg' or 'sg',its own tune) in Settings, and calls Tunes.start(context,()=>A,save,its own tune) after a touch.
 // Player choices live in the game's own save: A.music (on or off), A.tune and A.mvol. Older phones run this file as it is, so no ?. or ?? here.
 (function(){
-var KINDS=[['chords','Chords'],['guitar','Guitar'],['piano','Piano']],VOLS=[['Low',.45],['Medium',1],['High',2]],
- ABOUT={chords:'Slow, warm chords.',guitar:'Easy front porch guitar.',piano:'A gentle piano waltz.'};
-var ctx,get,save,own='chords',bus,wet,timer,at=0,step=0,now='',level=-1,bufs={};
+var KINDS=[['marimba','Marimba'],['guitar','Guitar'],['piano','Piano']],VOLS=[['Low',.45],['Medium',1],['High',2]],
+ ABOUT={marimba:'Light and bouncy.',guitar:'Easy front porch guitar.',piano:'A gentle piano waltz.'};
+var ctx,get,save,own='marimba',bus,wet,timer,at=0,step=0,now='',level=-1,bufs={};
 var hz=function(m){return 440*Math.pow(2,(m-69)/12)},rnd=function(a){return(Math.random()*2-1)*a};
+// marimba took the place of the first tune, chords, so anyone who had chords gets marimba
 // first time: music starts on, unless this player already turned the game's sound off
-function fill(A,d){if(typeof A.music!='boolean')A.music=A.sound!==false;if(!ABOUT[A.tune])A.tune=d||own;if(!VOLS[A.mvol])A.mvol=1;return A}
+function fill(A,d){if(typeof A.music!='boolean')A.music=A.sound!==false;if(!ABOUT[A.tune]){if(A.tune=='chords')d='marimba';d=d||own;A.tune=ABOUT[d]?d:'marimba'}if(!VOLS[A.mvol])A.mvol=1;return A}
 
 // ---- instruments: each note is worked out once, then kept
 function pluck(m,R){var f=hz(m),S=m<55?.4:m<66?.22:.1,n=R*2.6|0,o=new Float32Array(n),p=R/f-S,N=p|0,fr=p-N,d=new Float32Array(N+2),i,k=0,last=0,prev=0,keep=Math.pow(.001,1/(f*(m<55?4.2:3)));
@@ -20,13 +21,18 @@ function hammer(m,R){var f=hz(m),n=R*3.2|0,o=new Float32Array(n),h,i;
  for(h=1;h<8;h++){var fh=f*h*Math.sqrt(1+.00035*h*h);if(fh>R*.42)break;var a=Math.pow(h,-1.75)*(h%7?1:.3),t=(m<60?1.5:1.05)/(1+.55*(h-1)),w=6.28319*fh/R,k=Math.exp(-1/(t*R)),e=a,q=rnd(3);for(i=0;i<n;i++){o[i]+=e*Math.sin(w*i+q);e*=k}}
  return shape(o,R,.6,.006)}
 function shape(o,R,top,rise){var n=o.length,i,p=0,a=rise*R|0,z=R*.3|0;for(i=0;i<n;i++){if(i<a)o[i]*=i/a;if(n-i<z)o[i]*=(n-i)/z;p=Math.max(p,Math.abs(o[i]))}for(i=0;i<n;i++)o[i]*=top/p;return o}
-function hit(kind,m,t,v){var c=ctx,id=kind+m,b=bufs[id];if(!b){var o=(kind=='g'?pluck:hammer)(m,c.sampleRate);b=bufs[id]=c.createBuffer(1,o.length,c.sampleRate);b.getChannelData(0).set(o)}
+function hit(kind,m,t,v){var c=ctx,id=kind+m,b=bufs[id];if(!b){var o=(kind=='g'?pluck:kind=='m'?mallet:hammer)(m,c.sampleRate);b=bufs[id]=c.createBuffer(1,o.length,c.sampleRate);b.getChannelData(0).set(o)}
  var s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=v*(1+rnd(.12));s.connect(g);g.connect(bus);s.start(Math.max(c.currentTime,t+rnd(.008)))}
-function tone(type,f,t,len,v,rise){var c=ctx,o=c.createOscillator(),l=c.createBiquadFilter(),g=c.createGain();o.type=type;o.frequency.value=f;o.detune.value=rnd(3);l.type='lowpass';l.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+rise);if(type=='sine')g.gain.exponentialRampToValueAtTime(.0001,t+len);else g.gain.linearRampToValueAtTime(0,t+len);o.connect(l);l.connect(g);g.connect(bus);o.start(t);o.stop(t+len+.05)}
+function mallet(m,R){var f=hz(m),n=R*1.1|0,o=new Float32Array(n),P=[[1,1,m<60?.5:.34],[3.98,.16,.09],[9.7,.05,.03]],j,i;
+ for(j=0;j<3;j++){var fh=f*P[j][0];if(fh>R*.42)break;var w=6.28319*fh/R,k=Math.exp(-6.9/(P[j][2]*2.4*R)),e=P[j][1];for(i=0;i<n;i++){o[i]+=e*Math.sin(w*i);e*=k}}
+ return shape(o,R,.6,.003)}
 
 // ---- the tunes. Melodies are one bar per group, one mark per eighth note, and a dot is a rest
 var mel=function(s){return s.split('|').map(function(b){return b.trim().split(/\s+/).map(Number)})};
-var CH=[[41,57,60,64,67],[38,57,60,65,69],[46,58,62,65,69],[48,58,62,64,67]];
+var MC={C:[48,64,67],Am:[45,60,64],Dm:[50,62,65],G:[43,59,65],F:[41,60,65],Em:[52,59,67]};
+var mA='C Am Dm G C Am G C'.split(' '),mB='F G Em Am F G C G'.split(' ');
+var mm=mel('76 . 79 . . 81 . 79|76 . . 72 . . . .|77 . 81 . . 79 . 77|74 . . . . . . .|76 . 79 . . 84 . 81|79 . . 76 . . . .|77 . 76 . . 74 . 71|72 . . . . . . .'),
+ mn=mel('81 . . 77 . 81 . .|79 . . 74 . 79 . .|79 . 76 . . 71 . .|72 . . 76 . . . .|81 . . 77 . 81 . 84|83 . . 79 . 74 . .|76 . . 79 . . 76 .|74 . . . . . . .');
 var GC={G:[43,50,55,59,62],Em:[40,52,55,59,64],C:[48,52,55,60,64],D:[50,57,62,66,69],Am:[45,52,57,60,64]};
 var gA='G Em C D G Em C G'.split(' '),gB='C G Am Em C G D D'.split(' ');
 var gm=mel('71 . . 74 . . 71 .|67 . . . 69 . 71 .|72 . . 76 . . 74 .|69 . . . . . . .|71 . . 74 . . 79 .|76 . . . 74 . 71 .|72 . 71 . 69 . 66 .|67 . . . . . . .'),
@@ -37,7 +43,7 @@ var pm=mel('69 . . . 72 .|74 . 72 . 69 .|70 . . . 74 .|76 . . . 72 .|72 . . . 76
  pn=mel('74 . . . 77 .|76 . . . 74 .|72 . . . 76 .|74 . . . 69 .|70 . 72 . 74 .|72 . . . 70 .|69 . . . . .|67 . . . . .');
 // each plays one bar at time t and answers how long the bar lasts. Every other time round, the melody rests
 var BAR={
- chords:function(n,t){var L=5.2,k=CH[n%4],i;for(i=1;i<5;i++)tone('triangle',hz(k[i]),t,L*1.45,.05,L*.5);tone('triangle',hz(k[0]),t,L*1.3,.08,L*.45);for(i=1;i<4;i++)if(Math.random()<.55)tone('sine',hz(k[1+(Math.random()*4|0)]+12),t+L*i/4,2.6,.045,.04);return L},
+ marimba:function(n,t){var E=.26,s=(n>>3)%4,B=s==2,i=n%8,k=MC[(B?mB:mA)[i]],m=(B?mn:mm)[i],sing=(n>>5)%2==0,q;hit('m',k[0],t,.17);hit('m',k[0],t+3*E,.1);for(q=2;q<8;q+=3){hit('m',k[1],t+q*E,.09);hit('m',k[2],t+q*E,.09)}for(q=0;q<8;q++)if(m[q]&&sing)hit('m',m[q],t+q*E,q%2?.15:.19);return E*8},
  guitar:function(n,t){var E=.37,s=(n>>3)%4,B=s==2,i=n%8,k=GC[(B?gB:gA)[i]],m=(B?gn:gm)[i],sing=(n>>5)%2==0,pat=[0,2,3,2,1,3,4,2],q;for(q=0;q<8;q++){if(m[q]&&sing)hit('g',m[q],t+q*E,.56);if(i==7&&s!=1&&q>4)continue;hit('g',k[pat[q]],t+q*E,q?.21:.38)}return E*8},
  piano:function(n,t){var E=.36,s=(n>>3)%4,B=s==2,i=n%8,k=PC[(B?pB:pA)[i]],m=(B?pn:pm)[i],sing=(n>>5)%2==0,q,j;hit('p',k[0],t,.2);for(q=2;q<6;q+=2)for(j=1;j<4;j++)if(q==2||j>1)hit('p',k[j],t+q*E+j*.012,.075);for(q=0;q<6;q++)if(m[q]&&(sing||q==0&&i%2==0))hit('p',m[q]+(sing?0:12),t+q*E,sing?.24:.1);return E*6}};
 
