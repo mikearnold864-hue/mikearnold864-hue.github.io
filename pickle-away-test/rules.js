@@ -46,6 +46,12 @@ const grow=s=>{const r=s.rr;if(r.r.length>=totalRounds(r))return false;const q=r
 // One player's own game in a round, in words. Empty if they aren't in it.
 export const seat=(c,s,i,id)=>{const r=s.rr,x=r.p.indexOf(id),n=y=>{const k=r.p[y];return isGuest(k)?s.g?.[k]?.n||guestName(c,s,k):c.members.find(m=>m.id==k)?.n||'Former member'};if(x<0||!r.on.includes(id))return'';const k=r.r[i].findIndex(g=>g.includes(x));if(k<0)return`Round ${i+1}: you sit out this one`;const g=r.r[i][k],me=g.indexOf(x),[a,b,d]=me<2?[g[1-me],g[2],g[3]]:[g[5-me],g[0],g[1]];return`Round ${i+1}: Court ${k+1} with ${n(a)}, against ${n(b)} and ${n(d)}`};
 
+// Fees: the app only keeps track. Money goes from the player straight to the leader's own payment app. Amounts are in cents.
+// c.fees: n what for, amt each, x how many shares a person owes when they also pay for guests, to who owes, paid and said (they say they paid) by person.
+export const money=c=>'$'+(c%100?(c/100).toFixed(2):c/100),owes=(f,id)=>f.amt*(f.x?.[id]||1);
+export const payLinks=(pay,cents,note)=>{const a=(cents/100).toFixed(2),p=pay||{};return[p.venmo&&['Venmo',`https://venmo.com/${p.venmo}?txn=pay&amount=${a}&note=${encodeURIComponent(note)}`],p.cash&&['Cash App',`https://cash.app/$${p.cash}/${a}`],p.paypal&&['PayPal',`https://paypal.me/${p.paypal}/${a}USD`]].filter(Boolean)};
+const handle=(v,re,w)=>{v=line(v,80).replace(/^https?:\/\/(www\.)?(venmo\.com\/(u\/)?|cash\.app\/|paypal\.me\/|paypal\.com\/paypalme\/)/i,'').replace(/^[@$]/,'').replace(/[/?].*$/,'');if(v&&!re.test(v))no(`That ${w} name doesn’t look right`);return v};
+
 export function create(o){const m={id:uid(),...who(o.n,o.p),r:'leader',s:'in',txt:true},n=line(o.group,60);if(!n)no('Give your group a name');
   const c={v:1,rev:1,filled:'',g:{n,about:'',tz:line(o.tz,60)||'America/New_York',approve:false,hide:true,post:'all'},members:[m],places:[],series:[],ses:[],msgs:[],chat:[]};
   if(line(o.place,60))c.places.push({id:uid(),n:line(o.place,60),addr:line(o.addr,160)});return c}
@@ -73,14 +79,15 @@ const tell=(c,id,now,t,to,rr)=>{to=[...new Set(to)].filter(x=>x!=id&&!isGuest(x)
 // Takes someone off, along with the guests they brought, and gives back who moved up from the wait list. Walk-ins an admin added stay.
 const drop=(s,id,all)=>{const was=new Set(s.in),off=new Set([id]);for(const k in s.g||{})if(k===id||s.g[k].by==id&&(all||!s.g[k].walk)){off.add(k);delete s.g[k]}s.in=s.in.filter(x=>!off.has(x));s.w=s.w.filter(x=>!off.has(x));fit(s);return s.in.filter(x=>!was.has(x))};
 const named=(c,s,id)=>isGuest(id)?guestName(c,s,id):M(c,id).n;
-const leave=(c,id)=>{for(const s of c.ses)drop(s,id,true);c.members=c.members.filter(m=>m.id!=id);c.chat=c.chat.filter(x=>x.by!=id);c.msgs=c.msgs.filter(x=>x.by!=id);for(const m of c.msgs)for(const k of['to','yes','no'])m[k]=m[k].filter(x=>x!=id)};
+const leave=(c,id)=>{for(const f of c.fees||[])if(!Object.hasOwn(f.paid,id)){f.to=f.to.filter(x=>x!=id);delete f.said[id]}for(const s of c.ses)drop(s,id,true);c.members=c.members.filter(m=>m.id!=id);c.chat=c.chat.filter(x=>x.by!=id);c.msgs=c.msgs.filter(x=>x.by!=id);for(const m of c.msgs)for(const k of['to','yes','no'])m[k]=m[k].filter(x=>x!=id)};
 
-const STAFF=new Set('series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,invite,approve,rm,group,place,placeDel,robin,robinDel,robinTell,next,clock'.split(','));
-export const UNDO=new Set('in,out,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes,guest,unguest,robin,robinDel,next,score'.split(','));
+const STAFF=new Set('series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,invite,approve,rm,group,place,placeDel,robin,robinDel,robinTell,next,clock,fee,feePaid,feeTell,feeDel'.split(','));
+export const UNDO=new Set('in,out,series,seriesEdit,seriesDel,one,change,copy,edit,cancel,del,kick,put,yes,guest,unguest,robin,robinDel,next,score,fee,feePaid,feeSaid,feeDel'.split(','));
 // Does one thing for one person. Changes c and returns the words to show them; throws No if it isn't allowed.
 export function act(c,id,o,now,today){const me=c.members.find(m=>m.id==id&&m.s=='in');if(!me)no('You’re not in this group');if(!o||!Object.hasOwn(DO,o.t))no('Update the page and try again');
   if(STAFF.has(o.t)&&me.r=='member')no('Only the leader and admins can do that');const r=DO[o.t](c,me,o,now,today);if(o.t!='say'&&o.t!='unsay')c.rev++;return r}
 const S=(c,o)=>c.ses.find(s=>s.id===o.id)||no('That play time is gone'),M=(c,x)=>c.members.find(m=>m.id===x)||no('That person has left the group');
+const F=(c,o)=>(c.fees||[]).find(f=>f.id===o.id)||no('That request is gone');
 const coming=(s,today)=>s.d<today&&no('That play time is over');
 const below=(me,m)=>{if(m.r=='leader'||m.r=='admin'&&me.r!='leader')no('Only the leader can do that')};
 const at=s=>full(s.d)+', '+clock(s.a);
@@ -137,6 +144,14 @@ const DO={
  rm(c,me,o){const m=M(c,o.who);if(m==me)no('Use Leave this group in Settings');below(me,m);leave(c,m.id);return m.n+' removed'},
  admin(c,me,o){if(me.r!='leader')no('Only the leader can pick admins');const m=M(c,o.who);if(m==me||m.s!='in')no('They need to join first');m.r=m.r=='admin'?'member':'admin';return`${m.n} is ${m.r=='admin'?'now an admin':'a regular member again'}`},
  lead(c,me,o){if(me.r!='leader')no('Only the leader can do that');const m=M(c,o.who);if(m==me||m.s!='in')no('They need to join first');m.r='leader';me.r='admin';return m.n+' is the leader now'},
+ pay(c,me,o){if(me.r!='leader')no('Only the leader can change where money goes');c.g.pay={venmo:handle(o.venmo,/^[\w-]{3,40}$/,'Venmo'),cash:handle(o.cash,/^[A-Za-z][\w-]{0,29}$/,'Cash App'),paypal:handle(o.paypal,/^[A-Za-z0-9.]{1,40}$/,'PayPal.me'),zelle:line(o.zelle,80),other:line(o.other,160)};return'Saved'},
+ fee(c,me,o,now,today){c.fees??=[];const n=line(o.n,60);if(!n)no('Say what it’s for');if(!whole(o.amt,1,200000))no('Put in an amount up to $2,000');if(o.due&&(!isDate(o.due)||o.due<today))no('Pick a due date from today on');if(c.fees.length>=100)no('Delete an old request first');
+   const to=list(o.to,300).filter(x=>c.members.some(m=>m.id==x&&m.s=='in'));if(!to.length)no('Choose who should pay');const x={};for(const k of to){const q=o.x&&Object.hasOwn(o.x,k)?o.x[k]:1;if(!whole(q,1,10))no('Update the page and try again');if(q>1)x[k]=q}
+   c.fees.unshift({id:uid(),n,amt:o.amt,due:o.due||'',note:line(o.note,200),by:me.id,at:now,to,x,paid:{},said:{},told:now});const L=c.members.find(m=>m.r=='leader').id;if(to.includes(L))c.fees[0].paid[L]={at:now,by:L};return`Sent to ${many(to.length,'person')}`},
+ feePaid(c,me,o,now){const f=F(c,o);if(!f.to.includes(o.who))no('They aren’t on this request');if(o.on){f.paid[o.who]={at:now,by:me.id};delete f.said[o.who]}else{delete f.paid[o.who];delete f.said[o.who]}return o.on?'Marked paid':'Marked not paid'},
+ feeSaid(c,me,o,now){const f=F(c,o);if(!f.to.includes(me.id))no('That request isn’t for you');if(f.paid[me.id])no('You’re already marked paid');if(o.on)f.said[me.id]=now;else delete f.said[me.id];return o.on?'Thanks! An admin will check it and mark you paid.':'OK, not paid yet'},
+ feeTell(c,me,o,now){const f=F(c,o),l=f.to.filter(x=>!f.paid[x]&&!f.said[x]);if(!l.length)no('Nobody left to remind');if(now-f.told<36e5)no('You can send a reminder once an hour');f.told=now;return`Reminder sent to ${many(l.length,'person')}`},
+ feeDel(c,me,o){const f=F(c,o);c.fees=c.fees.filter(x=>x!=f);return'Request deleted'},
  leave(c,me){if(me.r=='leader')no('Make someone else the leader first, or delete the group');leave(c,me.id);return'You left the group'},
  me(c,me,o){const w=who(o.n,o.p);if(c.members.some(m=>m!=me&&m.p==w.p))no('Someone in the group already has that number');me.n=w.n;me.p=w.p;me.txt=!!o.txt;return'Saved'},
  group(c,me,o){const g=c.g;if('n'in o){const n=line(o.n,60);if(!n)no('Give your group a name');g.n=n}if('about'in o)g.about=text(o.about,600);for(const k of['approve','hide'])if(k in o)g[k]=!!o[k];if('guests'in o)g.guests=whole(o.guests,0,6)?o.guests:GUESTS;if('post'in o)g.post=o.post=='admins'?'admins':'all';return'Saved'},
@@ -153,4 +168,4 @@ const DO={
 const forget=(c,s)=>{const r=s.s&&c.series.find(r=>r.id==s.s);if(r&&!r.skip.includes(s.d)){r.skip.push(s.d);r.skip.sort()}};
 // What one person is allowed to see.
 export function view(c,id){const me=c.members.find(m=>m.id==id);if(!me)return null;if(me.s!='in')return{me:id,wait:true,g:{n:c.g.n},members:[{id,n:me.n,r:'member',s:me.s}]};const staff=me.r!='member';
-  return{me:id,g:c.g,places:c.places,series:c.series,ses:c.ses,chat:c.chat,members:c.members.filter(m=>staff||m.s=='in').map(m=>({id:m.id,n:m.n,r:m.r,s:m.s,...(staff||!c.g.hide||m.id==id?{p:m.p}:{}),...(staff||m.id==id?{txt:m.txt}:{})})),msgs:c.msgs.filter(m=>m.by==id||m.to.includes(id)).map(m=>m.by==id||staff?m:{...m,no:m.no.filter(x=>x==id)})}}
+  return{me:id,g:c.g,places:c.places,series:c.series,ses:c.ses,chat:c.chat,fees:(c.fees||[]).filter(f=>staff||f.to.includes(id)).map(f=>{if(staff)return f;const own=o=>o&&Object.hasOwn(o,id)?{[id]:o[id]}:{};return{...f,to:[id],x:own(f.x),paid:own(f.paid),said:own(f.said)}}),members:c.members.filter(m=>staff||m.s=='in').map(m=>({id:m.id,n:m.n,r:m.r,s:m.s,...(staff||!c.g.hide||m.id==id?{p:m.p}:{}),...(staff||m.id==id?{txt:m.txt}:{})})),msgs:c.msgs.filter(m=>m.by==id||m.to.includes(id)).map(m=>m.by==id||staff?m:{...m,no:m.no.filter(x=>x==id)})}}

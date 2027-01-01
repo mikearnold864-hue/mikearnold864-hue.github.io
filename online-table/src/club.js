@@ -1,7 +1,7 @@
 // Pickle Away groups: one Durable Object holds one group. © 2026 TrixOn Media. All rights reserved.
 // Every change goes through act() in club-rules.js, which checks who is asking. Sign-in tickets are only kept as fingerprints.
 import{DurableObject}from'cloudflare:workers';
-import{No,UNDO,act,clock,create,fill,full,guestName,isGuest,join,roundNow,seat,stale,todayIn,view}from'./club-rules.js';
+import{No,UNDO,act,clock,create,fill,full,guestName,isGuest,join,money,nice,owes,roundNow,seat,stale,todayIn,view}from'./club-rules.js';
 import{newKeys,okSub,send}from'./push.js';
 const YEAR=365*864e5,ABC='BCDFGHJKMNPQRTVWXYZ2346789';
 export const code=n=>{let s='';while(s.length<n){const x=crypto.getRandomValues(new Uint8Array(1))[0];if(x<ABC.length*9)s+=ABC[x%ABC.length]}return s};
@@ -32,6 +32,8 @@ export class Club extends DurableObject{
     for(const m of c.msgs)if(!old.has(m.id)){if(m.rr){const s=c.ses.find(s=>s.id==m.rr);for(const to of m.to)l.push([to,'news',`Round robin, ${full(s.d)}, ${clock(s.a)}`,(seat(c,s,roundNow(s.rr),to)||m.t)+`. ${g}`,'rr-'+s.id]);continue}const s=m.sid&&c.ses.find(s=>s.id==m.sid);for(const to of m.to)l.push(m.k=='need'?[to,'ask',`${n(m.by)} needs ${m.need} more`,(s?at(s):`${m.when}, ${m.where}`)+(m.t?'. '+m.t:''),'ask']:[to,'news',g,m.t,'sched'])}
     if(op.t=='say'){const x=c.chat[c.chat.length-1];for(const m of c.members)if(m.id!=id&&m.s=='in')l.push([m.id,'chat',`${n(id)}, ${g}`,x.t,'chat'])}
     if(op.t=='yes'){const m=c.msgs.find(m=>m.id===op.id),b=was.msgs.find(m=>m.id===op.id);if(m&&!b.yes.includes(id))l.push([m.by,'ask',`${n(id)} can play`,m.sid?at(c.ses.find(s=>s.id==m.sid)):`${m.when}, ${m.where}`,'ask'])}
+    if(op.t=='fee'||op.t=='feeTell'){const f=op.t=='fee'?c.fees[0]:c.fees.find(f=>f.id===op.id);for(const x of f.to)if(x!=id&&!f.paid[x]&&!f.said[x])l.push([x,'news',`${op.t=='fee'?'':'Reminder: '}${money(owes(f,x))} for ${f.n}`,`${g}${f.due?'. Due '+nice(f.due):''}. Tap to see how to pay.`,'fees'])}
+    if(op.t=='feeSaid'&&op.on){const f=c.fees.find(f=>f.id===op.id);if(f.by!=id)l.push([f.by,'news',`${n(id)} says they paid`,`${money(owes(f,id))} for ${f.n}. Check it came in, then mark it paid.`,'fees'])}
     // On the river nobody knows their next court until the scores are in, so each player hears where to go.
     if(op.t=='score'||op.t=='next'){const s=c.ses.find(s=>s.id===op.id),r=s.rr,i=r.r.length-1,b=W.get(s.id)?.rr;if(r.how=='river'&&r.buzz&&i&&JSON.stringify(b?.r[i])!=JSON.stringify(r.r[i]))for(const x of r.on)if(x!=id&&!isGuest(x)&&s.in.includes(x))l.push([x,'news',`Round ${i+1} is ready`,seat(c,s,i,x),'rr-'+s.id])}
     for(const s of c.ses){const b=W.get(s.id);if(b?.w.length)for(const x of s.in)if(x!=id&&b.w.includes(x))isGuest(x)?s.g?.[x]&&s.g[x].by!=id&&l.push([s.g[x].by,'news',guestName(c,s,x)+' is in! A spot opened up',at(s),'sched']):l.push([x,'news','You’re in! A spot opened up',at(s),'sched'])}return l}
