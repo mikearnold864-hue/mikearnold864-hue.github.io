@@ -196,6 +196,13 @@ td.w{color:var(--ink)}#bHint:not(:disabled){border-color:#fff}.nums4.n3{grid-tem
 .mis{margin:4px 0 8px;font-size:15px;font-weight:600;color:#8A1226}
 .ask{text-align:center;padding:12px 0}.ask b{font-size:20px;font-weight:800}.ask p{margin:4px 0 0}.stp{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:8px}.stp button{width:58px;height:58px;border-radius:50%;border:2px solid #5B3417;font-size:30px;line-height:1}.stp output{font-size:46px;font-weight:800;min-width:68px;line-height:1;font-variant-numeric:tabular-nums}
 .tk{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center}.tk .face{border-radius:50%;box-shadow:0 0 0 2px #fff}.tk p{margin:0;background:#261205b8;border-radius:16px;padding:9px 14px;font-size:16px;font-weight:600;line-height:1.25}.cx{margin-top:auto}.cx .big{min-height:54px;white-space:nowrap;background:#261205b0;border-color:#fff;color:#fff}.cx .go{background:#FFC857;color:#2B1604;border-color:#FFC857}.cx .go:disabled{opacity:.45}
+/* Count for me: both hands and the crib on one screen */
+.ca{display:flex;flex-direction:column;gap:clamp(6px,1.1vh,12px);min-height:0}.cr{background:#FFF4DC;color:#1B1B24;border-radius:18px;padding:clamp(5px,.9vh,10px) 14px;transition:opacity .2s}.cr.wt{opacity:.62}
+.crh{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:30px}.crh b{font-size:19px;font-weight:800;white-space:nowrap}.crh strong{font-size:28px;font-weight:800;line-height:1;color:#5B3417;font-variant-numeric:tabular-nums}
+.crb2{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.crc{display:flex;gap:3px}.crc .card{width:clamp(30px,8.6vw,42px);height:clamp(42px,6.6vh,62px);border-radius:7px;font-size:18px;border:1px solid #0002}.crc .card.big1{font-size:20px}.crc .card.cutc{margin-right:5px;outline:3px solid #E8A200;outline-offset:0}
+.crl{display:grid;gap:1px;font-size:15px;line-height:1.2;min-width:0}.crl div{display:flex;justify-content:space-between;gap:6px}.crl i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.cut1{font-size:15px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000c;display:flex;align-items:center;gap:7px;white-space:nowrap}.cut1::before{content:"";width:11px;height:15px;border-radius:3px;border:3px solid #E8A200;background:#FFF4DC}
+.tight .crh{min-height:22px}.tight .crh b{font-size:17px}.tight .crh strong{font-size:22px}.tight .crc .card{height:38px;font-size:15px}.tight .crl{font-size:14px;line-height:1.1}.tiny .ct{display:none}.tiny .ca{gap:4px}.tiny .cr{padding:3px 12px}.tiny .crc .card{height:34px;gap:0}
 .plus{position:absolute;font-size:34px;font-weight:800;color:#FFE08A;text-shadow:0 0 3px #000,0 2px 6px #000,0 0 12px #000;z-index:5;white-space:nowrap}#fx{z-index:3}#play{min-height:480px}.top{margin-bottom:0}#col{gap:9px}
 #hbody .hst li span b,#hbody .htp span b{display:inline;font-size:inherit}
 .hw .mc{width:128px}.hw .mini{width:42px;height:60px;border-color:#D9C4A0}.mc .mini+.mini{margin-left:-14px}.fin td,.fin th{padding:6px 2px}
@@ -581,7 +588,7 @@ ${hrow([6,20],'Fifteen: 2 points','Cards that add up to exactly 15, like a 7 and
 ['Count your hands.','When all the cards are played, each player adds up their 4 cards plus the cut card. The dealer goes second, then counts the crib too.']])}
 <h2>Counting a hand</h2><p>Every fifteen, pair and run counts, and you can use the same card more than once.</p>
 <div class="htk"><div class="hcs wide">${[[4,'Cut card'],[31,''],[19,''],[46,''],[23,'']].map(([c,n])=>hcard(c,{n})).join('')}</div><p><b>Example:</b> 7 and 8 make 15, for 2. Jack and 5 make 15, for 2 more. 5, 6, 7, 8 is a run, for 4. That’s <b>8 points</b>.</p></div>
-<p>${R.count=='auto'?'The game counts for you and shows every point.':'Your house rules have you count your own hands. New to the game? Set Counting hands to Count for me.'}</p><p>Stuck? Tap <b>Hint</b> during the game.</p>`,
+<p>${R.count=='auto'?'The game counts both hands and the crib for you, all on one screen. One tap deals the next hand.':'Your house rules have you count your own hands. New to the game? Set Counting hands to Count for me.'}</p><p>Stuck? Tap <b>Hint</b> during the game.</p>`,
 tips:`<p>Once the basics feel easy, try these.</p>${lose?'<p><b>Low game is on</b>, so do the opposite of most of these.</p>':''}${htips([
 ['Hang on to your fives','Lots of cards are worth 10, and each one makes 15 with a 5.'],
 ['Think about whose crib it is','If it’s yours, put in cards that go together, like a pair or a 7 and 8. If it’s theirs, give cards that don’t, like a king and a 9. Never give them a 5.'],
@@ -790,7 +797,19 @@ function lineRows(s,group){let l=s.lines.map(x=>({k:x.t,t:x.t,d:x.t=='Nobs'?`jac
   if(group||l.length>4){const m=[];for(const x of l){const y=m.find(z=>z.k==x.k);if(y){y.ds.push(x.d);y.p+=x.p;y.n++}else m.push({...x,ds:[x.d]})}
     l=m.map(y=>{const u=[...new Set(y.ds)].map(d=>{const n=y.ds.filter(z=>z==d).length;return d.replace(/ \+ /g,'+')+(n>1?' ×'+n:'')});return{t:y.n>1?`${y.n} ${LN[y.k]||y.k.replace('Run ','runs ')}`:y.t,d:u.join(', '),p:y.p}})}
   return l.map(x=>`<div class="ln"><b>${x.t}</b><span>${x.d}</span><i>${x.p}</i></div>`).join('')||'<div class="ln"><b>Nothing</b><span>a “nineteen”</span><i>0</i></div>'}
-function drawCount(){const G=A.G,s=G.show,p=s.p,self=G.R.count=='self',asked=s.claim==null&&p==0&&self,judge=p==1&&self&&G.R.muggins&&s.claim!=null&&!s.judged&&G.phase!='over',open=s.claim!=null&&!judge;
+// Count for me: everything on one screen, in the usual order. Each count fills in by itself, then one tap moves on.
+const oneTap=G=>G.R.count!='self',counted=G=>G.phase=='over'||G.show.step==2&&G.show.claim!=null;
+function drawAll(){const G=A.G,s=G.show,over=G.phase=='over',done=counted(G),C=$('cnt'),T=TALK[G.ids[1]].map(x=>oneOf(x,s));let talk='',best=-1;
+  const rows=[0,1,2].map(i=>{const p=i?G.dealer:1-G.dealer,crib=i==2,cs=crib?G.crib:G.keep[p],t=tally(cs,G.starter,crib,G.R),open=i<s.step||i==s.step&&s.claim!=null,m=[];
+    if(open){const w=p?(t.n==0?T[1]:t.n>=12?T[0]:''):t.n>=12?T[2]:t.n==0?(G.ids[1]==11?'Nineteen! Okay, next hand!':'Nineteen! My favorite number.'):'';if(w&&t.n>best){best=t.n;talk=w}}
+    for(const x of t.lines){const y=m.find(z=>z.k==x.t);y?(y.n++,y.p+=x.p):m.push({k:x.t,n:1,p:x.p})}
+    const l=open?m.map(y=>`<div><span>${y.n>1?y.n+' '+(LN[y.k]||y.k.replace('Run ','runs ')):y.k}</span><i>${y.p}</i></div>`).join('')||'<div><span>Nothing, a “nineteen”</span></div>':`<div><span>${over?'Not needed':i==s.step?'Counting...':''}</span></div>`;
+    return`<div class="cr${open?'':' wt'}"><div class="crh"><b>${(p?N[1]+'’s ':'Your ')+(crib?'crib':'hand')}</b><strong>${open?'+'+t.n:''}</strong></div><div class="crb2"><div class="crc">${[G.starter,...sortedR(cs)].map((c,j)=>cardEl(c,j?'':'cutc')).join('')}</div><div class="crl">${l}</div></div></div>`}).join('');
+  C.innerHTML=`<div class="ct"><h2>The count</h2><span class="cut1">Cut card</span></div><div class="ca">${rows}</div>${done&&talk?`<div class="tk"><div>${face(G.ids[1],'')}</div><p>“${talk}”</p></div>`:''}<div class="cx"><button class="big go" data-m="next" ${done?'':'disabled'}>${over?'See the result':'Next hand'}</button></div>`;
+  const full=()=>C.scrollHeight>C.clientHeight+1||C.querySelector('.ca').scrollHeight>C.querySelector('.ca').clientHeight+1;C.className='';
+  if(full())C.querySelector('.tk')?.remove();if(full())C.className='tight';if(full())C.className='tight tiny';
+  for(const e of C.querySelectorAll('.crh b'))fit(e,e.parentNode.clientWidth-60);fitButtons(C)}
+function drawCount(){if(oneTap(A.G))return drawAll();const G=A.G,s=G.show,p=s.p,self=G.R.count=='self',asked=s.claim==null&&p==0&&self,judge=p==1&&self&&G.R.muggins&&s.claim!=null&&!s.judged&&G.phase!='over',open=s.claim!=null&&!judge;
   const title=(p?N[1]+'’s ':'Your ')+(s.crib?'crib':'hand'),cs=[G.starter,...sortedR(s.cs)];let mid='',btn='',talk='';
   if(asked)mid=`<div class="ask"><b>How many points?</b><div class="stp"><button data-m="dn" aria-label="One less">−</button><output aria-live="polite">${num}</output><button data-m="up" aria-label="One more">+</button></div></div>`;
   else if(judge)mid=`<div class="ask"><b>${N[1]} counts ${s.claim}</b><p>Is that all of it?</p></div>`;
@@ -835,7 +854,8 @@ function go(){clearTimeout(timer);save();const G=A.G;if(A.screen!='play'||!G)ret
   if(f=='play'){if(G.turn)return then(G.log?.a=='cut'?1300:1050,()=>{act(G,think(G,60));pegSound(G)});
     if(!moves4(G,0).length)return then(G.hands[0].length?1100:500,()=>{sayGo(G);pegSound(G)});return}
   if(f=='show'){const s=G.show,self=G.R.count=='self';
-    if(s.claim==null){if(s.p==0&&self)return;return then(700,()=>{claim(G,s.p?claimOf(G):s.n);Sound.play(s.got?s.p?'them':s.n>=8?'made':'us':'tap')})}
+    if(!self&&s.claim!=null){if(s.step<2)return then(800,()=>afterShow(G));return}
+    if(s.claim==null){if(s.p==0&&self)return;return then(self?700:500,()=>{claim(G,s.p?claimOf(G):s.n);Sound.play(s.got?s.p?'them':s.n>=8?'made':'us':'tap')})}
     if(s.p==0&&!s.chk){s.chk=true;if(G.R.muggins&&s.claim<s.n&&!missed(G,1)){return then(900,()=>{mugs(G);Sound.play('missed')})}}}}
 function move(a){const G=A.G;if(view||dealing)return;const s=G.show;
   if(a=='deal'&&G.cut&&!G.cutSeen){G.cutSeen=true;fresh=true;return go()}
@@ -846,7 +866,7 @@ function move(a){const G=A.G;if(view||dealing)return;const s=G.show;
   if(a=='up'||a=='dn'){num=Math.max(0,Math.min(29,num+(a=='up'?1:-1)));Sound.play('tap');draw();$('cnt').querySelector(`[data-m=${a}]`)?.focus({preventScroll:true});return}
   if(a=='claim'&&s.claim==null&&s.p==0){claim(G,num);num=0;Sound.play(s.got?'us':'tap');return go()}
   if((a=='mug'||a=='fine')&&s.p==1&&s.claim!=null&&!s.judged){s.judged=a;if(a=='mug'){if(s.claim<s.n){mugs(G);Sound.play('made')}else{s.judged='wrong';Sound.play('missed')}}return go()}
-  if(a=='next'&&s.claim!=null){if(G.phase=='over'){G.seenShow=true;return go()}const h=G.handNo;if(s.step==2)nextHand(G,full());else afterShow(G);if(G.handNo!=h)fresh=true;Sound.play('tap');go()}}
+  if(a=='next'&&s.claim!=null&&(!oneTap(G)||counted(G))){if(G.phase=='over'){G.seenShow=true;return go()}const h=G.handNo;if(s.step==2)nextHand(G,full());else afterShow(G);if(G.handNo!=h)fresh=true;Sound.play('tap');go()}}
 for(const k of['bar','cnt'])$(k).onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled)move(b.dataset.m)};
 // one tap plays the card. A quick second tap from habit must not play another one.
 let tapAt=-1e9;
@@ -888,7 +908,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.33 (Jan 1)';window.TXVER=VER;
+const VER='0.34 (Jan 1)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom
