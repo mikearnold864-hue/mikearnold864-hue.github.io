@@ -24,5 +24,8 @@ Both live in `/lessons/buttons.js`, one file for every Follow the Steps lesson. 
 ## Next chapter
 Also in `/lessons/buttons.js`. The last card of a lesson (Talk about it) gets a gold button to the lesson that follows, in Bible order. Mike asked for it Dec 31 2026. For a new lesson, add one line to `PATH` there. Nothing is needed in the lesson itself, as long as its last card keeps the Home and Walk it again pair.
 
+## Sound button and reminder
+Also in `/lessons/buttons.js`. All lessons share one remembered sound setting (`follow-steps-set`). The front button used to say "Sound on", so a tap meant to turn sound on silenced every lesson (Trixi, Jan 1 2027). Now it says "Turn sound off" or "Turn sound on", and a lesson that starts with sound off shows a gold "Sound is off. Tap to turn it on" for 30 seconds. A lesson needs `data-a="sound"` with `aria-pressed` on its front button, set in `lab()`.
+
 ## Voice
 `earn`, `c1` to `c5`, `full` and the Ark Away lines are recorded by `build.py tts`. It needs `kokoro-onnx`, `soundfile`, ffmpeg, and `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `/root/tts` (from the kokoro-onnx releases on GitHub). `voice` is Grace, `voice2` is Thomas. To use a person's recording, replace those mp3 files and don't run `tts` again.

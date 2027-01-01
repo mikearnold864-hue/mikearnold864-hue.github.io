@@ -1,4 +1,4 @@
-// The Full screen, Submit feedback and Next chapter buttons, shared by every Follow the Steps lesson. How to add it to a new lesson: tools/stickers/README.md
+// The Full screen, Sound, Submit feedback and Next chapter buttons, shared by every Follow the Steps lesson. How to add it to a new lesson: tools/stickers/README.md
 // Kept in plain older-style script, so the same file runs on old phones. It goes after app.js.
 (function () {
   var D = document, R = D.documentElement, nt = D.getElementById('nt'), GAME = D.title,
@@ -30,6 +30,22 @@
     if (isFull()) return leave();
     var p = go.call(R, { navigationUI: 'hide' });
     if (p && p.catch) p.catch(function () { if (ip) icon(); });
+  }
+
+  // Sound. One setting covers every lesson and is remembered, so one tap on the old "Sound on" button (people took it to mean "turn it on")
+  // left all of them silent. The button now says what a tap does, it is gold while sound is off, and a silent walk starts with a reminder.
+  // The lesson keeps the setting itself: aria-pressed on its front-page button is true while sound is on.
+  var snd = D.querySelector('#menu [data-a=sound]'), top = q('top'), tip, hide;
+  function isOn() { return snd.getAttribute('aria-pressed') !== 'false'; }
+  function remind(yes) { clearTimeout(hide); tip.hidden = !yes; if (yes) hide = setTimeout(function () { tip.hidden = true; }, 30000); }
+  function sound() { snd.textContent = isOn() ? 'Turn sound off' : 'Turn sound on'; if (isOn()) remind(false); }
+  if (snd && top) {
+    css.textContent += '.sm3 [data-a=sound][aria-pressed=false]{background:#ffd034}#top .sof{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;white-space:nowrap;background:#ffd034;color:#1b2a49;border-radius:22px;min-height:46px;padding:0 18px;font-weight:700;font-size:16px;box-shadow:0 4px 0 #c9920e}#top .sof[hidden]{display:none}';
+    tip = D.createElement('button'); tip.className = 'sof'; tip.hidden = true; tip.setAttribute('data-a', 'sound'); tip.textContent = 'Sound is off. Tap to turn it on'; top.appendChild(tip);
+    snd.setAttribute('aria-label', 'Sound'); sound();
+    new MutationObserver(sound).observe(snd, { attributes: true, attributeFilter: ['aria-pressed'] });
+    var was = top.hidden;
+    new MutationObserver(function () { if (top.hidden !== was) { was = top.hidden; remind(!was && !isOn()); } }).observe(top, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   // Send feedback. Same form as the other TrixOn games, but only a grown-up can reach it, past the sum.
