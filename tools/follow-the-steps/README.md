@@ -56,6 +56,11 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Move a person once per frame.** Calling `on()` twice in one frame with different places makes them march on the spot for good.
 - **The empty tomb** has plenty of linen, and the face cloth rolled up by itself (John 20:6-7).
 - **Heavy things look heavy.** The cross Jesus carries is as big as the ones on the hill, nearly twice his height. It rests on the shoulder away from the camera so his face shows, both hands hold it, he bends under it and its foot drags.
+- **Nobody vanishes beside a card.** `clearView()` leaves out only someone whose face is really behind the signal card, and only while it is. It used to hide everyone near the card and bring them back when the card changed size. A lesson built from an older `base_world.js` needs the new `clearView()` from any lesson's `world.js`.
+- **Lying people's hands.** The directions in `clasp()` are the person's own (out to the left, up, forward), not the scene's. On the back that means fingers across the body: `[-.83, -.1, .5]` for the left hand and `[.83, -.1, .5]` for the right, palms `[0, -.98, 0]`. `folded()` in Kingdoms does both.
+- **Signal hands don't spin.** `kit/signalspin.cjs <lesson folder> ...` counts how far each signal hand turns about its own fingers. Anything over one turn is wrong.
+- **What someone holds stays with them** through the whole stop. Don't show a basket for one line only.
+- **A loaf given away** follows the real hand, then rests in the lap of the one who got it. Kneel down to reach someone sitting on the ground.
 - When something is wrong in one lesson, check and fix it in all of them.
 
 ## Story
