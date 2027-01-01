@@ -22,6 +22,8 @@ const list=(v,n)=>Array.isArray(v)?[...new Set(v.filter(x=>typeof x=='string'))]
 const who=(n,p)=>{n=line(n,40);p=digits(p);if(!n)no('Enter a name');if(p.length!=10)no('Enter a 10-digit cell number');return{n,p}};
 
 // Guests have a place in s.in and s.w like anyone else, under an id that starts with g. s.g holds their name and who brought them.
+// The chat keeps this many photos for each group; older ones are erased.
+export const PHOTOS=100;
 export const isGuest=id=>id[0]=='g',GUESTS=3;
 export const guestName=(c,s,id)=>{const g=s.g&&Object.hasOwn(s.g,id)?s.g[id]:null,h=g&&c.members.find(m=>m.id==g.by)?.n;return!g?'A guest':g.n?g.n+(g.walk||!h?' (guest)':` (guest of ${h})`):h&&!g.walk?h+'’s guest':'A guest'};
 // Round robins: 5 minutes to settle in, then timed games with 3 minutes between them, never past 2 hours.
@@ -167,7 +169,7 @@ const DO={
    c.msgs.unshift({id:uid(),by:me.id,at:now,k:'need',sid:s?s.id:null,where,when,need:whole(o.need,1,20)?o.need:1,t:text(o.text,300),to,yes:[],no:[]});return'Sent to '+many(to.length,'person')},
  yes(c,me,o,now,today){const m=c.msgs.find(m=>m.id===o.id&&m.to.includes(me.id))||no('That request is gone');if(m.yes.includes(me.id))return'You’re in';let t=`You’re in. ${c.members.find(x=>x.id==m.by)?.n||'They'} can see it.`;if(m.sid){const s=S(c,{id:m.sid});coming(s,today);if(s.x)no('That one is canceled');t=signup(s,me.id)?'You’re in, and on the sign-up list':'It just filled up, so you’re on the wait list'}m.no=m.no.filter(x=>x!=me.id);m.yes.push(me.id);return t},
  no(c,me,o){const m=c.msgs.find(m=>m.id===o.id&&m.to.includes(me.id))||no('That request is gone');if(!m.no.includes(me.id)){m.no.push(me.id);m.yes=m.yes.filter(x=>x!=me.id)}return'OK, they’ll know'},
- say(c,me,o,now){if(c.g.post=='admins'&&me.r=='member')no('Only the leader and admins can post right now');const t=text(o.text,600);if(!t)no('Type a message first');const mine=c.chat.filter(x=>x.by==me.id);if(mine.length&&now-mine[mine.length-1].at<600)no('One at a time');c.chat.push({id:uid(),by:me.id,at:now,t});c.chat=c.chat.slice(-300);return''},
+ say(c,me,o,now){if(c.g.post=='admins'&&me.r=='member')no('Only the leader and admins can post right now');const t=text(o.text,600),pic=o.pic&&typeof o.pic.id=='string'&&whole(o.pic.w,1,4000)&&whole(o.pic.h,1,4000)?{id:o.pic.id,w:o.pic.w,h:o.pic.h}:null;if(!t&&!pic)no('Type a message first');const mine=c.chat.filter(x=>x.by==me.id);if(pic&&mine.filter(x=>x.pic&&now-x.at<36e5).length>=20)no('That’s a lot of photos this hour. Try again later.');if(mine.length&&now-mine[mine.length-1].at<600)no('One at a time');c.chat.push({id:uid(),by:me.id,at:now,t,...(pic?{pic}:{})});c.chat=c.chat.slice(-300);const P=c.chat.filter(x=>x.pic);P.slice(0,Math.max(0,P.length-PHOTOS)).forEach(x=>{delete x.pic;x.old=true});return''},
  unsay(c,me,o){const x=c.chat.find(x=>x.id===o.id)||no('Already gone');if(x.by!=me.id&&me.r=='member')no('You can only delete your own');c.chat=c.chat.filter(y=>y!=x);return'Message deleted'}
 };
 const forget=(c,s)=>{const r=s.s&&c.series.find(r=>r.id==s.s);if(r&&!r.skip.includes(s.d)){r.skip.push(s.d);r.skip.sort()}};

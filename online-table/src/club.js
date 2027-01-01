@@ -30,17 +30,20 @@ export class Club extends DurableObject{
   // What just happened that somebody would want to hear about.
   news(was,c,id,op){const l=[],n=x=>c.members.find(m=>m.id==x)?.n||'Someone',g=c.g.n,at=s=>`${full(s.d)}, ${clock(s.a)}, ${s.p}`,old=new Set(was.msgs.map(m=>m.id)),W=new Map(was.ses.map(s=>[s.id,s]));
     for(const m of c.msgs)if(!old.has(m.id)){if(m.rr){const s=c.ses.find(s=>s.id==m.rr);for(const to of m.to)l.push([to,'news',`Round robin, ${full(s.d)}, ${clock(s.a)}`,(seat(c,s,roundNow(s.rr),to)||m.t)+`. ${g}`,'rr-'+s.id]);continue}const s=m.sid&&c.ses.find(s=>s.id==m.sid);for(const to of m.to)l.push(m.k=='need'?[to,'ask',`${n(m.by)} needs ${m.need} more`,(s?at(s):`${m.when}, ${m.where}`)+(m.t?'. '+m.t:''),'ask']:[to,'news',g,m.t,'sched'])}
-    if(op.t=='say'){const x=c.chat[c.chat.length-1];for(const m of c.members)if(m.id!=id&&m.s=='in')l.push([m.id,'chat',`${n(id)}, ${g}`,x.t,'chat'])}
+    if(op.t=='say'){const x=c.chat[c.chat.length-1];for(const m of c.members)if(m.id!=id&&m.s=='in')l.push([m.id,'chat',`${n(id)}, ${g}`,x.t||'Sent a photo','chat'])}
     if(op.t=='yes'){const m=c.msgs.find(m=>m.id===op.id),b=was.msgs.find(m=>m.id===op.id);if(m&&!b.yes.includes(id))l.push([m.by,'ask',`${n(id)} can play`,m.sid?at(c.ses.find(s=>s.id==m.sid)):`${m.when}, ${m.where}`,'ask'])}
     if(op.t=='fee'||op.t=='feeTell'){const f=op.t=='fee'?c.fees[0]:c.fees.find(f=>f.id===op.id);for(const x of f.to)if(x!=id&&!f.paid[x]&&!f.said[x])l.push([x,'news',`${op.t=='fee'?'':'Reminder: '}${money(owes(f,x))} for ${f.n}`,`${g}${f.due?'. Due '+nice(f.due):''}. Tap to see how to pay.`,'fees'])}
     if(op.t=='feeSaid'&&op.on){const f=c.fees.find(f=>f.id===op.id);if(f.by!=id)l.push([f.by,'news',`${n(id)} says they paid`,`${money(owes(f,id))} for ${f.n}. Check it came in, then mark it paid.`,'fees'])}
     // On the river nobody knows their next court until the scores are in, so each player hears where to go.
     if(op.t=='score'||op.t=='next'){const s=c.ses.find(s=>s.id===op.id),r=s.rr,i=r.r.length-1,b=W.get(s.id)?.rr;if(r.how=='river'&&r.buzz&&i&&JSON.stringify(b?.r[i])!=JSON.stringify(r.r[i]))for(const x of r.on)if(x!=id&&!isGuest(x)&&s.in.includes(x))l.push([x,'news',`Round ${i+1} is ready`,seat(c,s,i,x),'rr-'+s.id])}
     for(const s of c.ses){const b=W.get(s.id);if(b?.w.length)for(const x of s.in)if(x!=id&&b.w.includes(x))isGuest(x)?s.g?.[x]&&s.g[x].by!=id&&l.push([s.g[x].by,'news',guestName(c,s,x)+' is in! A spot opened up',at(s),'sched']):l.push([x,'news','You’re in! A spot opened up',at(s),'sched'])}return l}
+  // Photos are kept one to a slot, next to the group. Once no chat message shows a photo, it's erased.
+  async sweep(was,c){const on=new Set(c.chat.map(x=>x.pic?.id)),off=was.chat.filter(x=>x.pic&&!on.has(x.pic.id)).map(x=>'pic:'+x.pic.id);for(let i=0;i<off.length;i+=100)await this.ctx.storage.delete(off.slice(i,i+100))}
   slow(){const n=Date.now();if(!this.miss||n-this.miss.at>6e4)this.miss={at:n,n:0};return this.miss.n>=30}
   async fetch(q){const u=new URL(q.url);this.name=u.pathname.split('/').pop();
     if(q.headers.get('Upgrade')=='websocket'){if(!this.c)return new Response('Gone',{status:404});if(this.ctx.getWebSockets().length>=600)return new Response('Busy',{status:429});const[a,b]=Object.values(new WebSocketPair());this.ctx.acceptWebSocket(b);b.serializeAttachment({});return new Response(null,{status:101,webSocket:a})}
-    let o;try{o=JSON.parse(await q.text())}catch(e){return out({err:'Unreadable'},400)}
+    let o;const raw=await q.text();try{o=JSON.parse(raw)}catch(e){return out({err:'Unreadable'},400)}
+    if(raw.length>6e4&&o?.t!='photo')return out({err:'Too big'},413);
     if(!o||typeof o!='object')return out({err:'Unreadable'},400);
     try{return await this.answer(o,u.pathname.slice(1))}catch(e){if(e instanceof No)return out({err:e.message},409);console.error(e);return out({err:'Something went wrong. Please try again.'},500)}}
   async answer(o,name){
@@ -68,12 +71,15 @@ export class Club extends DurableObject{
     if(o.t=='newkey'){if(me.r=='member')return out({err:'Only the leader and admins can do that.'},403);this.k.key=code(8);await this.keep();this.all();return out({view:this.see(id),msg:'New invite link made. The old one no longer works.'})}
     if(o.t=='wipe'){if(me.r!='leader')return out({err:'Only the leader can delete the group.'},403);if(o.name!==this.c.g.n)return out({err:'Type the group name exactly to delete it.'},409);await this.wipe();return out({gone:true,msg:'Group deleted'})}
     if(o.t=='undo'){const z=this.undo;if(!z||z.by!=id||z.rev!=this.c.rev)return out({err:'The group has changed since then, so that can’t be undone.'},409);this.c={...z.c,chat:this.c.chat,rev:this.c.rev+1};this.undo=null;await this.ctx.storage.delete('undo');await this.keep();this.all();return out({view:this.see(id),msg:'Undone'})}
+    if(o.t=='pic'){const x=this.c.chat.find(x=>x.pic&&x.pic.id===o.id),b=x&&await this.ctx.storage.get('pic:'+x.pic.id);return b?new Response(b,{headers:{'Content-Type':'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'}}):out({err:'That photo is gone'},404)}
+    let pic=null;if(o.t=='photo'){let b;try{b=Uint8Array.from(atob(o.data),x=>x.charCodeAt(0))}catch(e){}if(!b||b.length>8e5||b[0]!=255||b[1]!=216||b[2]!=255)return out({err:'That photo couldn’t be used. Try another one.'},409);
+      pic={id:code(16),b};o={t:'do',op:{t:'say',text:o.text,pic:{id:pic.id,w:o.w,h:o.h}}}}else if(o.op)delete o.op.pic;
     if(o.t!='do')return out({err:'Update the page and try again.'},400);
     const c=structuredClone(this.c),msg=act(c,id,o.op,Date.now(),today),can=UNDO.has(o.op.t),chat=o.op.t=='say'||o.op.t=='unsay';
-    const was=this.c;this.c=c;
+    if(pic)await this.ctx.storage.put('pic:'+pic.id,pic.b);const was=this.c;this.c=c;
     if(can){const{chat:_,...old}=was;this.undo={by:id,rev:c.rev,c:old};await this.ctx.storage.put('undo',this.undo)}else if(!chat&&this.undo){this.undo=null;await this.ctx.storage.delete('undo')}
     for(const k in this.k.tok)if(!c.members.some(m=>m.id==this.k.tok[k]))delete this.k.tok[k];for(const k in this.k.push||{})if(!this.k.tok[k])delete this.k.push[k];for(const k in this.k.one)if(!c.members.some(m=>m.id==this.k.one[k][0]))delete this.k.one[k];
-    await this.keep();this.all();this.ctx.waitUntil(this.alert(this.news(was,c,id,o.op)));return out({view:this.see(id),msg,undo:can})}
+    await this.sweep(was,c);await this.keep();this.all();this.ctx.waitUntil(this.alert(this.news(was,c,id,o.op)));return out({view:this.see(id),msg,undo:can})}
   async webSocketMessage(ws,raw){if(typeof raw!='string'||raw.length>400||ws.deserializeAttachment()?.id)return;let o;try{o=JSON.parse(raw)}catch(e){return ws.close(1003,'unreadable')}
     const f=await print(o?.tok),id=this.k&&Object.hasOwn(this.k.tok,f)&&this.k.tok[f];if(!id)return ws.close(4001,'gone');ws.serializeAttachment({id,f});ws.send(JSON.stringify({view:this.see(id)}))}
   webSocketClose(ws,c){try{ws.close(c>=1000&&c<5000&&![1004,1005,1006,1015].includes(c)?c:1000)}catch(e){}}
@@ -88,6 +94,6 @@ export async function club(q,env,ok){
   if(q.headers.get('Upgrade')=='websocket')return m[1]?at(m[1]).fetch(q):new Response('Not found',{status:404});
   if(q.method=='OPTIONS')return new Response(null,{status:204,headers:{...cors,'Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'Content-Type','Access-Control-Max-Age':'86400'}});
   if(q.method!='POST')return new Response('Not found',{status:404,headers:cors});
-  const body=await q.text();if(body.length>6e4)return new Response('{"err":"Too big"}',{status:413,headers:cors});
+  const body=await q.text();if(body.length>(new URL(q.url).searchParams.has('photo')?1.2e6:6e4))return new Response('{"err":"Too big"}',{status:413,headers:cors});
   if(!m[1]){let t;try{t=JSON.parse(body).t}catch(e){}if(t!='new')return new Response('{"err":"Unreadable"}',{status:400,headers:cors})}else if(/"t"\s*:\s*"new"/.test(body)){try{if(JSON.parse(body).t=='new')return new Response('{"err":"Not found"}',{status:404,headers:cors})}catch(e){}}
   const c=m[1]||code(8),r=await at(c).fetch('https://club/'+c,{method:'POST',body}),h=new Headers(r.headers);for(const k in cors)h.set(k,cors[k]);return new Response(r.body,{status:r.status,headers:h})}

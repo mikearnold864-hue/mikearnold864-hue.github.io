@@ -79,6 +79,8 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 6px;border-top:1px s
 .calday{display:grid;gap:10px;border:2px solid var(--line);border-radius:16px;padding:14px;grid-template-columns:minmax(0,1fr)}.calday h3{font-size:22px}.calday .ses{margin:0}.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.key span{display:flex;align-items:center;gap:8px}.key i{width:16px;height:16px;border-radius:5px;flex:none}.key i.me{background:var(--ball);border:1.5px solid #8aa30c}
 @media(min-width:1000px){.calwrap{grid-template-columns:minmax(0,1fr) 320px}.calday{position:sticky;top:76px;max-height:calc(100dvh - 96px);overflow-y:auto}}
 @media(max-width:600px){.cal{margin-inline:-10px;border-radius:12px}.cal .cell{min-height:84px;padding:3px 2px;gap:2px}.dn b{font-size:15px;min-width:24px;height:24px}.dn em{font-size:9.5px;letter-spacing:-.02em;overflow:hidden;max-height:21px}.ev{border-left-width:3px;padding:2px 2px 4px 3px;font-size:11.5px;gap:1px;letter-spacing:-.03em}.cal .mh{font-size:13px;padding:6px 0}.calhead{padding:10px;gap:6px}.calhead button{padding:4px 8px;min-width:42px}}
+.talk.mini{height:460px}.sayrow{flex-wrap:wrap}.sayrow textarea{flex:1 1 140px!important}.phb{padding:8px 12px;cursor:pointer;position:relative}.phb:focus-within{outline:3px solid var(--blue);outline-offset:2px}.att{flex:1 0 100%;display:flex;gap:12px;align-items:center}.att img{height:72px;width:auto;max-width:130px;object-fit:cover;border-radius:10px}
+.bub.pic{flex-direction:column;padding:6px;gap:4px}.bub.pic>span{padding:2px 8px 4px}.ph{padding:0;border:0;background:var(--line);border-radius:12px;overflow:hidden;min-height:0;display:block;max-width:100%}.ph img{display:block;width:auto;height:auto;max-width:min(100%,320px);max-height:300px}.del{min-height:32px;padding:2px 8px;border:0;background:none;color:var(--warn);font-size:14px;font-weight:600;text-decoration:underline}
 </style></head>
 <body>
 <div class="demo" id="demo" hidden><div class="wrap"><strong>Practice demo with made-up people. Nothing is sent.</strong><label for="who">See it as <select id="who"></select></label><button data-a="reset">Start over</button><button data-a="home" id="quit">Leave the demo</button></div></div>
@@ -89,5 +91,5 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 6px;border-top:1px s
 <footer><div class="wrap"><div class="tm" id="tm2"></div><p>Demo version. All rights reserved by TrixOn Media.</p><p>© 2026 TrixOn Media. All rights reserved. TrixOn Media™ and the TrixOn Media logo are trademarks of TrixOn Media. The original artwork, logos, text, sounds and code in this app may not be copied, changed or redistributed without written permission. Fonts and other third-party software belong to their owners and are used under license.</p><button data-a="legal">Privacy, texting and play-at-your-own-risk wording</button></div></footer>
 <dialog id="dlg" aria-label="Details"><div class="stk" id="sheet"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="app.js?v=10"></script>
+<script type="module" src="app.js?v=11"></script>
 </body></html>
