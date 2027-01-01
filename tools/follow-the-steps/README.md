@@ -72,6 +72,12 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Talking hands.** Both open hands held at about .2 to .45 up set off `palmsUp()`, which is meant for praise, and the wrists look broken. For a speaker use `offer(a)`: hands held out at the waist, palms up. `kit/palms.cjs <lesson>` lists and photographs hands like that.
 - **A sleeper under a blanket up to the shoulders** keeps both arms at the sides under it (`clasp()` with the last value `true`). One hand on the chest pushed the sleeve through.
 - **Bible names:** BARN-a-bas, SY-lus (Silas), geth-SEM-uh-nee, PIE-lut (Pilate), SIS-er-uh, NAF-tuh-lie (Naphtali) and PHIL-i-pie (Mike chose the "pie" ending). `phon()` in `tools/voices/build.py` says them right.
+- **Head cloths and veils close at the ear** (Trixi, Jan 1 2027). Points that had sunk into the head left a gap down the side that looked like a tear. `sidefit.py` gives every lesson's people.js `sideFit()`. Run it on a new lesson after `backfit.py`.
+- **Someone who has finished walking stands still.** A walk left over from the last frame kept Noah's family marching on the spot at the end of Flood and again when the stop began. Set `a.walk = 0` at the top of the frame, then let `place()` add to it. Check a whole stop from its first line to its last and back to the start, not one line at a time.
+- **Show the number the Bible gives.** All eleven brothers, not four. If it says "every kind", show many kinds. If someone wasn't there (Benjamin at the sale), leave them out and say so in CHECK.
+- **Huge things are far away and tower over people:** the ark and the Tower of Babel. Give such a shot a second one for upright phones (`tall` in Beginnings' world.js).
+- **No head or cloth through a roof.** Measure the tent at the place where the person stands, not at its pole.
+- **The "oy" sound:** "a baby boy" came out as "a baby by". `phon()` now says it right, but only in lines recorded after Jan 1 2027. Speech recognizers guess the right word from the sentence, so compare the sounds themselves (pocketsphinx, the same line lined up with "boy" and with "by").
 - When something is wrong in one lesson, check and fix it in all of them.
 
 ## Story

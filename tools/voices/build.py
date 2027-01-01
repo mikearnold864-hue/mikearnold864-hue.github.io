@@ -45,7 +45,7 @@ def phon(t):
     for a,b in FIX:t=t.replace(a,b)
     p=K().tokenizer.phonemize(t,'en-us')
     p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
-    p=p.replace('dʒˈɔɪ','ʤˈY') # joy: otherwise it comes out as "jolly" or "johnny"
+    p=re.sub('dʒ(?=ˈɔɪ)','ʤ',p);p=p.replace('ɔɪ','Y') # the "oy" sound: otherwise joy comes out as "jolly" and "a baby boy" as "a baby by" (Trixi, Jan 1 2027)
     p=p.replace('bɑːɹnˈɑːbəz','bˈɑːɹnəbəs');p=re.sub('fɪlˈɪpi(?!ə)','fˈɪlɪpaɪ',p);p=p.replace('sˈiːləz','sˈaɪləs') # names: BARN-a-bas, PHIL-i-pie and SY-lus (Trixi and Mike, Jan 1 2027), not barn-A-bas and Phil-I-ppi
     for a,b in(('ɡˈɛθsɪmˌeɪn','ɡɛθsˈɛməni'),('pˈɪleɪt','pˈaɪlət'),('sˈaɪsɹɚ','sˈɪsəɹə'),('sˈaɪsɹə','sˈɪsəɹə'),('næftˈɑːli','nˈæftəlˌaɪ')):p=p.replace(a,b) # geth-SEM-uh-nee, PIE-lut, SIS-er-uh, NAF-tuh-lie
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
@@ -172,10 +172,13 @@ def main(game,ids):
             if b!=B[p]:open(F+p,'wb').write(b)
         open(F+'script.json','w',encoding='utf8').write(json.dumps(J,ensure_ascii=False,separators=(',',':'))+('\n' if raw.endswith('\n') else ''))
 # lines with names the voices said wrong, in both storytellers' voices
-for l,ks in {'promised-land':['3-2','5-2','5-5'],'the-church-begins':['3-5'],'the-letters-and-revelation':['1-1','1-6','1-b','2-3','3-1','3-2','3-b']}.items():
+for l,ks in {'the-church-begins':['3-5'],'the-letters-and-revelation':['1-1','1-6','1-b','2-3','3-1','3-2','3-b'],
+  'beginnings':['4-4','4-b','6-2'],
+  'jesus-comes':['6-0','6-s','6-b'],'kingdoms':['1-1'],'promised-land':['3-2','5-2','5-5']}.items():
     J=json.load(open(R+f'follow-the-steps-{l}-test/script.json'))['lines']
     for k in ks:
         for d,w in(('voice','grace'),('voice2','thomas')):P[l,f'{d}/{k}']=[(w,J[k]['t'])]
+for d,w in(('voice','grace'),('voice2','thomas')):P['promised-land',d+'/8-6']=[(w,'Ruth and Boaz were married, and they had a baby boy!'),(w,'One day, his grandson would be a king.'),(w,'His name was David!')]  # three sentences, so "boy" ends cleanly
 if __name__=='__main__':
     if len(sys.argv)<2:raise SystemExit(__doc__)
     main(sys.argv[1],sys.argv[2:])
