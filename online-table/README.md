@@ -18,4 +18,8 @@ A room is erased 7 days after its last move, or 1 day after it was opened if nob
 
 The same service also holds the Pickle Away groups, one Durable Object per group (`src/club.js`). These do have members and typed chat, and hold names and cell numbers, so nothing from them is ever logged. `src/club-rules.js` is a copy of `pickle-away-test/rules.js`; never edit it here. `check-club.mjs` tests it. A group is erased when its leader deletes it, or after a year with no use.
 
+## Feedback pictures
+
+`src/shots.js` keeps the pictures people attach to feedback, and the feedback email carries a link to each one. Nobody signs in to send one, so it takes only small JPEGs, 6 an hour from one person, 60 a day and 300 in all. Each is erased after 90 days. If a picture is refused, the words still go. Any TrixOn app on trixongames.com may use it. `check-shots.mjs` tests it.
+
 © 2026 TrixOn Games. All rights reserved.

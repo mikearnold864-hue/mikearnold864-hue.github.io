@@ -4,6 +4,6 @@
   "main": "online-table/src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "CLUB", "class_name": "Club" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Club"] }]
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "CLUB", "class_name": "Club" }, { "name": "SHOTS", "class_name": "Shots" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Club"] }, { "tag": "v3", "new_sqlite_classes": ["Shots"] }]
 }
