@@ -7,7 +7,7 @@ const L=fs.readFileSync(path.join(__dirname,'topics.txt'),'utf8').replace(/\n+$/
 for(let i=0;i<L.length;i+=3){const[t,f,s]=L[i].split('|');if(!NAME[f]||!s)bad.push('bad heading: '+L[i]);T.push({t,f,s,w:split(L[i+1]),x:split(L[i+2])})}
 const all=new Set(T.flatMap(t=>t.w)),seen=new Set;
 for(const t of T){if(seen.has(t.t))bad.push('twice: '+t.t);seen.add(t.t);
- if(t.w.length<10||new Set(t.w).size!==t.w.length)bad.push(t.t+': needs 10 different words');
+ if(t.w.length<12||new Set(t.w).size!==t.w.length)bad.push(t.t+': needs 12 different words');
  for(const w of[t.t,...t.w])if(w.split(' ').some(p=>p.length>10))bad.push('too long for a card: '+w);
  for(const w of t.w)if(seen.has(w))bad.push('word is also a title: '+w+' in '+t.t);
  t.x=[...new Set(t.x)].filter(w=>all.has(w)&&!t.w.includes(w))}

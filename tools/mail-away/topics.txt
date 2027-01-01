@@ -1,450 +1,450 @@
 Pies|rudy|Pie mail! Did I tell you about the one in Buffalo? Well...
-Cherry,Pecan,Apple,Pumpkin,Key lime,Blueberry,Custard,Peach,Lemon,Coconut,Rhubarb
-Strawberry,Chocolate,Banana,Raspberry,Cranberry,Plum,Pear,Vanilla,Caramel,Praline,Yams
+Cherry,Pecan,Apple,Pumpkin,Key lime,Blueberry,Custard,Peach,Lemon,Coconut,Rhubarb,Strawberry,Raspberry,Chocolate,Sweet potato,Banana,Mincemeat
+Strawberry,Chocolate,Banana,Raspberry,Cranberry,Plum,Pear,Vanilla,Caramel,Praline,Yams,Apricot
 Trees|brooks|Much obliged. I’ll read these in the shade.
-Cherry,Pecan,Apple,Oak,Maple,Willow,Pine,Palm,Birch,Cedar
-Orange,Peach,Pear,Plum,Lemon,Mango,Coconut,Key lime,Olives,Walnut,Banana
+Cherry,Pecan,Apple,Oak,Maple,Willow,Pine,Palm,Birch,Cedar,Elm,Walnut,Spruce,Redwood,Magnolia,Orange
+Orange,Peach,Pear,Plum,Lemon,Mango,Coconut,Key lime,Olives,Walnut,Banana,Apricot,Nectarine,Black walnut
 On a sandwich|jerry|Bless you! Mayonnaise and a ’mater. That’s good mail.
-Mayonnaise,Tomato,Lettuce,Bacon,Cheese,Turkey,Pickle,Onion,Ham,Mustard
-Pepperoni,Jelly,Banana,Butter,Ranch,Honey,Tuna,Spinach,Olives,Peppers,Meatballs,Meatloaf,Swiss cheese,Ketchup,Relish,Hot sauce,Basil,Bratwurst,Sausage,Eggs,Cucumber,Salmon,Chicken,Mushrooms,Catfish,Sauerkraut,Hamburger,Fried chicken,Schnitzel,Salsa,Gravy,Coleslaw,Steak,Rye bread,Sourdough,Celery,Pineapple,Anchovies,Leftovers,Lobster,Ribs
+Mayonnaise,Tomato,Lettuce,Bacon,Cheese,Turkey,Pickle,Onion,Ham,Mustard,Roast beef,Tuna,Swiss cheese,Avocado,Salami,Meatballs
+Pepperoni,Jelly,Banana,Butter,Ranch,Honey,Tuna,Spinach,Olives,Peppers,Meatballs,Meatloaf,Swiss cheese,Ketchup,Relish,Hot sauce,Basil,Bratwurst,Sausage,Eggs,Cucumber,Salmon,Chicken,Mushrooms,Catfish,Sauerkraut,Hamburger,Fried chicken,Schnitzel,Salsa,Gravy,Coleslaw,Steak,Rye bread,Sourdough,Celery,Pineapple,Anchovies,Leftovers,Lobster,Ribs,Patty melt,Pesto,Pulled pork,Submarine,Lunch meat,Knockwurst,Jam
 Bible books|patrice|Every one in order. I checked twice.
-Ruth,Exodus,Numbers,Acts,Romans,Judges,Genesis,Psalms,Proverbs,Matthew
+Ruth,Exodus,Numbers,Acts,Romans,Judges,Genesis,Psalms,Proverbs,Matthew,Job,Daniel,Esther,Hebrews,Isaiah,Galatians,Samuel
 Kings,Daniel,Esther,Jonah,Peter,Samuel,Job
 In a deck of cards|ross|A full house in my mailbox. I like those odds.
-Kings,Queens,Jacks,Aces,Jokers,Hearts,Clubs,Spades,Tens,Deuces
+Kings,Queens,Jacks,Aces,Jokers,Hearts,Clubs,Spades,Tens,Deuces,Diamond,Threes,Sevens,Nines,Face card,Wild card
 Diamond,Numbers
 On a golf course|ross|Fore! Best delivery all week.
-Clubs,Green,Tee,Bunker,Flag,Cart,Rough,Caddy,Fairway,Sand trap
-Pond,Sand,Mower,Golf green,Eagle,Bench,Gloves,Pencil,Scorepad,Hat,Cleats,Goose,Creek,Leaves,Oak,Pine,Palm,Maple,Long walks,Sprinkler,Swamp,Lake,Stream,Baseball,Trail,Hedge
+Clubs,Green,Tee,Bunker,Flag,Cart,Rough,Caddy,Fairway,Sand trap,Golf bag,Putter,Pond,Golf ball,Divot,Scorecard,Birdie
+Pond,Sand,Mower,Golf green,Eagle,Bench,Gloves,Pencil,Scorepad,Hat,Cleats,Goose,Creek,Leaves,Oak,Pine,Palm,Maple,Long walks,Sprinkler,Swamp,Lake,Stream,Baseball,Trail,Hedge,Golf shoes,Trophy,Golf cart,Swan,Baseball cap
 Countries|harv|I’ve ridden through most of these. Thanks, friend.
-Turkey,Chile,Greece,Peru,Egypt,Jordan,Norway,Georgia,Brazil,Canada
+Turkey,Chile,Greece,Peru,Egypt,Jordan,Norway,Georgia,Brazil,Canada,India,Mexico,France,Kenya,Italy,Japan,Spain
 
 On a motorcycle|harv|Parts are here! She’ll be running by supper.
-Handlebars,Throttle,Saddle,Kickstand,Mirrors,Chain,Clutch,Gas tank,Sidecar,Spokes
-Headlight,Engine,Tires,Horn,Battery,Windshield,Radiator,License plate
+Handlebars,Throttle,Saddle,Kickstand,Mirrors,Chain,Clutch,Gas tank,Sidecar,Spokes,Headlight,Exhaust,Horn,Fender,Tailpipe,Brakes,Engine
+Headlight,Engine,Tires,Horn,Battery,Windshield,Radiator,License plate,Sunglasses,Muffler
 On a horse|brooks|My horse says thank you too.
-Saddle,Bridle,Reins,Stirrups,Hoof,Mane,Blanket,Halter,Saddlebag,Horseshoe
+Saddle,Bridle,Reins,Stirrups,Hoof,Mane,Blanket,Halter,Saddlebag,Horseshoe,Cowboy,Tail,Forelock,Noseband,Jockey,Nostrils
 Jockey,Cowboy,Sheriff,Lasso,Spurs,Chaps,Derby,Gallop,Knee,Muscles,Spine,Ribs,Ankle,Ribbon,Eyes
 On a bed|judy|Oh good, something to help me sit down for a minute!
-Blanket,Pillow,Sheets,Mattress,Quilt,Headboard,Comforter,Bed skirt,Canopy,Footboard
+Blanket,Pillow,Sheets,Mattress,Quilt,Headboard,Comforter,Bed skirt,Canopy,Footboard,Pillowcase,Pajamas,Teddy bear,Box spring,Body pillow,Bedspread
 Teddy bear,Cat,Dog,Flannel,Linen,Cotton,Satin,Silk,Pajamas,Breakfast tray,Laundry
 Weather|helga|Mail arrives in all weather. As it should.
-Rain,Snow,Hail,Fog,Wind,Lightning,Sleet,Thunder,Tornado,Drizzle
-Sun,Heat wave,Icicle,Fresh air,Flood
+Rain,Snow,Hail,Fog,Wind,Lightning,Sleet,Thunder,Tornado,Drizzle,Hurricane,Blizzard,Frost,Heat wave,Sunshine,Clouds
+Sun,Heat wave,Icicle,Fresh air,Flood,Dust storm,Sandstorm,Snowflake
 Tools|popsie|Knew you’d get it right. I’m rarely wrong.
-Hammer,Wrench,Pliers,Saw,Level,Drill,File,Chisel,Crowbar,Clamp
-Scissors,Ladder,Shovel,Rake,Glue gun,Tongs,Flashlight,Ruler,Clippers,Trowel,Sandpaper,Tape,Bike pump,Hook,Tweezers,Iron,Nails,Screws,Pitchfork,Plow,Tape measure,Duct tape,Oil can,Can opener,Jumper cables,Stapler,Jigsaw,Calculator,Needle,Spades,Hose,Scale,Peeler,Grater,Leaf blower,Mower,Broom
+Hammer,Wrench,Pliers,Saw,Level,Drill,File,Chisel,Crowbar,Clamp,Jigsaw,Tape measure,Hacksaw,Mallet,Ladder,Sledge
+Scissors,Ladder,Shovel,Rake,Glue gun,Tongs,Flashlight,Ruler,Clippers,Trowel,Sandpaper,Tape,Bike pump,Hook,Tweezers,Iron,Nails,Screws,Pitchfork,Plow,Tape measure,Duct tape,Oil can,Can opener,Jumper cables,Stapler,Jigsaw,Calculator,Needle,Spades,Hose,Scale,Peeler,Grater,Leaf blower,Mower,Broom,Hoe
 Round things|jules|Round and round, which reminds me of a story, which reminds me...
-Full moon,Coin,Globe,Button,Marble,Donut,Ring,Pancake,Baseball,Basketball
-Sun,Bagel,Orange,Grapes,Pearl,Tires,Beads,Plate,Cherry,Blueberry,Circle,Hubcap,Penny,Nickel,Dime,Quarter,Meatballs,Hoop,Drums,Peach,Watermelon,Snowball,Carousel,Ornament,Wreath,Porthole,Tambourine,Saucer,Pepperoni,Onion,Olives,Plum,Lollipop,Eyes,Apple,Tomato,Pumpkin,Soccer,Volleyball,Kickball,Pills,Chips,Roulette,Hamburger,Biscuit,Lettuce,Yo-yo,Alarm clock,Doorknob,Waffle,Gears,Bracelet,Anklet,Gumdrop,Vitamins,Cupcake,Muffin,Cake,Record player,Doily,Crumpet,Ball,Light bulb,Bobber,Softball,Cymbals,Coconut,Lemon,Cabbage,Key lime,Change,Scone,Cotton balls,Cough drops,Cake pan,Checkers,Bobbin,Bingo,Aspirin,Clock,Reel,Peppermint,Spinner,Jelly bean,Yarn
+Full moon,Coin,Globe,Button,Marble,Donut,Ring,Pancake,Baseball,Basketball,Hula hoop,Wheel,Snowball,Lollipop,Meatballs
+Sun,Bagel,Orange,Grapes,Pearl,Tires,Beads,Plate,Cherry,Blueberry,Circle,Hubcap,Penny,Nickel,Dime,Quarter,Meatballs,Hoop,Drums,Peach,Watermelon,Snowball,Carousel,Ornament,Wreath,Porthole,Tambourine,Saucer,Pepperoni,Onion,Olives,Plum,Lollipop,Eyes,Apple,Tomato,Pumpkin,Soccer,Volleyball,Kickball,Pills,Chips,Roulette,Hamburger,Biscuit,Lettuce,Yo-yo,Alarm clock,Doorknob,Waffle,Gears,Bracelet,Anklet,Gumdrop,Vitamins,Cupcake,Muffin,Cake,Record player,Doily,Crumpet,Ball,Light bulb,Bobber,Softball,Cymbals,Coconut,Lemon,Cabbage,Key lime,Change,Scone,Cotton balls,Cough drops,Cake pan,Checkers,Bobbin,Bingo,Aspirin,Clock,Reel,Peppermint,Spinner,Jelly bean,Yarn,Golf ball,Pocket watch,Crown,Grapefruit,Ferris wheel,Frisbee,Jawbreaker,Googly eyes,Spare tire,Sphere,Stopwatch,Soup bowl,Napkin ring,Wiffle ball
 Jewelry|jules|Lovely! Did I say thank you? Thank you. Did I say it?
-Ring,Necklace,Bracelet,Earrings,Brooch,Anklet,Chain,Locket,Charm,Tiara
-Beads,Cufflinks,Diamond,Ruby,Emerald,Sapphire,Pearl,Opal,Topaz,Amethyst,Garnet,Jade,Turquoise,Belt buckle,Smartwatch,Bolo tie,Cross,Coral,Silver,Gold,Pocket watch
+Ring,Necklace,Bracelet,Earrings,Brooch,Anklet,Chain,Locket,Charm,Tiara,Cufflinks,Pendant,Pocket watch,Pearl,Toe ring,Crown
+Beads,Cufflinks,Diamond,Ruby,Emerald,Sapphire,Pearl,Opal,Topaz,Amethyst,Garnet,Jade,Turquoise,Belt buckle,Smartwatch,Bolo tie,Cross,Coral,Silver,Gold,Pocket watch,Onyx,Amber,Quartz,Moonstone,Aquamarine,Peridot
 In an office|steve|Finally! I needed that five minutes ago.
-Stapler,File,Printer,Desk,Paper clip,Tape,Memo,Scissors,Cubicle,Calculator,Sticky note
-Keyboard,Mouse,Screen,Laptop,Pencil,Eraser,Notebook,Markers,Binder,Ruler,Envelope,Stamps,Scanner,Email,Coffee,Lamp,Phone,Bookshelf,Glue stick,Password,Package,Light bulb,Typewriter,Software,Website,Lawyer,Backpack,Meeting,Phone call,Lunch box,Long line,Window,Graph,Dictionary,Printout,Editor,Name tag,Website,Cursor,Download,Check,Folding table
+Stapler,File,Printer,Desk,Paper clip,Tape,Memo,Scissors,Cubicle,Calculator,Sticky note,Folder,Copier,Keyboard,Swivel seat,Whiteboard,Intercom
+Keyboard,Mouse,Screen,Laptop,Pencil,Eraser,Notebook,Markers,Binder,Ruler,Envelope,Stamps,Scanner,Email,Coffee,Lamp,Phone,Bookshelf,Glue stick,Password,Package,Light bulb,Typewriter,Software,Website,Lawyer,Backpack,Meeting,Phone call,Lunch box,Long line,Window,Graph,Dictionary,Printout,Editor,Name tag,Website,Cursor,Download,Check,Folding table,Hole punch,Index card,Pen,Floppy disk,Trash can,Elevator,Thermos,Trophy
 Fast things|steve|Now that is my kind of speed.
-Cheetah,Rocket,Lightning,Racecar,Jet,Falcon,Greyhound,Comet,Speedboat,Sprinter
-Ambulance,Dolphin,Roadrunner,Coyote,Wind,Sprint,Dash,Gallop,Bolt,Race,Rush,Fire truck,Avalanche,Tornado,Eagle,Locomotive,Zoom,Hustle,Scurry,Ski lift,Shark,Rabbit,Airmail,Sled,Express,Engine,Ostrich,Skis,Horses,Police car,Email,Pony,Deer,Bald eagle
+Cheetah,Rocket,Lightning,Racecar,Jet,Falcon,Greyhound,Comet,Speedboat,Sprinter,Bullet train,Hurricane,Gazelle,Arrow,Motorboat,Ambulance
+Ambulance,Dolphin,Roadrunner,Coyote,Wind,Sprint,Dash,Gallop,Bolt,Race,Rush,Fire truck,Avalanche,Tornado,Eagle,Locomotive,Zoom,Hustle,Scurry,Ski lift,Shark,Rabbit,Airmail,Sled,Express,Engine,Ostrich,Skis,Horses,Police car,Email,Pony,Deer,Bald eagle,Hurricane,Frisbee,Motorcycle,Photo finish
 At a party|mimi|A party? Yes, please! I’ll make the list.
-Balloons,Cake,Confetti,Streamers,Piñata,Music,Games,Presents,Party hats,Punch bowl
-Clown,Cupcake,Charades,Bingo,Sparklers,Lemonade,Chips,Snacks,Napkin,Paper plates,Banner,Ribbon,Milkshake,Lollipop,Soda,Juggler,Buffet,Brownie,Jello,Sundae,Fireworks,Jukebox,Candles,First dance,Karaoke,Popcorn,Hot dog,Hamburger,Name tag,Donut,Pretzel,Party,Guitar,Birthday,Laughter,Playlist,Hug,Visitors,Cookies,Glitter,Folding table,Happy,Excited,Surprised,Microphone,Stickers,Root beer,Centerpiece,Picnic
+Balloons,Cake,Confetti,Streamers,Piñata,Music,Games,Presents,Party hats,Punch bowl,Karaoke,Goody bag,Cupcake,Dancing,Charades,Noisemaker
+Clown,Cupcake,Charades,Bingo,Sparklers,Lemonade,Chips,Snacks,Napkin,Paper plates,Banner,Ribbon,Milkshake,Lollipop,Soda,Juggler,Buffet,Brownie,Jello,Sundae,Fireworks,Jukebox,Candles,First dance,Karaoke,Popcorn,Hot dog,Hamburger,Name tag,Donut,Pretzel,Party,Guitar,Birthday,Laughter,Playlist,Hug,Visitors,Cookies,Glitter,Folding table,Happy,Excited,Surprised,Microphone,Stickers,Root beer,Centerpiece,Picnic,Bean dip,Vase,Coasters,Champagne,Wine glass,Gift wrap,Nachos,RSVP,Kazoo,Birthday cake,Cards,Trivia,Card table,Cheering
 Desserts|mimi|Pudding? Yes, please!
-Cake,Donut,Brownie,Pudding,Sundae,Cobbler,Fudge,Cheesecake,Parfait,Cookies
-Custard,Cupcake,Jello,Cinnamon roll,Milkshake,Popsicle,Strudel,Caramel,Chocolate,Rocky road,Mint chip,Neapolitan,Butter pecan,Vanilla,Truffle,Key lime,Toffee,Taffy,S’mores,Strawberry,Watermelon,Fruitcake,Pistachio,Praline,Crumpet,Scone,Yogurt,Candy cane,Lollipop,Peach,Apple,Cherry,Pumpkin,Pecan,Blueberry,Lemon,Coconut,Rhubarb
+Cake,Donut,Brownie,Pudding,Sundae,Cobbler,Fudge,Cheesecake,Parfait,Cookies,Ice cream,Tiramisu,Banana split,Gelato,Macaroon
+Custard,Cupcake,Jello,Cinnamon roll,Milkshake,Popsicle,Strudel,Caramel,Chocolate,Rocky road,Mint chip,Neapolitan,Butter pecan,Vanilla,Truffle,Key lime,Toffee,Taffy,S’mores,Strawberry,Watermelon,Fruitcake,Pistachio,Praline,Crumpet,Scone,Yogurt,Candy cane,Lollipop,Peach,Apple,Cherry,Pumpkin,Pecan,Blueberry,Lemon,Coconut,Rhubarb,Raspberry,Eclair,Cream puff,Wedding cake,Cotton candy,Pumpkin pie,Stollen,Marzipan,Lebkuchen,Apple cake,Snow cone,Shortbread,Birthday cake
 Ways to say hello|mayor|Well, hello! Good to see you. Hello there!
-Howdy,Hi there,Good day,Welcome,Aloha,Greetings,Hey,Bonjour,What’s up,Ahoy
+Howdy,Hi there,Good day,Welcome,Aloha,Greetings,Hey,Bonjour,What’s up,Ahoy,Hiya,Good morning,Good evening,Yoo-hoo,Hola,Long time
 Ciao,Waving,Handshake,Smile,Hug,Cheerio,Hi,Excuse me,Bless you
 Love and kindness|nashon|You just made my whole day.
-Hug,Smile,Hearts,Kiss,Caring,Sharing,Giving,Kind words,Helping,Forgiving
-Thank you,Love letter,Bouquet,Rose,Handshake,Listening,Patience,Please,Grateful,Laughter,Bless you,Call Mom,Vows,Happy,Thankful,Get well card,Apology,Teddy bear,Take turns,Visitors,Mistletoe,Mother,Father,Grandma,First dance,Presents,Welcome,Friendship,Bride,Groom,Hopeful,Hold hands
+Hug,Smile,Hearts,Kiss,Caring,Sharing,Giving,Kind words,Helping,Forgiving,Friendship,Holding hands,Comfort,Valentine,Cuddle
+Thank you,Love letter,Bouquet,Rose,Handshake,Listening,Patience,Please,Grateful,Laughter,Bless you,Call Mom,Vows,Happy,Thankful,Get well card,Apology,Teddy bear,Take turns,Visitors,Mistletoe,Mother,Father,Grandma,First dance,Presents,Welcome,Friendship,Bride,Groom,Hopeful,Hold hands,Grandpa,Volunteer,Joyful,Puppy,Kitten,Gratitude,Son,Daughter
 Winter clothes|larry|Warm clothes! Hunting season, here I come.
-Mittens,Scarf,Beanie,Parka,Boots,Sweater,Earmuffs,Long johns,Snow pants,Ski mask
-Gloves,Flannel,Vest,Socks,Wool,Moccasins,Hat,Slippers,Corduroy,Snowshoes
+Mittens,Scarf,Beanie,Parka,Boots,Sweater,Earmuffs,Long johns,Snow pants,Ski mask,Gloves,Turtleneck,Overcoat,Leggings,Wool socks,Fleece
+Gloves,Flannel,Vest,Socks,Wool,Moccasins,Hat,Slippers,Corduroy,Snowshoes,Pajamas,Galoshes,Snow boots,Knee socks,Hoodie,Tweed,Cashmere
 At breakfast|rudy|Breakfast mail! I know a diner that puts pie on the pancakes.
-Pancake,Waffle,Bacon,Omelet,Oatmeal,Cereal,Donut,Coffee,Milk,Juice,French toast
-Grits,Eggs,Sausage,Ham,Biscuit,Gravy,Bagel,Muffin,Hash browns,Cinnamon roll,Croissant,Yogurt,Butter,Banana,Orange,Jelly,Honey,Tea,Strawberry,Blueberry,Grapes,Scone,Cream,Sugar,Napkin,Menu,Crumpet,Cocoa,Sourdough,Teapot,Vitamins,Salsa,Toaster,Skillet,Spatula,Leftovers,Apple,Watermelon,Peach,Spoon,Fork,Plate,Cheese,Ketchup,Hot sauce,Front page,Crossword,Comics,Salt,Pepper,Cinnamon,Rye bread,Tea bag,Teacup,Sugar cube,Mango,Kiwi,Pear,Plum,Placemat,Rooster,Waitress,Booth
+Pancake,Waffle,Bacon,Omelet,Oatmeal,Cereal,Donut,Coffee,Milk,Juice,French toast,Poached egg,Syrup,Hash browns,Granola,Grapefruit,Bagel
+Grits,Eggs,Sausage,Ham,Biscuit,Gravy,Bagel,Muffin,Hash browns,Cinnamon roll,Croissant,Yogurt,Butter,Banana,Orange,Jelly,Honey,Tea,Strawberry,Blueberry,Grapes,Scone,Cream,Sugar,Napkin,Menu,Crumpet,Cocoa,Sourdough,Teapot,Vitamins,Salsa,Toaster,Skillet,Spatula,Leftovers,Apple,Watermelon,Peach,Spoon,Fork,Plate,Cheese,Ketchup,Hot sauce,Front page,Crossword,Comics,Salt,Pepper,Cinnamon,Rye bread,Tea bag,Teacup,Sugar cube,Mango,Kiwi,Pear,Plum,Placemat,Rooster,Waitress,Booth,Raspberry,Avocado,Smoothie,Espresso,Buttermilk,Short stack,Danish,Cantaloupe,Orange juice,Jam
 On a farm|brooks|That’s the whole farm. Somebody tell the rooster.
-Barn,Tractor,Rooster,Hay,Silo,Plow,Turkey,Scarecrow,Pitchfork,Fence
-Cow,Pig,Goat,Sheep,Chicken,Donkey,Duck,Goose,Llama,Pony,Corn,Eggs,Truck,Farmer,Wagon,Bucket,Stable,Seeds,Pond,Horses,Shovel,Tomato,Lettuce,Onion,Pumpkin,Okra,Squash,Beans,Carrots,Soil,Weeds,Milk,Hound,Dog,Cat,Ladder,Compost,Mouse,Crow,Butter,Saddle,Bridle,Halter,Horseshoe,Hoof,Reins,Manger,Creek,Sunflower,Apple,Wool,Hoe,Honey,Worm,Trough,Stream,Strawberry,Cream,Owl,Leaves
+Barn,Tractor,Rooster,Hay,Silo,Plow,Turkey,Scarecrow,Pitchfork,Fence,Combine,Orchard,Hayloft,Chicken,Farmer,Trough
+Cow,Pig,Goat,Sheep,Chicken,Donkey,Duck,Goose,Llama,Pony,Corn,Eggs,Truck,Farmer,Wagon,Bucket,Stable,Seeds,Pond,Horses,Shovel,Tomato,Lettuce,Onion,Pumpkin,Okra,Squash,Beans,Carrots,Soil,Weeds,Milk,Hound,Dog,Cat,Ladder,Compost,Mouse,Crow,Butter,Saddle,Bridle,Halter,Horseshoe,Hoof,Reins,Manger,Creek,Sunflower,Apple,Wool,Hoe,Honey,Worm,Trough,Stream,Strawberry,Cream,Owl,Leaves,Sweet potato,Walnut,Radish,Zucchini,Asparagus,Beets,Eggplant,Cantaloupe,Galoshes,Corn maze,Fertilizer,Work gloves,Bird nest,Butter churn,Topsoil,Cowbell,Fox,Mule
 Garden vegetables|jerry|Fresh from the garden! Now where’s my mayonnaise?
-Tomato,Lettuce,Onion,Pumpkin,Okra,Squash,Beans,Carrots,Cabbage,Broccoli
-Corn,Celery,Spinach,Cucumber,Peppers,Garlic,Collards,Yams,Mushrooms,Basil,Chili pepper,Rhubarb,Watermelon,Pepper,Black-eyed peas,Zucchini,Lentil
+Tomato,Lettuce,Onion,Pumpkin,Okra,Squash,Beans,Carrots,Cabbage,Broccoli,Spinach,Radish,Zucchini,Asparagus,Beets,Cucumber,Eggplant
+Corn,Celery,Spinach,Cucumber,Peppers,Garlic,Collards,Yams,Mushrooms,Basil,Chili pepper,Rhubarb,Watermelon,Pepper,Black-eyed peas,Zucchini,Lentil,Sweet potato,Avocado,Artichoke,Jalapeño
 In a sewing box|patrice|Not a single stitch out of place.
-Needle,Thread,Thimble,Scissors,Button,Bobbin,Zipper,Safety pin,Pincushion,Seam ripper
-Ribbon,Yarn,Lace,Felt,Beads,Tape measure,Hook,Cotton,Ruler,Silk,Knitting,Velvet,Tweezers,Linen,Pattern,Wool,Denim
+Needle,Thread,Thimble,Scissors,Button,Bobbin,Zipper,Safety pin,Pincushion,Seam ripper,Pattern,Tape measure,Hem tape,Velcro,Ribbon,Elastic,Spool
+Ribbon,Yarn,Lace,Felt,Beads,Tape measure,Hook,Cotton,Ruler,Silk,Knitting,Velvet,Tweezers,Linen,Pattern,Wool,Denim,Sequins,Pom-pom,Crochet
 At the beach|ross|Sun, sand and a full mailbox. I’ll take those odds.
-Waves,Seashell,Towel,Umbrella,Flip-flops,Sunscreen,Palm,Sandcastle,Surfboard,Lifeguard
-Sand,Starfish,Seaweed,Sandals,Kite,Cooler,Volleyball,Ocean,Bay,Sunburn,Sun,Coconut,Shark,Dolphin,Jellyfish,Bucket,Shovel,Lemonade,Popsicle,Dunes,Deck chair,Blanket,Picnic,Watermelon,Snacks,Turtle,Hot dog,Whale,Glasses,Wind,Gulf,Lagoon,Coral,Sea gull,Binoculars,Speedboat,Magazine,Pelican,Bug spray,Anchor,Driftwood,Hat,Long walks,Seahorse,Novel,Full moon,Crab,Bottle,Fresh air,Rowboat
+Waves,Seashell,Towel,Umbrella,Flip-flops,Sunscreen,Palm,Sandcastle,Surfboard,Lifeguard,Sunglasses,Boardwalk,Bikini,Seagull,Tide,Cooler
+Sand,Starfish,Seaweed,Sandals,Kite,Cooler,Volleyball,Ocean,Bay,Sunburn,Sun,Coconut,Shark,Dolphin,Jellyfish,Bucket,Shovel,Lemonade,Popsicle,Dunes,Deck chair,Blanket,Picnic,Watermelon,Snacks,Turtle,Hot dog,Whale,Glasses,Wind,Gulf,Lagoon,Coral,Sea gull,Binoculars,Speedboat,Magazine,Pelican,Bug spray,Anchor,Driftwood,Hat,Long walks,Seahorse,Novel,Full moon,Crab,Bottle,Fresh air,Rowboat,Sunshine,Clouds,Motorboat,Ice cream,Pier,Frisbee,Stingray,Cove,Sea,Bonfire,Sea lion,Swimming,Hawaii,Florida
 US states|harv|I’ve parked the bike in every one of those.
-Texas,Ohio,Maine,Utah,Nevada,Iowa,Georgia,Kansas,Alaska,Oregon
+Texas,Ohio,Maine,Utah,Nevada,Iowa,Georgia,Kansas,Alaska,Oregon,Florida,Montana,Vermont,Idaho,Hawaii,Virginia,Arizona
 Washington
 Kitchen gear|judy|So that’s where my spatula went!
-Skillet,Spatula,Whisk,Toaster,Ladle,Teapot,Grater,Blender,Peeler,Can opener
-Rolling pin,Mixer,Oven mitts,Cake pan,Cookie sheet,Colander,Strainer,Tongs,Fork,Spoon,Butter knife,Plate,Kettle,Microwave,Timer,Freezer,Oven,Crockpot,Teacup,Saucer,Scissors,Sponge,Napkin,Salt shaker,Gravy boat,Goblet,Placemat,Apron,Scale,Chopsticks,Bottle,Smoke alarm,Recipe card,Tablecloth,Skewer,Punch bowl,Measuring cup,Cheese,Pitcher,Dishes,Clock,Counter,Menu
+Skillet,Spatula,Whisk,Toaster,Ladle,Teapot,Grater,Blender,Peeler,Can opener,Rolling pin,Colander,Tea towel,Saucepan,Corkscrew,Ice scoop,Oven mitts
+Rolling pin,Mixer,Oven mitts,Cake pan,Cookie sheet,Colander,Strainer,Tongs,Fork,Spoon,Butter knife,Plate,Kettle,Microwave,Timer,Freezer,Oven,Crockpot,Teacup,Saucer,Scissors,Sponge,Napkin,Salt shaker,Gravy boat,Goblet,Placemat,Apron,Scale,Chopsticks,Bottle,Smoke alarm,Recipe card,Tablecloth,Skewer,Punch bowl,Measuring cup,Cheese,Pitcher,Dishes,Clock,Counter,Menu,Dishcloth,Slow cooker,Muffin tin,Sifter,Stove,Sieve,Dishwasher,Soup bowl,Steak knife,Bar stool
 Cleaning day|helga|Clean. Complete. Now we begin again.
-Broom,Mop,Bucket,Sponge,Duster,Soap,Vacuum,Dustpan,Trash bag,Paper towel
-Detergent,Bleach,Laundry,Dishes,Hose,Washer,Dust,Dryer,Hamper,Stain,Gloves,Apron,Steam,Towel,Lint,Leaf blower,Rug,Iron,Clothespin,Rake,Mower,Music,Hangers,Playlist,Ladder
+Broom,Mop,Bucket,Sponge,Duster,Soap,Vacuum,Dustpan,Trash bag,Paper towel,Bleach,Squeegee,Rubber glove,Scrub brush,Lemon spray,Dishcloth
+Detergent,Bleach,Laundry,Dishes,Hose,Washer,Dust,Dryer,Hamper,Stain,Gloves,Apron,Steam,Towel,Lint,Leaf blower,Rug,Iron,Clothespin,Rake,Mower,Music,Hangers,Playlist,Ladder,Tea towel,Vinegar,Toothbrush,Wet wipes,Baking soda,Trash can,Garden hose,Make bed,Dust shelf,Dishwasher
 Gone fishing|popsie|I had a feeling they’d be biting today.
-Worm,Hook,Bobber,Tackle box,Reel,Net,Lure,Waders,Bait,Rowboat
-Trout,Bass,Salmon,Catfish,Tuna,Perch,Walleye,Cod,Pike,Minnow,River,Lake,Pond,Creek,Stream,Ocean,Bay,Gulf,Lagoon,Swamp,Hat,Cooler,Bucket,Patience,Sunburn,Sunscreen,Pliers,Vest,Life jacket,Bug spray,Snacks,Anchor,Speedboat,Canteen,Quiet,Cabin,Fresh air,Scale,Paddle,Fog,Dolphin
+Worm,Hook,Bobber,Tackle box,Reel,Net,Lure,Waders,Bait,Rowboat,Sinker,Pier,Motorboat,Big catch,Dock,Fishhook
+Trout,Bass,Salmon,Catfish,Tuna,Perch,Walleye,Cod,Pike,Minnow,River,Lake,Pond,Creek,Stream,Ocean,Bay,Gulf,Lagoon,Swamp,Hat,Cooler,Bucket,Patience,Sunburn,Sunscreen,Pliers,Vest,Life jacket,Bug spray,Snacks,Anchor,Speedboat,Canteen,Quiet,Cabin,Fresh air,Scale,Paddle,Fog,Dolphin,Golf ball,Motorboat,Mosquito,Cove,Reservoir,Sea,Dragonfly,Paddleboat,Thermos
 Things that spin|jules|Round it goes, and here we are again. Or still?
-Globe,Windmill,Carousel,Ceiling fan,Yo-yo,Pinwheel,Drill,Top,Roulette,Tornado
-Dryer,Washer,Record player,Spinner,Mixer,Blender,Tires,Bobbin,Reel,Basketball,Bicycle,Hubcap,Baton,Coin,Engine,Mobile,Unicycle,Slots,Gears,Cassette,Rotary phone,Tricycle,Roller skates,Mower,Dice,Sprinkler,Acrobat,Bike pump,Marble,Scooter,Wagon,Trapeze,First dance,Whisk,Jukebox,Ball,Football,Spokes,Microwave
+Globe,Windmill,Carousel,Ceiling fan,Yo-yo,Pinwheel,Drill,Top,Roulette,Tornado,Ferris wheel,Dreidel,Turntable,Propeller,Frisbee,Ballerina
+Dryer,Washer,Record player,Spinner,Mixer,Blender,Tires,Bobbin,Reel,Basketball,Bicycle,Hubcap,Baton,Coin,Engine,Mobile,Unicycle,Slots,Gears,Cassette,Rotary phone,Tricycle,Roller skates,Mower,Dice,Sprinkler,Acrobat,Bike pump,Marble,Scooter,Wagon,Trapeze,First dance,Whisk,Jukebox,Ball,Football,Spokes,Microwave,Hurricane,Hula hoop,Wheel,Spool,Spin cycle,Spin class,Phonograph,Gramophone,Swivel seat,Corkscrew
 At the airport|steve|Great. Now boarding. Let’s go, let’s go!
-Pilot,Runway,Luggage,Ticket,Gate,Passport,Jet,Security,Customs,Layover
-Taxi,Bus,Wheelchair,Snacks,Scale,Long line,Magazine,Coffee,Conveyor,Scanner,Captain,Visitors,Neck pillow,Escalator,Headphones,Airmail,Waiting room,Bagel,Novel,Flag,Exit,Buffet,Timetable,Seat belt,Backpack,Pretzel,Window,Receipts
+Pilot,Runway,Luggage,Ticket,Gate,Passport,Jet,Security,Customs,Layover,Terminal,Suitcase,Boarding pass,Control tower,Tarmac,Sky cap,Departures
+Taxi,Bus,Wheelchair,Snacks,Scale,Long line,Magazine,Coffee,Conveyor,Scanner,Captain,Visitors,Neck pillow,Escalator,Headphones,Airmail,Waiting room,Bagel,Novel,Flag,Exit,Buffet,Timetable,Seat belt,Backpack,Pretzel,Window,Receipts,Intercom,Gift shop,Steward,Souvenirs,Arrivals,Porter,Charger
 To drink|mimi|Tea? Yes, please! Two sugars.
-Tea,Lemonade,Coffee,Milk,Cocoa,Cider,Juice,Soda,Root beer,Ginger ale
-Milkshake,Eggnog,Sweet tea,Drink water,Bottle,Punch bowl,Goblet,Tea bag,Canteen,Cream,Smoothie
+Tea,Lemonade,Coffee,Milk,Cocoa,Cider,Juice,Soda,Root beer,Ginger ale,Iced tea,Smoothie,Limeade,Espresso,Eggnog,Buttermilk
+Milkshake,Eggnog,Sweet tea,Drink water,Bottle,Punch bowl,Goblet,Tea bag,Canteen,Cream,Smoothie,Mint julep,Orange juice,Slushie,Earl Grey,Champagne,Gin
 On Main Street|mayor|My whole street! Hello, hello, and hello to you!
-Bakery,Church,Bank,Library,Diner,Post office,Barber,Bookstore,Theater,Town hall
-Parade,Deli,Bench,Fountain,Stop sign,Crosswalk,Statue,Motel,Taxi,Bus,Saloon,Gas station,Red light,Sheriff,Flag,Mail truck,Steeple,Police car,Fire truck,Florist,Marching band,Gazebo,Dentist,Pay phone,Lawyer,Bicycle,Pothole,Banner,Mechanic,Billboard,Truck,Float,Mailbox,Parking meter,Candidate,Yard sign
+Bakery,Church,Bank,Library,Diner,Post office,Barber,Bookstore,Theater,Town hall,Drugstore,Toy store,Shoe store,Parking lot,Courthouse,Hotel
+Parade,Deli,Bench,Fountain,Stop sign,Crosswalk,Statue,Motel,Taxi,Bus,Saloon,Gas station,Red light,Sheriff,Flag,Mail truck,Steeple,Police car,Fire truck,Florist,Marching band,Gazebo,Dentist,Pay phone,Lawyer,Bicycle,Pothole,Banner,Mechanic,Billboard,Truck,Float,Mailbox,Parking meter,Candidate,Yard sign,Butcher
 Team sports|nashon|What a team! High five, everybody.
-Soccer,Hockey,Football,Rugby,Lacrosse,Volleyball,Baseball,Basketball,Cricket,Softball,Water polo
-Kickball,Rowing,Doubles
+Soccer,Hockey,Football,Rugby,Lacrosse,Volleyball,Baseball,Basketball,Cricket,Softball,Water polo,Kickball,Dodgeball,Curling,Polo,Handball,Netball
+Kickball,Rowing,Doubles,Tennis,Trophy
 At the doctor’s|larry|Everything the Doctor needs! You have a clean bill of health.
-Bandage,X-ray,Gauze,Scale,Pills,Crutches,Checkup,Eye chart,Flu shot,Clipboard
-Nurse,Wheelchair,Ointment,Cotton balls,Lollipop,Gloves,Magazine,Vitamins,Aspirin,Hospital gown,Stretcher,Surgeon,Headache,Fever,Sore throat,Cough,Sneeze,Sunburn,Hiccups,Blister,Stuffy nose,Bee sting,Cough drops,Antacid,Scissors,Tweezers,Visitors,Tissues,IV drip,Bones,Lungs,Waiting room,Knee,Elbow,Shoulder,Ankle,Wrist,Stomach,Kidneys,Liver,Blood,Brain,Muscles,Ribs,Spine,Tendon,Nervous,Stickers,Ski mask,Splinter,Patience,Ear,Cast
+Bandage,X-ray,Gauze,Scale,Pills,Crutches,Checkup,Eye chart,Flu shot,Clipboard,Tongue swab,Injection,Nurse,White coat,Allergies,Cast
+Nurse,Wheelchair,Ointment,Cotton balls,Lollipop,Gloves,Magazine,Vitamins,Aspirin,Hospital gown,Stretcher,Surgeon,Headache,Fever,Sore throat,Cough,Sneeze,Sunburn,Hiccups,Blister,Stuffy nose,Bee sting,Cough drops,Antacid,Scissors,Tweezers,Visitors,Tissues,IV drip,Bones,Lungs,Waiting room,Knee,Elbow,Shoulder,Ankle,Wrist,Stomach,Kidneys,Liver,Blood,Brain,Muscles,Ribs,Spine,Tendon,Nervous,Stickers,Ski mask,Splinter,Patience,Ear,Cast,Eye drops,Cough syrup,Stitches,Rash,Bruise,Sprain,Heartburn,Runny nose,Stiff neck
 Pizza toppings|rudy|Now that reminds me of a slice I had in Chicago. Pull up a chair.
-Pepperoni,Mushrooms,Olives,Sausage,Peppers,Pineapple,Anchovies,Ham,Spinach,Basil
-Onion,Bacon,Cheese,Tomato,Meatballs,Garlic,Oregano,Chili pepper,Broccoli,Ranch,Chicken,Squash,Hot sauce
+Pepperoni,Mushrooms,Olives,Sausage,Peppers,Pineapple,Anchovies,Ham,Spinach,Basil,Artichoke,Jalapeño,Feta,Extra cheese,Mozzarella,Bacon
+Onion,Bacon,Cheese,Tomato,Meatballs,Garlic,Oregano,Chili pepper,Broccoli,Ranch,Chicken,Squash,Hot sauce,Salami,Zucchini,Pesto
 Ice cream flavors|rudy|One scoop of each, please. I have a story for every one.
-Vanilla,Chocolate,Strawberry,Rocky road,Pistachio,Butter pecan,Mint chip,Neapolitan,Cookie dough,Bubble gum
-Coffee,Praline,Cherry,Pumpkin,Coconut,Banana,Peach,Caramel,Pecan,Fudge,Brownie,Peppermint,Lemon,Blueberry,Toffee,Key lime,Mango,Butterscotch,Cheesecake,S’mores,Cookies,Cinnamon,Ginger,Licorice,Honey,Cake,Cotton candy
+Vanilla,Chocolate,Strawberry,Rocky road,Pistachio,Butter pecan,Mint chip,Neapolitan,Cookie dough,Bubble gum,Cherry,Coffee,Peach,Black walnut,Birthday cake,Fudge swirl,Caramel
+Coffee,Praline,Cherry,Pumpkin,Coconut,Banana,Peach,Caramel,Pecan,Fudge,Brownie,Peppermint,Lemon,Blueberry,Toffee,Key lime,Mango,Butterscotch,Cheesecake,S’mores,Cookies,Cinnamon,Ginger,Licorice,Honey,Cake,Cotton candy,Raspberry,Banana split,Gelato,Syrup,Ice scoop
 At a diner|rudy|My favorite booth! Did I tell you about the pie in that case?
-Booth,Menu,Counter,Jukebox,Milkshake,Waitress,Ketchup,Hash browns,Blue plate,Meatloaf
-Coffee,Pancake,Waffle,Omelet,Bacon,Eggs,Hamburger,Napkin,Oatmeal,Cherry,Apple,Chili,Chicken noodle,Juice,Milk,Mustard,Grits,Biscuit,Gravy,Syrup,Sundae,Chef,Soda,Root beer,French toast,Neon,Salt shaker,Pickle,Receipts,Change,Spatula,Sausage,Sweet tea,Cream,Sugar,Tea,Key lime,Ham,Toaster,Cashier,Cheese,Donut,Pecan,Coleslaw,Fried chicken,Plate,Fork,Spoon,Cheesecake,Placemat,Turkey,Exit
+Booth,Menu,Counter,Jukebox,Milkshake,Waitress,Ketchup,Hash browns,Blue plate,Meatloaf,Short stack,Bar stool,Patty melt,Coffee,Line cook,Cheese fries,Pie case
+Coffee,Pancake,Waffle,Omelet,Bacon,Eggs,Hamburger,Napkin,Oatmeal,Cherry,Apple,Chili,Chicken noodle,Juice,Milk,Mustard,Grits,Biscuit,Gravy,Syrup,Sundae,Chef,Soda,Root beer,French toast,Neon,Salt shaker,Pickle,Receipts,Change,Spatula,Sausage,Sweet tea,Cream,Sugar,Tea,Key lime,Ham,Toaster,Cashier,Cheese,Donut,Pecan,Coleslaw,Fried chicken,Plate,Fork,Spoon,Cheesecake,Placemat,Turkey,Exit,Roast beef,Ice cream,Banana split,Iced tea,Espresso,Orange juice,Salad,High chair,Pumpkin pie,Stove,Baker
 Soups|rudy|Best bowl I ever had was in a snowstorm. It’s a long story.
-Chili,Chowder,Gumbo,Split pea,Lentil,Bisque,Borscht,Minestrone,Wonton,Chicken noodle
+Chili,Chowder,Gumbo,Split pea,Lentil,Bisque,Borscht,Minestrone,Wonton,Chicken noodle,Tomato,Onion,Potato leek,French onion,Ramen,Alphabet,Egg drop
 Tomato,Onion,Mushrooms,Squash,Pumpkin,Beans,Goulash,Corn,Broccoli,Cabbage,Chicken,Lobster,Carrots,Alphabet,Celery
 Kinds of pasta|rudy|Ooh, I could twirl this mail right around a fork.
-Spaghetti,Macaroni,Lasagna,Ravioli,Penne,Linguine,Rigatoni,Ziti,Fettuccine,Orzo
-Seashell,Elbow,Bow tie,Angel,Chicken noodle,Spaetzle
+Spaghetti,Macaroni,Lasagna,Ravioli,Penne,Linguine,Rigatoni,Ziti,Fettuccine,Orzo,Rotini,Vermicelli,Tortellini,Manicotti,Elbow,Bow tie,Farfalle
+Seashell,Elbow,Bow tie,Angel,Chicken noodle,Spaetzle,Ramen
 At the bakery|rudy|I can smell it from here. That takes me back to 1974.
-Croissant,Bagel,Muffin,Baguette,Cupcake,Pretzel,Sourdough,Scone,Biscuit,Cinnamon roll
-Donut,Cake,Brownie,Cookies,Rye bread,Flour,Yeast,Oven,Rolling pin,Dinner rolls,Strudel,Cheesecake,Cornbread,Sugar,Apron,Oven mitts,Butter,Crumpet,Cookie sheet,Mixer,Counter,Cake pan,Cashier,Fudge,Cherry,Apple,Pecan,Pumpkin,Key lime,Blueberry,Custard,Fruitcake,Vanilla,Paper bag,Coffee,Eggs,Milk,Coconut,Peach,Lemon,Rhubarb,French toast
+Croissant,Bagel,Muffin,Baguette,Cupcake,Pretzel,Sourdough,Scone,Biscuit,Cinnamon roll,Eclair,Cream puff,Danish,Cookies,Turnover,Wedding cake
+Donut,Cake,Brownie,Cookies,Rye bread,Flour,Yeast,Oven,Rolling pin,Dinner rolls,Strudel,Cheesecake,Cornbread,Sugar,Apron,Oven mitts,Butter,Crumpet,Cookie sheet,Mixer,Counter,Cake pan,Cashier,Fudge,Cherry,Apple,Pecan,Pumpkin,Key lime,Blueberry,Custard,Fruitcake,Vanilla,Paper bag,Coffee,Eggs,Milk,Coconut,Peach,Lemon,Rhubarb,French toast,Macaroon,Espresso,Pumpkin pie,Pie crust,Stollen,Lebkuchen,Apple cake,Baker,Shortbread,Jam,Birthday cake,Pie case,Icing
 At a cookout|rudy|Save me a seat by the grill. I’ve got a story about ribs.
-Hot dog,Hamburger,Ribs,Corn,Charcoal,Tongs,Grill,Potato salad,Skewer,Lawn chair
-Baked beans,Coleslaw,Watermelon,Lemonade,Ketchup,Mustard,Pickle,Cobbler,Cheese,Napkin,Cooler,Sausage,Relish,Paper plates,Apron,Spatula,Bratwurst,Sweet tea,Soda,Onion,Tomato,Lettuce,Chicken,Mayonnaise,Chips,Picnic,Matches,Deviled eggs,Peppers,Hot sauce,Steak,Bug spray,Folding table,Mushrooms,Pineapple,Root beer,S’mores,Popsicle,Umbrella,Salmon,Blanket,Games,Music,Gazebo,Fire
+Hot dog,Hamburger,Ribs,Corn,Charcoal,Tongs,Grill,Potato salad,Skewer,Lawn chair,Baked beans,Corn dogs,Burger bun,Kebab,Lighter,Citronella,Watermelon
+Baked beans,Coleslaw,Watermelon,Lemonade,Ketchup,Mustard,Pickle,Cobbler,Cheese,Napkin,Cooler,Sausage,Relish,Paper plates,Apron,Spatula,Bratwurst,Sweet tea,Soda,Onion,Tomato,Lettuce,Chicken,Mayonnaise,Chips,Picnic,Matches,Deviled eggs,Peppers,Hot sauce,Steak,Bug spray,Folding table,Mushrooms,Pineapple,Root beer,S’mores,Popsicle,Umbrella,Salmon,Blanket,Games,Music,Gazebo,Fire,Sweet potato,Ice cream,Iced tea,Limeade,Pulled pork,Pasta salad,Salad,Knockwurst,Bonfire,Hot coals,Picnic table,Trash can,Barbecue
 Candy|rudy|Just one piece. All right, two. Did I tell you about the taffy shop?
-Gumdrop,Licorice,Taffy,Lollipop,Jelly bean,Caramel,Peppermint,Truffle,Toffee,Candy cane
-Fudge,Chocolate,Praline,S’mores,Kiss,Mint chip,Bubble gum,Cotton candy,Chewing gum,Honey,Cough drops,Cherry,Sugar
+Gumdrop,Licorice,Taffy,Lollipop,Jelly bean,Caramel,Peppermint,Truffle,Toffee,Candy cane,Gummy bear,Fudge,Jawbreaker,Nougat,Rock candy,Cotton candy
+Fudge,Chocolate,Praline,S’mores,Kiss,Mint chip,Bubble gum,Cotton candy,Chewing gum,Honey,Cough drops,Cherry,Sugar,Macaroon,Marzipan
 In the Wild West|brooks|Sheriff says you’re the fastest mail in the West.
-Sheriff,Saloon,Outlaw,Stagecoach,Lasso,Wagon,Tumbleweed,Cowboy,Wanted sign,Gold rush
-Cactus,Saddle,Spurs,Boots,Bank,Hat,Horses,Buffalo,Coyote,Chaps,Bandanna,Poker,Canteen,Campfire,Telegram,Barn,Pony,Derby,Dunes,Reins,Stable,Horseshoe,Locomotive,Vest,Belt buckle,Alamo,Gallop,Bridle,Stirrups,Saddlebag,Fence,Texas,Nevada,Holster,Beans,Hay,Lantern,Denim,Bolo tie,Trail,Tracks,Ranch,Banjo,Harmonica
+Sheriff,Saloon,Outlaw,Stagecoach,Lasso,Wagon,Tumbleweed,Cowboy,Wanted sign,Gold rush,Poker,Posse,Deputy,Spittoon,Showdown,Rodeo,Horseshoe,Silver star
+Cactus,Saddle,Spurs,Boots,Bank,Hat,Horses,Buffalo,Coyote,Chaps,Bandanna,Poker,Canteen,Campfire,Telegram,Barn,Pony,Derby,Dunes,Reins,Stable,Horseshoe,Locomotive,Vest,Belt buckle,Alamo,Gallop,Bridle,Stirrups,Saddlebag,Fence,Texas,Nevada,Holster,Beans,Hay,Lantern,Denim,Bolo tie,Trail,Tracks,Ranch,Banjo,Harmonica,Mule,Bull,Vulture,Rattler,Sagebrush,Telegraph,Oil lamp,Fiddle
 On a camping trip|brooks|Good mail for reading by the fire.
-Tent,Lantern,S’mores,Firewood,Canteen,Guitar,Campfire,Flashlight,Bug spray,Sleeping bag
-Hot dog,Cooler,Blanket,Bear,Compass,Tackle box,Backpack,Matches,Trail,Lake,River,Stream,Creek,Map,Grill,Snacks,Bait,Reel,Rowboat,Skillet,Cabin,Boots,Charcoal,Raincoat,Binoculars,Owl,Squirrel,Full moon,Star,Harmonica,Deer,Log cabin,Pine,Fresh air,Skewer,Sunscreen,Beans,Lawn chair,Bee sting,Acorn,Paddle,Coffee,Cocoa,Duct tape,Rain,Ladder,Kettle,Life jacket,Trash bag,Folding table,Hat,Picnic,Hound,Scenic view,Waterfall,Bucket,Peak,Valley,Ghost story,Long walks
+Tent,Lantern,S’mores,Firewood,Canteen,Guitar,Campfire,Flashlight,Bug spray,Sleeping bag,Cot,Campsite,Hiking,Mosquito,Trail mix,Park ranger,Poncho
+Hot dog,Cooler,Blanket,Bear,Compass,Tackle box,Backpack,Matches,Trail,Lake,River,Stream,Creek,Map,Grill,Snacks,Bait,Reel,Rowboat,Skillet,Cabin,Boots,Charcoal,Raincoat,Binoculars,Owl,Squirrel,Full moon,Star,Harmonica,Deer,Log cabin,Pine,Fresh air,Skewer,Sunscreen,Beans,Lawn chair,Bee sting,Acorn,Paddle,Coffee,Cocoa,Duct tape,Rain,Ladder,Kettle,Life jacket,Trash bag,Folding table,Hat,Picnic,Hound,Scenic view,Waterfall,Bucket,Peak,Valley,Ghost story,Long walks,Granola,Camper,Bonfire,Hot coals,Pinecone,Picnic table,Thermos,Swimming,Oil lamp,Stove
 Flowers|brooks|Much obliged. My horse tried to eat the daisies.
-Rose,Daisy,Tulip,Lily,Sunflower,Violet,Daffodil,Orchid,Carnation,Marigold
-Lavender,Cherry,Ruby
+Rose,Daisy,Tulip,Lily,Sunflower,Violet,Daffodil,Orchid,Carnation,Marigold,Iris,Poppy,Lilac,Peony,Petunia,Hydrangea,Pansy
+Lavender,Cherry,Ruby,Magnolia,Dandelions,Poinsettia
 Farm animals|brooks|All present. I’ll go shut the gate.
-Cow,Pig,Goat,Sheep,Chicken,Donkey,Duck,Goose,Llama,Pony
+Cow,Pig,Goat,Sheep,Chicken,Donkey,Duck,Goose,Llama,Pony,Rooster,Turkey,Lamb,Calf,Mule,Bull
 Rooster,Turkey,Horses,Dog,Cat,Hound,Rabbit,Lambs
 In the desert|brooks|Dry trail. Good mail, though.
-Cactus,Sand,Camel,Oasis,Scorpion,Mirage,Dunes,Roadrunner,Lizard,Coyote
-Tumbleweed,Heat wave,Sun,Pyramids,Cowboy,Boulder,Wind,Canteen,Snake,Nevada,Cliff,Turtle,Falcon,Owl,Egypt
+Cactus,Sand,Camel,Oasis,Scorpion,Mirage,Dunes,Roadrunner,Lizard,Coyote,Vulture,Tarantula,Rattler,Caravan,Sagebrush,Dust storm,Sandstorm
+Tumbleweed,Heat wave,Sun,Pyramids,Cowboy,Boulder,Wind,Canteen,Snake,Nevada,Cliff,Turtle,Falcon,Owl,Egypt,Arizona,Mule,Sage,Sphinx,Skull,Fox
 In the mountains|brooks|Fine view from up here. Thank you kindly.
-Peak,Trail,Avalanche,Ski lift,Cliff,Boulder,Summit,Valley,Glacier,Waterfall
-Cabin,Snow,Cave,Bear,Pine,Goat,Stream,Creek,River,Lake,Skis,Log cabin,Elk,Moose,Eagle,Fresh air,Scenic view,Sheep,Cedar,Tunnel,Hiking,Deer,Bald eagle,Fog,Lodge,Falcon,Tent,Wind,Map,Backpack,Compass,Snowshoes,Campfire,Volcano,Llama,Boots,Echo,Binoculars,Gold rush
+Peak,Trail,Avalanche,Ski lift,Cliff,Boulder,Summit,Valley,Glacier,Waterfall,Chairlift,Cave,Timberline,Echo,Ridge,Snowcap,Hiking,Eagle
+Cabin,Snow,Cave,Bear,Pine,Goat,Stream,Creek,River,Lake,Skis,Log cabin,Elk,Moose,Eagle,Fresh air,Scenic view,Sheep,Cedar,Tunnel,Hiking,Deer,Bald eagle,Fog,Lodge,Falcon,Tent,Wind,Map,Backpack,Compass,Snowshoes,Campfire,Volcano,Llama,Boots,Echo,Binoculars,Gold rush,Spruce,Clouds,Trail mix,Park ranger,Rushmore,Mount Fuji,Pinecone,Sledding
 What a cowboy wears|brooks|Fits just right. Tip of the hat to you.
-Hat,Spurs,Chaps,Bandanna,Vest,Denim,Gloves,Bolo tie,Belt buckle,Holster
+Hat,Spurs,Chaps,Bandanna,Vest,Denim,Gloves,Bolo tie,Belt buckle,Holster,Boots,Suede jacket,Duster,Sheepskin,Blue jeans,Rawhide,Ten-gallon hat
 Boots,Flannel,Long johns,Derby
 In a church|jerry|Praise the Lord, save me a pew!
-Pew,Hymnal,Choir,Pulpit,Steeple,Organ,Cross,Altar,Preacher,Baptism
-Candles,Piano,Harmony,Psalms,Robe,Sheet music,Bride,Groom,Vows,Proverbs,Genesis,Matthew,Exodus,Carols,Angel,Mary,Joseph,Manger,Director,Soprano,Alto,Tenor,Bass,Solo,Bouquet,Flower girl,Aisle,Quiet,Welcome,Giving,Sharing,Caring,Bench,Robes,Acts,Romans,Ruth,Potluck,Handshake,Hearts,Grandma,Folding table,Casserole,Visitors,Best man
+Pew,Hymnal,Choir,Pulpit,Steeple,Organ,Cross,Altar,Preacher,Baptism,Bible,Sermon,Collection,Candles,Bell tower,Usher,Prayer
+Candles,Piano,Harmony,Psalms,Robe,Sheet music,Bride,Groom,Vows,Proverbs,Genesis,Matthew,Exodus,Carols,Angel,Mary,Joseph,Manger,Director,Soprano,Alto,Tenor,Bass,Solo,Bouquet,Flower girl,Aisle,Quiet,Welcome,Giving,Sharing,Caring,Bench,Robes,Acts,Romans,Ruth,Potluck,Handshake,Hearts,Grandma,Folding table,Casserole,Visitors,Best man,Hymn,Table grace,Dove
 In the Nativity|jerry|Glory! That’s the best mail there ever was.
-Manger,Shepherds,Wise men,Mary,Joseph,Star,Angel,Stable,Myrrh,Bethlehem
-Camel,Sheep,Donkey,Cow,Hay,Gold,Barn,Goat,Presents,Cradle,Baby,Mother,Father
+Manger,Shepherds,Wise men,Mary,Joseph,Star,Angel,Stable,Myrrh,Bethlehem,Camel,Sheep,Donkey,Cradle,Gold,Inn
+Camel,Sheep,Donkey,Cow,Hay,Gold,Barn,Goat,Presents,Cradle,Baby,Mother,Father,Lamb
 Bible people|jerry|Good company! I’d make every one of them a sandwich.
-Moses,David,Noah,Abraham,Esther,Samson,Jonah,Daniel,Sarah,Goliath
-Ruth,Mary,Joseph,Peter,Matthew,Samuel,Job,Shepherds,Wise men,Judges,Kings,Romans,Angel,Queens
+Moses,David,Noah,Abraham,Esther,Samson,Jonah,Daniel,Sarah,Goliath,Ruth,Peter,Mary,Joseph,Solomon,Martha,Isaac,Gideon
+Ruth,Mary,Joseph,Peter,Matthew,Samuel,Job,Shepherds,Wise men,Judges,Kings,Romans,Angel,Queens,Hebrews,Isaiah,Galatians
 Condiments|jerry|Mayonnaise made the list. My prayers were answered.
-Ketchup,Mustard,Relish,Hot sauce,Mayonnaise,Soy sauce,Honey,Salsa,Ranch,Tartar sauce
-Butter,Jelly,Pickle,Gravy,Onion,Salt,Pepper,Sauerkraut,Syrup,Olives,Garlic
+Ketchup,Mustard,Relish,Hot sauce,Mayonnaise,Soy sauce,Honey,Salsa,Ranch,Tartar sauce,Jelly,Barbecue,Aioli,Chutney,Vinegar,Pesto
+Butter,Jelly,Pickle,Gravy,Onion,Salt,Pepper,Sauerkraut,Syrup,Olives,Garlic,Sour cream,Jam
 Southern cooking|jerry|Bless this table and everybody around it.
-Grits,Cornbread,Collards,Catfish,Sweet tea,Gravy,Fried chicken,Hush puppy,Black-eyed peas,Jambalaya
-Okra,Gumbo,Biscuit,Ham,Meatloaf,Pecan,Cobbler,Beans,Baked beans,Coleslaw,Ribs,Praline,Corn,Yams,Peach,Casserole,Macaroni,Deviled eggs,Squash,Cabbage,Key lime,Chicken,Pudding,Potato salad,Bacon,Skillet,Butter,Hot sauce,Sausage,Banana,Butter pecan,Tomato,Fried egg
+Grits,Cornbread,Collards,Catfish,Sweet tea,Gravy,Fried chicken,Hush puppy,Black-eyed peas,Jambalaya,Okra,Peach,Pulled pork,Shrimp boil,Succotash,Pimento,Sweet potato,Chess pie
+Okra,Gumbo,Biscuit,Ham,Meatloaf,Pecan,Cobbler,Beans,Baked beans,Coleslaw,Ribs,Praline,Corn,Yams,Peach,Casserole,Macaroni,Deviled eggs,Squash,Cabbage,Key lime,Chicken,Pudding,Potato salad,Bacon,Skillet,Butter,Hot sauce,Sausage,Banana,Butter pecan,Tomato,Fried egg,Sweet potato,Iced tea,Buttermilk,Pumpkin pie
 Fruits|jerry|Sweet as can be. The Lord outdid Himself.
-Banana,Grapes,Orange,Peach,Strawberry,Mango,Watermelon,Kiwi,Pear,Plum
-Apple,Cherry,Blueberry,Pineapple,Coconut,Lemon,Key lime,Tomato,Cranberry,Olives,Pumpkin,Squash,Cucumber,Rhubarb
+Banana,Grapes,Orange,Peach,Strawberry,Mango,Watermelon,Kiwi,Pear,Plum,Apple,Pineapple,Blueberry,Papaya,Cantaloupe,Apricot,Nectarine
+Apple,Cherry,Blueberry,Pineapple,Coconut,Lemon,Key lime,Tomato,Cranberry,Olives,Pumpkin,Squash,Cucumber,Rhubarb,Raspberry,Avocado,Grapefruit
 At a potluck|jerry|Bring a dish and a hungry heart! Amen.
-Casserole,Deviled eggs,Crockpot,Paper plates,Jello,Name tag,Meatballs,Dinner rolls,Second helping,Folding table
-Potato salad,Coleslaw,Baked beans,Ham,Meatloaf,Fried chicken,Lasagna,Brownie,Cobbler,Lemonade,Sweet tea,Chili,Cornbread,Macaroni,Coffee,Cake,Pudding,Napkin,Corn,Biscuit,Chicken,Cookies,Punch bowl,Buffet,Sharing,Leftovers,Beans,Spaghetti,Tablecloth,Fudge,Recipe card,Collards,Ladle,Pickle,Chips,Yams,Stuffing,Gravy,Grandma,Apple,Pecan,Cherry,Cheesecake,Ziti,Gumbo,Watermelon,Spoon,Fork,Plate,Macaroni,Jambalaya,Ribs,Turkey,Visitors
+Casserole,Deviled eggs,Crockpot,Paper plates,Jello,Name tag,Meatballs,Dinner rolls,Second helping,Folding table,Ambrosia,Slow cooker,Bean dip,Pasta salad,Brownie,Sign-up list,Serving fork
+Potato salad,Coleslaw,Baked beans,Ham,Meatloaf,Fried chicken,Lasagna,Brownie,Cobbler,Lemonade,Sweet tea,Chili,Cornbread,Macaroni,Coffee,Cake,Pudding,Napkin,Corn,Biscuit,Chicken,Cookies,Punch bowl,Buffet,Sharing,Leftovers,Beans,Spaghetti,Tablecloth,Fudge,Recipe card,Collards,Ladle,Pickle,Chips,Yams,Stuffing,Gravy,Grandma,Apple,Pecan,Cherry,Cheesecake,Ziti,Gumbo,Watermelon,Spoon,Fork,Plate,Macaroni,Jambalaya,Ribs,Turkey,Visitors,Sweet potato,Roast beef,Iced tea,Pulled pork,Salad,Pumpkin pie,Table grace,Apple cake
 In the choir|jerry|Make a joyful noise! And then make a sandwich.
-Soprano,Alto,Tenor,Bass,Robe,Harmony,Solo,Hymnal,Director,Sheet music
-Organ,Piano,Carols,Microphone,Conductor,Smile,Music,Anthem,Songs,Angel,Practice,Listening
+Soprano,Alto,Tenor,Bass,Robe,Harmony,Solo,Hymnal,Director,Sheet music,Baritone,Descant,Hymn,Risers,Melody,Falsetto,Duet
+Organ,Piano,Carols,Microphone,Conductor,Smile,Music,Anthem,Songs,Angel,Practice,Listening,Karaoke,Lullaby
 In a medicine cabinet|patrice|My vitamins! And everything facing front.
-Vitamins,Aspirin,Toothpaste,Tweezers,Floss,Mouthwash,Ointment,Antacid,Cotton balls,Cough drops
-Bandage,Gauze,Pills,Soap,Scissors,Sunscreen,Comb,Hairbrush,Tissues,Hand lotion,Lipstick,Mirrors,Razor,Bug spray,Nail file,Clippers,Safety pin,Glasses,Dentures
+Vitamins,Aspirin,Toothpaste,Tweezers,Floss,Mouthwash,Ointment,Antacid,Cotton balls,Cough drops,Toothbrush,Cold cream,Nail file,Eye drops,Razor,Bandage,Cough syrup
+Bandage,Gauze,Pills,Soap,Scissors,Sunscreen,Comb,Hairbrush,Tissues,Hand lotion,Lipstick,Mirrors,Razor,Bug spray,Nail file,Clippers,Safety pin,Glasses,Dentures,Nail polish,Heating pad
 School supplies|patrice|Sharpened, labeled and in alphabetical order.
-Pencil,Eraser,Notebook,Crayons,Ruler,Backpack,Binder,Markers,Glue stick,Lunch box
-Scissors,Tape,Paper clip,Stapler,Desk,File,Calculator,Globe,Compass,Laptop,Tissues,Sticky note,Dictionary,Glitter,Stickers,Folder,Chalk,Atlas,Novel,Felt,Protractor,Bookmark,Clipboard,Paper bag,Beads
+Pencil,Eraser,Notebook,Crayons,Ruler,Backpack,Binder,Markers,Glue stick,Lunch box,Protractor,Calculator,Chalk,Hole punch,Pencil case,Index card,Loose leaf
+Scissors,Tape,Paper clip,Stapler,Desk,File,Calculator,Globe,Compass,Laptop,Tissues,Sticky note,Dictionary,Glitter,Stickers,Folder,Chalk,Atlas,Novel,Felt,Protractor,Bookmark,Clipboard,Paper bag,Beads,Copier,Whiteboard,Paintbrush,Clay,Pen,Janitor,Thermos
 In a library|patrice|Shelved correctly. I noticed.
-Bookshelf,Librarian,Novel,Atlas,Magazine,Bookmark,Quiet,Dictionary,Due date,Card catalog
-Desk,Globe,Printer,Map,Author,Cover,Chapter,Spine,Index,Pages,Title page,Glossary,Preface,Footnote,Crossword,Comics,Keyboard,Mouse,Screen,Laptop,Ladder,Scanner,Barcode,Website,Lamp,Genesis,Recliner,Proverbs,Front page,Notebook,Counter,Mystery,Ghost story,Phone book
+Bookshelf,Librarian,Novel,Atlas,Magazine,Bookmark,Quiet,Dictionary,Due date,Card catalog,Author,Mystery,Whisper,Biography,Late fee,Story hour,Reference
+Desk,Globe,Printer,Map,Author,Cover,Chapter,Spine,Index,Pages,Title page,Glossary,Preface,Footnote,Crossword,Comics,Keyboard,Mouse,Screen,Laptop,Ladder,Scanner,Barcode,Website,Lamp,Genesis,Recliner,Proverbs,Front page,Notebook,Counter,Mystery,Ghost story,Phone book,Folder,Copier,Index card,Return book,Eye contact
 Writing marks|patrice|Correct, and no run-on sentences.
-Comma,Period,Colon,Hyphen,Semicolon,Dash,Slash,Ellipsis,Apostrophe,Question mark
+Comma,Period,Colon,Hyphen,Semicolon,Dash,Slash,Ellipsis,Apostrophe,Question mark,Quotes,Asterisk,Ampersand,Brackets,Accent,Bullet,Caret
 Quotes,Accent,Star
 In math class|patrice|It all adds up. I checked twice.
-Fraction,Addition,Angle,Decimal,Graph,Percent,Algebra,Equation,Product,Remainder
-Numbers,Ruler,Calculator,Triangle,Square,Circle,Cube,Desk,Pencil,Eraser,Compass,Notebook,Rectangle,Oval,Hexagon,Cone,Slide rule,Teacher,Diamond,Period,Binder,Change,Level,Chalk,Hour,Minute,Backpack,Slash
+Fraction,Addition,Angle,Decimal,Graph,Percent,Algebra,Equation,Product,Remainder,Numbers,Calculator,Geometry,Multiply,Subtract,Long division,Variable,Protractor,Times table
+Numbers,Ruler,Calculator,Triangle,Square,Circle,Cube,Desk,Pencil,Eraser,Compass,Notebook,Rectangle,Oval,Hexagon,Cone,Slide rule,Teacher,Diamond,Period,Binder,Change,Level,Chalk,Hour,Minute,Backpack,Slash,Whiteboard,Protractor,Brackets
 Spices|patrice|Labels out, A to Z. As spices should be.
-Cinnamon,Pepper,Nutmeg,Paprika,Garlic,Ginger,Oregano,Thyme,Cumin,Cloves
+Cinnamon,Pepper,Nutmeg,Paprika,Garlic,Ginger,Oregano,Thyme,Cumin,Cloves,Basil,Rosemary,Turmeric,Cayenne,Sage,Allspice,Parsley
 Basil,Salt,Vanilla,Peppermint,Mustard,Onion,Chili pepper,Lavender
 At the craft table|patrice|Lovely work, and hardly any glitter on the floor.
-Yarn,Glitter,Beads,Ribbon,Felt,Stickers,Knitting,Origami,Stencil,Glue gun
-Scissors,Markers,Crayons,Glue stick,Tape,Button,Thread,Needle,Paint,Quilt,Lace,Paper plates,Stamps,Pencil,Ruler,Cotton balls,Clothespin,Bobbin,Thimble,Folding table,Paper bag,Eraser,Hook,Wreath,Velvet,Wool,Pinwheel,Zipper,Pincushion,Bookmark,Seashell,Charm,Sandpaper,Glass,Cotton,Clay,Safety pin,Denim,Popsicle,Silk,Old socks,Ornament
+Yarn,Glitter,Beads,Ribbon,Felt,Stickers,Knitting,Origami,Stencil,Glue gun,Paintbrush,Googly eyes,Pipe cleaner,Clay,Sequins,Pom-pom,Foam sheet
+Scissors,Markers,Crayons,Glue stick,Tape,Button,Thread,Needle,Paint,Quilt,Lace,Paper plates,Stamps,Pencil,Ruler,Cotton balls,Clothespin,Bobbin,Thimble,Folding table,Paper bag,Eraser,Hook,Wreath,Velvet,Wool,Pinwheel,Zipper,Pincushion,Bookmark,Seashell,Charm,Sandpaper,Glass,Cotton,Clay,Safety pin,Denim,Popsicle,Silk,Old socks,Ornament,Chalk,Hole punch,Pinecone,Plaster,Crochet,Canvas,Burlap,Pen
 Parts of a book|patrice|Complete, cover to cover.
-Cover,Chapter,Spine,Index,Glossary,Preface,Author,Footnote,Pages,Title page
+Cover,Chapter,Spine,Index,Glossary,Preface,Author,Footnote,Pages,Title page,Bookmark,Dedication,Epilogue,Prologue,Margin,Appendix,Dust jacket,Back cover
 Bookmark,Numbers,Due date,Quotes,Period,Comma,Barcode,Map
 Game night|ross|Roll ’em! I had my money on you.
-Checkers,Chess,Dominoes,Dice,Charades,Bingo,Jigsaw,Spinner,Scorepad,Backgammon
-Poker,Rummy,Hearts,Spades,Euchre,Cribbage,Pinochle,Solitaire,Bridge,Go fish,Aces,Kings,Queens,Jacks,Jokers,Clubs,Deuces,Tens,Marble,Timer,Popcorn,Snacks,Chips,Pretzel,Games,Folding table,Crossword,Blackjack,Roulette,Pencil,Sorry,Laughter,Soda,Coffee table,Take turns,Top,Darts
+Checkers,Chess,Dominoes,Dice,Charades,Bingo,Jigsaw,Spinner,Scorepad,Backgammon,Cards,Trivia,Tokens,Score sheet,Tiles,Snacks,Chess clock,Mahjong
+Poker,Rummy,Hearts,Spades,Euchre,Cribbage,Pinochle,Solitaire,Bridge,Go fish,Aces,Kings,Queens,Jacks,Jokers,Clubs,Deuces,Tens,Marble,Timer,Popcorn,Snacks,Chips,Pretzel,Games,Folding table,Crossword,Blackjack,Roulette,Pencil,Sorry,Laughter,Soda,Coffee table,Take turns,Top,Darts,Scorecard,Card table
 Card games|ross|That’s a winning hand. I’d bet the flip-flops on it.
-Poker,Rummy,Hearts,Spades,Euchre,Cribbage,Pinochle,Solitaire,Bridge,Go fish
-Blackjack,Old maid,War
+Poker,Rummy,Hearts,Spades,Euchre,Cribbage,Pinochle,Solitaire,Bridge,Go fish,Old maid,War,Blackjack,Canasta,Crazy eight,Gin,Whist
+Blackjack,Old maid,War,Scorecard
 At the casino|ross|The house pays! Don’t tell the Mayor.
-Slots,Dealer,Jackpot,Chips,Blackjack,Dice,Neon,Roulette,Croupier,High roller
-Poker,Aces,Coin,Bingo,Buffet,Kings,Queens,Jacks,Jokers,Spades,Hearts,Clubs,Deuces,Security,Nevada,Cashier,Quarter,Dollar,Nickel,Dime,Change,ATM,Tens,Credit card,Carpet,Token
+Slots,Dealer,Jackpot,Chips,Blackjack,Dice,Neon,Roulette,Croupier,High roller,Poker,Craps,Baccarat,Keno,Pit boss,Card table,Ante
+Poker,Aces,Coin,Bingo,Buffet,Kings,Queens,Jacks,Jokers,Spades,Hearts,Clubs,Deuces,Security,Nevada,Cashier,Quarter,Dollar,Nickel,Dime,Change,ATM,Tens,Credit card,Carpet,Ante,Wheel,Hotel,Tokens,Cards,Cash
 Things on your feet|ross|Flip-flops made the cut. Best odds all day.
-Sneakers,Sandals,Slippers,Loafers,Clogs,Moccasins,Flip-flops,Cleats,High heels,Ballet shoes
-Boots,Roller skates,Socks,Skis,Snowshoes,Waders,Wool socks,Blister,Odd sock,Old socks,Spurs,Horseshoe,Stocking,Shoelaces,Stilts,Heel
+Sneakers,Sandals,Slippers,Loafers,Clogs,Moccasins,Flip-flops,Cleats,High heels,Ballet shoes,Boots,Socks,Roller skates,Galoshes,Nail polish,Golf shoes,Tap shoes
+Boots,Roller skates,Socks,Skis,Snowshoes,Waders,Wool socks,Blister,Odd sock,Old socks,Spurs,Horseshoe,Stocking,Shoelaces,Stilts,Heel,Toe ring,Snow boots,Knee socks
 At a horse race|ross|By a nose! I had that one all along.
-Jockey,Bugle,Derby,Grandstand,Winner,Long shot,Photo finish,Big hats,Finish line,Starting gate
-Saddle,Reins,Hoof,Mane,Bridle,Gate,Ticket,Stirrups,Horses,Binoculars,Trophy,Ribbon,Horseshoe,Gallop,Stable,Trainer,Sprint,Race,Hay,Blanket,Bleachers,Halter,Scoreboard,Pony,Bolt,Starter,Rush,Excited,Nervous
+Jockey,Bugle,Derby,Grandstand,Winner,Long shot,Photo finish,Big hats,Finish line,Starting gate,Horses,Trainer,Betting slip,Trophy,Racing form,Silks,Mint julep,Home stretch
+Saddle,Reins,Hoof,Mane,Bridle,Gate,Ticket,Stirrups,Horses,Binoculars,Trophy,Ribbon,Horseshoe,Gallop,Stable,Trainer,Sprint,Race,Hay,Blanket,Bleachers,Halter,Scoreboard,Pony,Bolt,Starter,Rush,Excited,Nervous,Polo,Cheering
 On a cruise ship|ross|All aboard, and the buffet’s open. I like it.
-Captain,Anchor,Buffet,Porthole,Lifeboat,Gangway,Deck chair,Life jacket,Sea breeze,Stowaway
-Cabin,Waves,Luggage,Ticket,Passport,Sunscreen,Towel,Flip-flops,Slots,Roulette,Bingo,Ocean,Customs,Umbrella,Dolphin,Whale,Glasses,Bow,Horn,Steward,Lifeguard,Theater,Gift shop,Sunburn,Shuffle,Flag,Visitors,Chef,Waitress,Lobster,First dance,Blackjack,All aboard,Casino,Map,Bay,Security,Bell,Waving,Platform,Sun,Wind,Aloha
+Captain,Anchor,Buffet,Porthole,Lifeboat,Gangway,Deck chair,Life jacket,Sea breeze,Stowaway,Casino,Cabin,Starboard,Gift shop,Shore trip,Cruise line,Steward,Hot tub
+Cabin,Waves,Luggage,Ticket,Passport,Sunscreen,Towel,Flip-flops,Slots,Roulette,Bingo,Ocean,Customs,Umbrella,Dolphin,Whale,Glasses,Bow,Horn,Steward,Lifeguard,Theater,Gift shop,Sunburn,Shuffle,Flag,Visitors,Chef,Waitress,Lobster,First dance,Blackjack,All aboard,Casino,Map,Bay,Security,Bell,Waving,Platform,Sun,Wind,Aloha,Karaoke,Dancing,Sunglasses,Bikini,Seagull,Pier,Dock,Suitcase,Boarding pass,Souvenirs,Sea,Bon voyage,Porter,Champagne,Swimming
 In the ocean|ross|Deep water, good odds. Nice catch.
-Whale,Octopus,Coral,Shark,Jellyfish,Starfish,Seaweed,Dolphin,Lobster,Seahorse
-Waves,Seashell,Anchor,Tuna,Salmon,Turtle,Pearl,Salt,Sponge,Cod,Net,Lifeboat,Surfboard,Hook,Captain,Anchovies,Speedboat,Sand,Waders,Bait,Sunken ship,Glacier,Penguin,Bottle
+Whale,Octopus,Coral,Shark,Jellyfish,Starfish,Seaweed,Dolphin,Lobster,Seahorse,Seashell,Turtle,Squid,Shipwreck,Crab,Submarine,Stingray,Sea urchin
+Waves,Seashell,Anchor,Tuna,Salmon,Turtle,Pearl,Salt,Sponge,Cod,Net,Lifeboat,Surfboard,Hook,Captain,Anchovies,Speedboat,Sand,Waders,Bait,Sunken ship,Glacier,Penguin,Bottle,Motorboat,Seagull,Tide,Iceberg,Walrus,Hermit crab,Sea lion
 World cities|harv|That’s a lot of stamps in the passport. Thanks, friend.
-Paris,London,Tokyo,Rome,Cairo,Sydney,Madrid,Dublin,Berlin,Athens
-Boston,Dallas,Denver,Seattle,Nashville,Memphis,Chicago,Phoenix,Omaha,Buffalo,Washington,Bethlehem
+Paris,London,Tokyo,Rome,Cairo,Sydney,Madrid,Dublin,Berlin,Athens,Lisbon,Vienna,Moscow,Oslo,Seoul,Mumbai,Warsaw
+Boston,Dallas,Denver,Seattle,Nashville,Memphis,Chicago,Phoenix,Omaha,Buffalo,Washington,Bethlehem,Atlanta,Houston,Detroit,Tampa,Tulsa,Orlando,Cleveland,Madison
 US cities|harv|Good roads between every one of those.
-Boston,Dallas,Denver,Seattle,Nashville,Memphis,Chicago,Phoenix,Omaha,Buffalo
-Jackson,Lincoln,Washington,Mobile,Paris,Rome,Athens,Dublin,Bethlehem,Orlando
+Boston,Dallas,Denver,Seattle,Nashville,Memphis,Chicago,Phoenix,Omaha,Buffalo,Atlanta,Houston,Detroit,Tampa,Tulsa,Orlando,Cleveland
+Jackson,Lincoln,Washington,Mobile,Paris,Rome,Athens,Dublin,Bethlehem,Orlando,Madison
 On a road trip|harv|Windows down, mail in hand. Let’s take the long way.
-Map,Snacks,Motel,Detour,Billboard,Playlist,Gas station,Rest stop,Toll booth,Scenic view
-Cooler,Luggage,Diner,Bridge,Music,Coffee,Games,Seat belt,Gas tank,Pothole,Exit,Traffic,Red light,Stop sign,Sun,Backpack,Neck pillow,Tunnel,Compass,Truck,Windshield,Tires,Trunk,Chips,Merge,Glasses,Atlas,Phone,Deli,Soda,Postcard,Jumper cables,Horn,Mirrors,Headlight,Rush hour,License plate,Crossword,Pillow,Picnic,Jerky,Waterfall,Tent,Camper,Solo,Dog,Charger,Speed trap,Engine,Trash bag,Wipers,Visitors,Booth,Scenery,Layover
+Map,Snacks,Motel,Detour,Billboard,Playlist,Gas station,Rest stop,Toll booth,Scenic view,Sunglasses,Suitcase,Flat tire,Tunnel,Mile marker,Souvenirs,Diner
+Cooler,Luggage,Diner,Bridge,Music,Coffee,Games,Seat belt,Gas tank,Pothole,Exit,Traffic,Red light,Stop sign,Sun,Backpack,Neck pillow,Tunnel,Compass,Truck,Windshield,Tires,Trunk,Chips,Merge,Glasses,Atlas,Phone,Deli,Soda,Postcard,Jumper cables,Horn,Mirrors,Headlight,Rush hour,License plate,Crossword,Pillow,Picnic,Jerky,Waterfall,Tent,Camper,Solo,Dog,Charger,Speed trap,Engine,Trash bag,Wipers,Visitors,Booth,Scenery,Layover,Sunglasses,Suitcase,Hotel,Trail mix,Wet wipes,Car jack,Thermos
 Things with wheels|harv|Two wheels or ten, I’d ride them all.
-Bicycle,Skateboard,Scooter,Tricycle,Stroller,Unicycle,Truck,Bus,Shopping cart,Roller skates
-Wagon,Cart,Tractor,Racecar,Ambulance,Fire truck,Luggage,Stagecoach,Jet,Wheelchair,Taxi,Locomotive,Caboose,Mail truck,Police car,Stretcher,Sidecar,Mower,Dining car,Float,Snowplow,Motorcycle,Camper,Limousine,Cannon,Gears
+Bicycle,Skateboard,Scooter,Tricycle,Stroller,Unicycle,Truck,Bus,Shopping cart,Roller skates,Wagon,Taxi,Motorcycle,Dump truck,Camper,Golf cart,School bus
+Wagon,Cart,Tractor,Racecar,Ambulance,Fire truck,Luggage,Stagecoach,Jet,Wheelchair,Taxi,Locomotive,Caboose,Mail truck,Police car,Stretcher,Sidecar,Mower,Dining car,Float,Snowplow,Motorcycle,Camper,Limousine,Cannon,Gears,Bullet train,Suitcase,Tow truck,Boxcar,Swivel seat,Combine,Caravan,Ford
 Famous landmarks|harv|I’ve parked the bike in front of half of these.
-Eiffel Tower,Big Ben,Colosseum,Stonehenge,Pyramids,Alamo,Taj Mahal,Great Wall,Hoover Dam,Space Needle
-Liberty Bell,Bridge,Statue
+Eiffel Tower,Big Ben,Colosseum,Stonehenge,Pyramids,Alamo,Taj Mahal,Great Wall,Hoover Dam,Space Needle,Liberty Bell,Golden Gate,Parthenon,Notre Dame,Sphinx,Rushmore,Gateway Arch,Mount Fuji
+Liberty Bell,Bridge,Statue,Gift shop
 Parts of a car|harv|Everything but the open air. I’ll stick with two wheels.
-Engine,Bumper,Windshield,Tires,Trunk,Hubcap,Radiator,Headlight,Wipers,Seat belt
-Mirrors,Clutch,Horn,Battery,Throttle,Gas tank,License plate,Gears,Hood,Radio,Keys,Spokes,Roof,Keyboard
+Engine,Bumper,Windshield,Tires,Trunk,Hubcap,Radiator,Headlight,Wipers,Seat belt,Mirrors,Horn,Battery,Muffler,Spare tire,Glove box,Airbag,Sunroof
+Mirrors,Clutch,Horn,Battery,Throttle,Gas tank,License plate,Gears,Hood,Radio,Keys,Spokes,Roof,Keyboard,Exhaust,Fender,Tailpipe,Brakes,Motor oil,Tailgate,Ford
 Bodies of water|harv|Every one of those has a good road beside it.
-River,Lake,Ocean,Pond,Stream,Bay,Creek,Lagoon,Gulf,Swamp
+River,Lake,Ocean,Pond,Stream,Bay,Creek,Lagoon,Gulf,Swamp,Canal,Fjord,Inlet,Marsh,Cove,Reservoir,Sea,Strait
 Waterfall,Oasis,Birdbath,Fountain,Puddle
 Laundry day|judy|All folded! Well, except the one sock. There’s always one.
-Hamper,Detergent,Dryer,Bleach,Lint,Iron,Stain,Washer,Clothespin,Odd sock
-Towel,Sheets,Soap,Bucket,Sponge,Blanket,Apron,Hangers,Steam,Socks,Pajamas,Diapers,Onesie,Quarter,Starch,Dryer sheet,Robe,Laundry,Wool,Tablecloth,Denim,Basket,Linen,Cotton,Button,Comforter,Old socks
+Hamper,Detergent,Dryer,Bleach,Lint,Iron,Stain,Washer,Clothespin,Odd sock,Hangers,Dryer sheet,Lint trap,Starch,Socks,Folding,Spin cycle,Cold wash
+Towel,Sheets,Soap,Bucket,Sponge,Blanket,Apron,Hangers,Steam,Socks,Pajamas,Diapers,Onesie,Quarter,Starch,Dryer sheet,Robe,Laundry,Wool,Tablecloth,Denim,Basket,Linen,Cotton,Button,Comforter,Old socks,Pillowcase,Wool socks,Tea towel,Scrub brush,Burp cloth,Knee socks,Hoodie
 In the fridge|judy|Oh good, now I don’t have to run to the store!
-Butter,Eggs,Leftovers,Yogurt,Cream,Celery,Jelly,Ketchup,Cold cuts,Cottage cheese
-Milk,Juice,Cheese,Lettuce,Mustard,Mayonnaise,Pickle,Bacon,Turkey,Lemonade,Pudding,Relish,Salsa,Ranch,Hot dog,Carrots,Jello,Ham,Sausage,Soda,Strawberry,Blueberry,Apple,Hamburger,Deviled eggs,Potato salad,Coleslaw,Custard,Tomato,Orange,Lemon,Hot sauce,Salmon,Grapes,Swiss cheese,Root beer,Ginger ale,Cucumber,Spinach,Cabbage,Broccoli,Soy sauce,Cider,Chicken,Bagel,Peppers,Eggnog,Sweet tea,Garlic,Watermelon,Mushrooms,Yeast,Maple,Cherry,Cookie dough,Tartar sauce,Cheesecake,Gravy,Casserole,Kiwi,Pear,Peach,Plum,Olives,Sauerkraut,Parfait,Light bulb,Pineapple,Steak,Corn,Chocolate,Cranberry,Pepperoni,Meatloaf,Onion,Squash,Basil
+Butter,Eggs,Leftovers,Yogurt,Cream,Celery,Jelly,Ketchup,Cold cuts,Cottage cheese,Milk,Cheese,Lunch meat,Orange juice,Sour cream,Salad,Pickle
+Milk,Juice,Cheese,Lettuce,Mustard,Mayonnaise,Pickle,Bacon,Turkey,Lemonade,Pudding,Relish,Salsa,Ranch,Hot dog,Carrots,Jello,Ham,Sausage,Soda,Strawberry,Blueberry,Apple,Hamburger,Deviled eggs,Potato salad,Coleslaw,Custard,Tomato,Orange,Lemon,Hot sauce,Salmon,Grapes,Swiss cheese,Root beer,Ginger ale,Cucumber,Spinach,Cabbage,Broccoli,Soy sauce,Cider,Chicken,Bagel,Peppers,Eggnog,Sweet tea,Garlic,Watermelon,Mushrooms,Yeast,Maple,Cherry,Cookie dough,Tartar sauce,Cheesecake,Gravy,Casserole,Kiwi,Pear,Peach,Plum,Olives,Sauerkraut,Parfait,Light bulb,Pineapple,Steak,Corn,Chocolate,Cranberry,Pepperoni,Meatloaf,Onion,Squash,Basil,Roast beef,Avocado,Salami,Syrup,Grapefruit,Radish,Zucchini,Asparagus,Beets,Eggplant,Iced tea,Limeade,Buttermilk,Feta,Mozzarella,Chutney,Vinegar,Pesto,Pasta salad,Baking soda,Jam
 In a purse|judy|My keys! I’ve been looking for those since Tuesday.
-Wallet,Lipstick,Keys,Tissues,Hairbrush,Receipts,Coupons,Phone,Chewing gum,Hand lotion
-Coin,Mirrors,Glasses,Comb,Notebook,Peppermint,Aspirin,Ticket,Passport,Vitamins,Pills,Floss,Cough drops,Credit card,Change,Sunscreen,Safety pin,Umbrella,Snacks,Dollar,Check,Penny,Nickel,Dime,Quarter,Earrings,Pencil,Calculator,Nail file,Compass,Gloves,Novel,Scarf,Antacid,Tape measure,Bandage,Stamps,Bubble gum,Tweezers,Recipe card,Sticky note,Map,Postcard,Zipper
+Wallet,Lipstick,Keys,Tissues,Hairbrush,Receipts,Coupons,Phone,Chewing gum,Hand lotion,Compact,Checkbook,Nail file,Breath mint,Perfume,Pen,Sunglasses,Hair tie
+Coin,Mirrors,Glasses,Comb,Notebook,Peppermint,Aspirin,Ticket,Passport,Vitamins,Pills,Floss,Cough drops,Credit card,Change,Sunscreen,Safety pin,Umbrella,Snacks,Dollar,Check,Penny,Nickel,Dime,Quarter,Earrings,Pencil,Calculator,Nail file,Compass,Gloves,Novel,Scarf,Antacid,Tape measure,Bandage,Stamps,Bubble gum,Tweezers,Recipe card,Sticky note,Map,Postcard,Zipper,Sunglasses,Eye drops,Nail polish,Wet wipes,Key ring,Debit card,Charger,Key fob,Loose change,Bill fold,Pencil case,Cash
 In the living room|judy|Fluff the pillows, we’ve got company coming!
-Sofa,Recliner,Lamp,Rug,Curtains,Fireplace,Television,Ottoman,Armchair,Coffee table
-Bookshelf,Blanket,Pillow,Piano,Ceiling fan,Candles,Magazine,Visitors,Cat,Dog,Clock,Record player,Rocker,Quilt,Phone,Vase,Window,Newspaper,Screen,Plant,Games,Light bulb,Baby,Radiator,Comforter,Grandma,Doily,Stocking,Globe,Football,Jigsaw,Rocking chair,Mirrors,Canary,Goldfish
+Sofa,Recliner,Lamp,Rug,Curtains,Fireplace,Television,Ottoman,Armchair,Coffee table,Bookshelf,Love seat,Throw rug,Vase,End table,Coasters,Remote,Mantel
+Bookshelf,Blanket,Pillow,Piano,Ceiling fan,Candles,Magazine,Visitors,Cat,Dog,Clock,Record player,Rocker,Quilt,Phone,Vase,Window,Newspaper,Screen,Plant,Games,Light bulb,Baby,Radiator,Comforter,Grandma,Doily,Stocking,Globe,Football,Jigsaw,Rocking chair,Mirrors,Canary,Goldfish,Turntable,Bible,Oil lamp
 In the nursery|judy|Shh, honey. I just got the baby to sleep.
-Crib,Rattle,Diapers,Bib,Mobile,Pacifier,Onesie,Rocker,Teddy bear,Night lamp
-Blanket,Stroller,Bottle,Lamp,Curtains,Rug,Mattress,Sheets,Sleep,Milk,Hamper,Quilt,Music,Pajamas,Quiet,Mother,Trash bag,Mittens,Wipes,Hand lotion,Lullaby,Pillow,Socks
+Crib,Rattle,Diapers,Bib,Mobile,Pacifier,Onesie,Rocker,Teddy bear,Night lamp,High chair,Baby powder,Lullaby,Changing pad,Bassinet,Burp cloth,Wet wipes
+Blanket,Stroller,Bottle,Lamp,Curtains,Rug,Mattress,Sheets,Sleep,Milk,Hamper,Quilt,Music,Pajamas,Quiet,Mother,Trash bag,Mittens,Wipes,Hand lotion,Lullaby,Pillow,Socks,Pillowcase,Body pillow,Cuddle,Cot,Cradle,Ballerina,Xylophone,Puppy
 Baking day|judy|Flour everywhere, but it smells like heaven.
-Flour,Sugar,Yeast,Mixer,Eggs,Apron,Rolling pin,Oven mitts,Cookie sheet,Cake pan
-Vanilla,Butter,Milk,Whisk,Spatula,Cinnamon,Nutmeg,Chocolate,Timer,Salt,Ginger,Cloves,Cream,Oven,Honey,Pumpkin,Recipe card,Cookies,Cake,Cupcake,Muffin,Brownie,Cookie dough,Biscuit,Banana,Apple,Cherry,Pecan,Blueberry,Lemon,Measuring cup,Pretzel,Cinnamon roll,Sourdough,Scone,Oatmeal,Blender,Peach,Custard,Coconut,Cornbread,Strudel,Bagel,Cheesecake,Baguette,Croissant,Dinner rolls,Toothpick,Walnut,Caramel,Key lime,Strawberry,Rhubarb,Scale,Cobbler
+Flour,Sugar,Yeast,Mixer,Eggs,Apron,Rolling pin,Oven mitts,Cookie sheet,Cake pan,Vanilla,Baking soda,Muffin tin,Cookie dough,Sifter,Icing,Parchment
+Vanilla,Butter,Milk,Whisk,Spatula,Cinnamon,Nutmeg,Chocolate,Timer,Salt,Ginger,Cloves,Cream,Oven,Honey,Pumpkin,Recipe card,Cookies,Cake,Cupcake,Muffin,Brownie,Cookie dough,Biscuit,Banana,Apple,Cherry,Pecan,Blueberry,Lemon,Measuring cup,Pretzel,Cinnamon roll,Sourdough,Scone,Oatmeal,Blender,Peach,Custard,Coconut,Cornbread,Strudel,Bagel,Cheesecake,Baguette,Croissant,Dinner rolls,Toothpick,Walnut,Caramel,Key lime,Strawberry,Rhubarb,Scale,Cobbler,Macaroon,Buttermilk,Allspice,Pie crust,Stove,Shortbread
 Turkey Day|judy|Everybody sit! Honey, have you seen my gravy boat?
-Stuffing,Cranberry,Gravy,Yams,Pilgrims,Wishbone,Thankful,Carving,Mayflower,Feast
-Turkey,Leftovers,Parade,Pumpkin,Pecan,Football,Corn,Dinner rolls,Casserole,Ham,Squash,Cornbread,Apple,Biscuit,Butter,Beans,November,Gravy boat,Grateful,Second helping,Grandma,Uncle,Aunt,Cousin,Mother,Father,Sister,Brother,Visitors,Oven,Cider,Float,Tablecloth,Napkin,Hug,Macaroni,Deviled eggs,Nephew,Niece,Carrots,Celery,Platter,Fork,Plate,Goblet,Centerpiece
+Stuffing,Cranberry,Gravy,Yams,Pilgrims,Wishbone,Thankful,Carving,Mayflower,Feast,Turkey,Pumpkin pie,Football,Cornucopia,Pie crust,Long nap,Corn maze,Table grace
+Turkey,Leftovers,Parade,Pumpkin,Pecan,Football,Corn,Dinner rolls,Casserole,Ham,Squash,Cornbread,Apple,Biscuit,Butter,Beans,November,Gravy boat,Grateful,Second helping,Grandma,Uncle,Aunt,Cousin,Mother,Father,Sister,Brother,Visitors,Oven,Cider,Float,Tablecloth,Napkin,Hug,Macaroni,Deviled eggs,Nephew,Niece,Carrots,Celery,Platter,Fork,Plate,Goblet,Centerpiece,Sweet potato,Mincemeat,Serving fork,Sage,Grandpa,In-laws,Gratitude
 Family members|judy|The whole gang! I’d better put on more potatoes.
-Mother,Father,Sister,Brother,Aunt,Uncle,Cousin,Grandma,Nephew,Niece
+Mother,Father,Sister,Brother,Aunt,Uncle,Cousin,Grandma,Nephew,Niece,Grandpa,Husband,Wife,Son,Daughter,In-laws
 Twins,Bride,Groom,Dog,Cat,Uncle Sam
 At the gym|helga|Good. Now ten more.
-Treadmill,Dumbbells,Push-ups,Sit-ups,Squats,Locker,Yoga mat,Rowing,Jumping jack,Trainer
-Towel,Scale,Sneakers,Basketball,Mirrors,Jogging,Jump rope,Headphones,Volleyball,Bench,Stretch,Muscles,Exercise,Jog,Sprint,Timer,Drink water,Hoop,Whistle,Bleachers,Free throw,Dribble,Layup,Water bottle,Sweat,Locker room,Jump shot,Backboard,Playlist,Smartwatch,Bottle
+Treadmill,Dumbbells,Push-ups,Sit-ups,Squats,Locker,Yoga mat,Rowing,Jumping jack,Trainer,Stretch,Leg press,Kettlebell,Spin class,Barbell,Jogging,Stair steps
+Towel,Scale,Sneakers,Basketball,Mirrors,Jogging,Jump rope,Headphones,Volleyball,Bench,Stretch,Muscles,Exercise,Jog,Sprint,Timer,Drink water,Hoop,Whistle,Bleachers,Free throw,Dribble,Layup,Water bottle,Sweat,Locker room,Jump shot,Backboard,Playlist,Smartwatch,Bottle,Hula hoop,Dancing,Leggings,Bikini,Dodgeball,Hiking,Padlock,Stopwatch,Tetherball,Deep breath,Swimming,Tennis,Cheering,Trophy
 German food|helga|Ja! This is how one eats.
-Bratwurst,Sauerkraut,Schnitzel,Strudel,Spaetzle,Rye bread,Pretzel,Red cabbage,Dumpling,Liverwurst
-Sausage,Potato salad,Mustard,Cabbage,Goulash,Ham,Hamburger
+Bratwurst,Sauerkraut,Schnitzel,Strudel,Spaetzle,Rye bread,Pretzel,Red cabbage,Dumpling,Liverwurst,Stollen,Marzipan,Knockwurst,Rouladen,Lebkuchen,Apple cake,Goulash
+Sausage,Potato salad,Mustard,Cabbage,Goulash,Ham,Hamburger,Salami
 On a snow day|helga|No school. Still, you will shovel.
-Snowman,Sled,Shovel,Cocoa,Snowball,Igloo,Snowplow,No school,Snow angel,Ice skates
-Snow,Mittens,Scarf,Parka,Boots,Beanie,Earmuffs,Snow pants,Ski mask,Sweater,Blanket,Sleet,Skis,Icicle,Fireplace,Wind,Movie,Hat,Gloves,Chili,Games,Jigsaw,Hockey,Cookies,Long johns,Chicken noodle,January,February,December,Snowshoes,Firewood,Carrots,Wool,Happy,Excited,Snow tires,Flannel,Quilt,Slippers,Socks,Hill
+Snowman,Sled,Shovel,Cocoa,Snowball,Igloo,Snowplow,No school,Snow angel,Ice skates,Snow fort,Sledding,Snowflake,Hot soup,Fireplace,Toboggan,Snow boots
+Snow,Mittens,Scarf,Parka,Boots,Beanie,Earmuffs,Snow pants,Ski mask,Sweater,Blanket,Sleet,Skis,Icicle,Fireplace,Wind,Movie,Hat,Gloves,Chili,Games,Jigsaw,Hockey,Cookies,Long johns,Chicken noodle,January,February,December,Snowshoes,Firewood,Carrots,Wool,Happy,Excited,Snow tires,Flannel,Quilt,Slippers,Socks,Hill,Blizzard,Sledge,Thermos,Chairlift
 Lengths of time|helga|Precisely on time. I approve.
-Second,Minute,Hour,Week,Month,Year,Decade,Century,Season,Fortnight
+Second,Minute,Hour,Week,Month,Year,Decade,Century,Season,Fortnight,Day,Weekend,Moment,Semester,Quarter,Millennium,Blink
 Period,Day,January,February,March,April,June,July,August,October,November,December,Quarter,Recess,Summer
 Months|helga|In order, please. They know their places.
-January,February,March,April,June,July,August,October,November,December
+January,February,March,April,June,July,August,October,November,December,May,September
 May
 Cold things|helga|Cold is good for you. Breathe in.
-Ice cube,Igloo,Popsicle,Freezer,Icicle,Glacier,Penguin,North Pole,Ice pack,Frost
-Snow,Hail,Sleet,Snowball,Snowman,Snow angel,Sundae,Lemonade,Milkshake,Avalanche,Sweet tea,Milk,January,February,December,Norway,Alaska,Snowplow,Snow day,Ice skates,Juice,Soda,Yogurt,Cooler,Root beer,Vanilla,Rocky road,Ski lift,Cream,Sled,Neapolitan,Mint chip,Skis,Pistachio,Cold cuts,Leftovers,Maine,Ginger ale,Summit,Peak,Butter pecan,Leftovers,Parfait,Canada,Lettuce
+Ice cube,Igloo,Popsicle,Freezer,Icicle,Glacier,Penguin,North Pole,Ice pack,Frost,Snowball,Snow cone,Ice rink,Slushie,Polar bear,Iceberg,Cold shower
+Snow,Hail,Sleet,Snowball,Snowman,Snow angel,Sundae,Lemonade,Milkshake,Avalanche,Sweet tea,Milk,January,February,December,Norway,Alaska,Snowplow,Snow day,Ice skates,Juice,Soda,Yogurt,Cooler,Root beer,Vanilla,Rocky road,Ski lift,Cream,Sled,Neapolitan,Mint chip,Skis,Pistachio,Cold cuts,Leftovers,Maine,Ginger ale,Summit,Peak,Butter pecan,Leftovers,Parfait,Canada,Lettuce,Blizzard,Ice cream,Gelato,Iced tea,Smoothie,Limeade,Cold wash,Snowflake,Walrus,Rocket pop
 Hot things|helga|Careful. I said careful.
-Lava,Campfire,Oven,Sun,Steam,Furnace,Sauna,Chili pepper,Boiling pot,Heat wave
-Coffee,Tea,Cocoa,Hot sauce,Iron,Fireplace,Grill,Toaster,Skillet,Radiator,Matches,July,August,Engine,Lightning,Glue gun,Charcoal,Dryer,Kettle,Teapot,Volcano,Chili,Candles,Hash browns,Fever,Soups,Microwave,Firewood,Sand,Oatmeal,Salsa,Pancake,Cookie sheet,Dunes,Light bulb,Waffle,Omelet,Gravy,Hot dog,Rocket,Sunburn,Griddle,Fireworks,Sparklers,Gumbo,Chowder,Bisque,Crockpot,Blanket,S’mores,Comet,Peppers,Egypt,Lantern
+Lava,Campfire,Oven,Sun,Steam,Furnace,Sauna,Chili pepper,Boiling pot,Heat wave,Volcano,Stove,Bonfire,Curling iron,Heating pad,Hot coals,Fireplace
+Coffee,Tea,Cocoa,Hot sauce,Iron,Fireplace,Grill,Toaster,Skillet,Radiator,Matches,July,August,Engine,Lightning,Glue gun,Charcoal,Dryer,Kettle,Teapot,Volcano,Chili,Candles,Hash browns,Fever,Soups,Microwave,Firewood,Sand,Oatmeal,Salsa,Pancake,Cookie sheet,Dunes,Light bulb,Waffle,Omelet,Gravy,Hot dog,Rocket,Sunburn,Griddle,Fireworks,Sparklers,Gumbo,Chowder,Bisque,Crockpot,Blanket,S’mores,Comet,Peppers,Egypt,Lantern,Exhaust,Tailpipe,Sunshine,Espresso,Jalapeño,Slow cooker,Cayenne,Hot tub,Hot soup,Oil lamp,Chimney
 Yard work|helga|Straight lines. Very acceptable.
-Rake,Mower,Hedge,Weeds,Leaves,Hose,Clippers,Sprinkler,Leaf blower,Mulch
-Shovel,Gloves,Bucket,Ladder,Broom,Hoe,Watering can,Tractor,Saw,Trowel,Compost,Pitchfork,Flower bed,Seeds,Soil,Lawn chair,Fence,Trash bag,Water plants,Snowplow,Blister,Acorn,Bee sting,Sunscreen,Hat,Lemonade,Snow,Sweat,Bug spray,Bags,Gutter
+Rake,Mower,Hedge,Weeds,Leaves,Hose,Clippers,Sprinkler,Leaf blower,Mulch,Shovel,Grass seed,Edger,Hoe,Pruning,Fertilizer,Dandelions
+Shovel,Gloves,Bucket,Ladder,Broom,Hoe,Watering can,Tractor,Saw,Trowel,Compost,Pitchfork,Flower bed,Seeds,Soil,Lawn chair,Fence,Trash bag,Water plants,Snowplow,Blister,Acorn,Bee sting,Sunscreen,Hat,Lemonade,Snow,Sweat,Bug spray,Bags,Gutter,Recycling,Work gloves,Garden hose,Topsoil,Mow lawn,Mosquito
 In the garage|popsie|I knew right where that was. I always do.
-Workbench,Bike pump,Oil can,Jumper cables,Old paint,Snow tires,Toolbox,Gas can,Sawhorse,Garage door
-Ladder,Hammer,Wrench,Pliers,Saw,Level,Drill,File,Chisel,Crowbar,Clamp,Rake,Mower,Bicycle,Tires,Shovel,Bucket,Broom,Truck,Hose,Leaf blower,Sled,Freezer,Tackle box,Skateboard,Clubs,Scooter,Tricycle,Engine,Wagon,Battery,Clippers,Flashlight,Paint,Duct tape,Nails,Screws,Cooler,Folding table,Lawn chair,Trash bag,Sprinkler,Roller skates,Spider,Watering can,Skis,Sandpaper,Lumber,Plywood,Reel,Waders,Washer,Dryer,Unicycle,Charcoal,Grill,Snowplow,Hubcap,Tent,Stroller,Racecar,Windshield,Radiator,Bumper,Ice skates,Light bulb,Sleeping bag,Sidecar,Furnace,Basketball,Boots,Beach chair,Saddle,Mechanic,Tape measure,Trowel,Pitchfork,Motorcycle,Hoop,Backboard,Bug spray,Dustpan,Mouse
+Workbench,Bike pump,Oil can,Jumper cables,Old paint,Snow tires,Toolbox,Gas can,Sawhorse,Garage door,Ladder,Bicycle,Motor oil,Recycling,Work gloves,Car jack,Old boxes
+Ladder,Hammer,Wrench,Pliers,Saw,Level,Drill,File,Chisel,Crowbar,Clamp,Rake,Mower,Bicycle,Tires,Shovel,Bucket,Broom,Truck,Hose,Leaf blower,Sled,Freezer,Tackle box,Skateboard,Clubs,Scooter,Tricycle,Engine,Wagon,Battery,Clippers,Flashlight,Paint,Duct tape,Nails,Screws,Cooler,Folding table,Lawn chair,Trash bag,Sprinkler,Roller skates,Spider,Watering can,Skis,Sandpaper,Lumber,Plywood,Reel,Waders,Washer,Dryer,Unicycle,Charcoal,Grill,Snowplow,Hubcap,Tent,Stroller,Racecar,Windshield,Radiator,Bumper,Ice skates,Light bulb,Sleeping bag,Sidecar,Furnace,Basketball,Boots,Beach chair,Saddle,Mechanic,Tape measure,Trowel,Pitchfork,Motorcycle,Hoop,Backboard,Bug spray,Dustpan,Mouse,Golf bag,Hacksaw,Mallet,Sledge,Wheel,Spool,Squeegee,Rubber glove,Scrub brush,Cot,Paintbrush,Flat tire,Camper,Golf cart,Muffler,Spare tire,Edger,Hoe,Fertilizer,Padlock,Varnish,Paint can,Spider web,Tow truck,Trash can,Garden hose
 At the hardware store|popsie|Right size on the first try. Told you.
-Nails,Screws,Paint,Lumber,Sandpaper,Hinge,Plywood,Doorknob,Duct tape,Light bulb
-Hammer,Wrench,Pliers,Saw,Level,Drill,File,Chisel,Crowbar,Clamp,Ladder,Hose,Rake,Shovel,Bucket,Broom,Mop,Chain,Tape,Hook,Flashlight,Grill,Glue gun,Gloves,Battery,Mower,Charcoal,Keys,Sprinkler,Smoke alarm,Clippers,Tape measure,Toolbox,Trowel,Seeds,Leaf blower,Cashier,Aisle,Drywall,Bricks,Shingles,Ceiling fan,Concrete,Mailbox,Fence,Mulch,Counter,Trash bag,Washer,Bolt,Workbench,Oil can,Jumper cables,Gas can,Sawhorse,Lantern,Extension cord,Receipts,Hard hat,Barcode,Price tag,Shopping cart,Ruler,Beams,Watering can,Pitchfork,Yard sign,Dustpan,Firewood,Hoe
+Nails,Screws,Paint,Lumber,Sandpaper,Hinge,Plywood,Doorknob,Duct tape,Light bulb,Hammer,Caulk,Padlock,Pipe,Key ring,Varnish,Paint can
+Hammer,Wrench,Pliers,Saw,Level,Drill,File,Chisel,Crowbar,Clamp,Ladder,Hose,Rake,Shovel,Bucket,Broom,Mop,Chain,Tape,Hook,Flashlight,Grill,Glue gun,Gloves,Battery,Mower,Charcoal,Keys,Sprinkler,Smoke alarm,Clippers,Tape measure,Toolbox,Trowel,Seeds,Leaf blower,Cashier,Aisle,Drywall,Bricks,Shingles,Ceiling fan,Concrete,Mailbox,Fence,Mulch,Counter,Trash bag,Washer,Bolt,Workbench,Oil can,Jumper cables,Gas can,Sawhorse,Lantern,Extension cord,Receipts,Hard hat,Barcode,Price tag,Shopping cart,Ruler,Beams,Watering can,Pitchfork,Yard sign,Dustpan,Firewood,Hoe,Hacksaw,Mallet,Sledge,Paintbrush,Tiles,Grass seed,Edger,Fertilizer,Motor oil,Work gloves,Cement,Garden hose,Bird feeder,Topsoil
 Kinds of fish|popsie|That’s the one I’d have reeled in.
-Trout,Bass,Salmon,Tuna,Perch,Walleye,Cod,Pike,Minnow,Flounder
-Catfish,Shark,Seahorse,Goldfish,Anchovies
+Trout,Bass,Salmon,Tuna,Perch,Walleye,Cod,Pike,Minnow,Flounder,Catfish,Halibut,Snapper,Crappie,Bluegill,Herring,Sturgeon,Mackerel
+Catfish,Shark,Seahorse,Goldfish,Anchovies,Stingray
 Birds|popsie|Heard them coming. I’m rarely wrong about birds.
-Robin,Cardinal,Eagle,Owl,Sparrow,Crow,Woodpecker,Pigeon,Finch,Blue jay
-Falcon,Rooster,Turkey,Chicken,Duck,Goose,Penguin,Parrot,Canary,Roadrunner,Flamingo,Ostrich,Peacock,Bald eagle,Phoenix,Pelican
+Robin,Cardinal,Eagle,Owl,Sparrow,Crow,Woodpecker,Pigeon,Finch,Blue jay,Falcon,Swan,Seagull,Wren,Stork,Dove,Pelican
+Falcon,Rooster,Turkey,Chicken,Duck,Goose,Penguin,Parrot,Canary,Roadrunner,Flamingo,Ostrich,Peacock,Bald eagle,Phoenix,Pelican,Seagull,Vulture,Crane,Parakeet
 In the woods|popsie|Watch your step. I’d have taken the other path.
-Squirrel,Moss,Acorn,Ferns,Bear,Chipmunk,Raccoon,Deer,Log cabin,Hollow tree
-Trail,Cabin,Oak,Maple,Pine,Birch,Cedar,Willow,Tent,Campfire,Leaves,Firewood,Creek,Stream,Woodpecker,Owl,Mushrooms,Boulder,Rabbit,Pond,Coyote,Moose,Elk,Waterfall,Robin,Cardinal,Crow,Sparrow,Blue jay,Finch,Turkey,Tree stand,Camouflage,Fresh air,Compass,Bug spray,Beaver,Hound,Lantern,Backpack,Lake,River,Duck call,Quiet,Worm,Turtle,Snake,Bee sting,Swamp,Weeds,Fog,Long walks,Flashlight,Eagle,Antlers,Cave,Lizard,Snow,Violet,Orange vest,Decoy,Tracks,Saw
+Squirrel,Moss,Acorn,Ferns,Bear,Chipmunk,Raccoon,Deer,Log cabin,Hollow tree,Fox,Skunk,Porcupine,Toadstool,Spider web,Pinecone,Bird nest,Path
+Trail,Cabin,Oak,Maple,Pine,Birch,Cedar,Willow,Tent,Campfire,Leaves,Firewood,Creek,Stream,Woodpecker,Owl,Mushrooms,Boulder,Rabbit,Pond,Coyote,Moose,Elk,Waterfall,Robin,Cardinal,Crow,Sparrow,Blue jay,Finch,Turkey,Tree stand,Camouflage,Fresh air,Compass,Bug spray,Beaver,Hound,Lantern,Backpack,Lake,River,Duck call,Quiet,Worm,Turtle,Snake,Bee sting,Swamp,Weeds,Fog,Long walks,Flashlight,Eagle,Antlers,Cave,Lizard,Snow,Violet,Orange vest,Decoy,Tracks,Saw,Walnut,Spruce,Redwood,Hiking,Mosquito,Park ranger,Marsh,Wren,Ladybug,Dragonfly,Nature walk,Deer tracks
 Old-time gadgets|popsie|They don’t make them like that. I said so at the time.
-Typewriter,Telegram,Phone book,Cassette,Abacus,Pay phone,Slide rule,Film camera,Rotary phone,Record player
-Jukebox,Pager,Lantern,Card catalog,Pocket watch,Radio,Television,Compass,Kettle,Iron
+Typewriter,Telegram,Phone book,Cassette,Abacus,Pay phone,Slide rule,Film camera,Rotary phone,Record player,Jukebox,Telegraph,Phonograph,Ink well,Butter churn,Gramophone,Floppy disk,Oil lamp
+Jukebox,Pager,Lantern,Card catalog,Pocket watch,Radio,Television,Compass,Kettle,Iron,Turntable
 Building a house|popsie|Level, square and plumb. Just like I figured.
-Bricks,Roof,Blueprint,Concrete,Shingles,Drywall,Beams,Insulation,Foundation,Hard hat
-Hammer,Wrench,Pliers,Saw,Level,Drill,Chisel,Crowbar,Clamp,Nails,Screws,Lumber,Plywood,Hinge,Paint,Doorknob,Ladder,Carpenter,Plumber,Tape measure,Sandpaper,Sawhorse,Window,Tape,Light bulb,Workbench,Toolbox,File,Chimney,Truck,Ruler,Triangle,Square,Angle,Garage door,Fireplace,Furnace,Duct tape,Gloves,Permit,Fence,Concrete
+Bricks,Roof,Blueprint,Concrete,Shingles,Drywall,Beams,Insulation,Foundation,Hard hat,Nails,Crane,Tiles,Chimney,Plaster,Wiring,Cement,Framing
+Hammer,Wrench,Pliers,Saw,Level,Drill,Chisel,Crowbar,Clamp,Nails,Screws,Lumber,Plywood,Hinge,Paint,Doorknob,Ladder,Carpenter,Plumber,Tape measure,Sandpaper,Sawhorse,Window,Tape,Light bulb,Workbench,Toolbox,File,Chimney,Truck,Ruler,Triangle,Square,Angle,Garage door,Fireplace,Furnace,Duct tape,Gloves,Permit,Fence,Concrete,Hacksaw,Mallet,Sledge,Tiles,Dump truck,Work gloves,Caulk,Pipe,Paint can
 Things with teeth|popsie|I’d have counted those before reaching in.
-Comb,Zipper,Gears,Crocodile,Dentures,Beaver,Vampire,Wolf,Dinosaur,Piranha
-Saw,Rake,Shark,Bear,Coyote,Dog,Cat,Hound,Monkey,Tiger,Gorilla,Hippo,Panda,Pony,Donkey,Camel,Whale,Dolphin,Zebra,Giraffe,Rhino,Kangaroo,Clippers,Raccoon,Squirrel,Rabbit,Hamster,Mouse,Cow,Goat,Pig,Sheep,Deer,Moose,Elk,Reindeer,Key,Keys,Cheetah,Lizard,Horses,Llama,Chipmunk,Ferret,Guinea pig,Hairbrush,Smile,Greyhound,Jack-o-lantern,Fork,Clown,Goliath,Snake,Grandma,Dentist,Cowboy,Stamps,Pitchfork
+Comb,Zipper,Gears,Crocodile,Dentures,Beaver,Vampire,Wolf,Dinosaur,Piranha,Alligator,Saw,Rake,Shark,Lion,Werewolf,Walrus
+Saw,Rake,Shark,Bear,Coyote,Dog,Cat,Hound,Monkey,Tiger,Gorilla,Hippo,Panda,Pony,Donkey,Camel,Whale,Dolphin,Zebra,Giraffe,Rhino,Kangaroo,Clippers,Raccoon,Squirrel,Rabbit,Hamster,Mouse,Cow,Goat,Pig,Sheep,Deer,Moose,Elk,Reindeer,Key,Keys,Cheetah,Lizard,Horses,Llama,Chipmunk,Ferret,Guinea pig,Hairbrush,Smile,Greyhound,Jack-o-lantern,Fork,Clown,Goliath,Snake,Grandma,Dentist,Cowboy,Stamps,Pitchfork,Hacksaw,Mule,Bull,Grandpa,Polar bear,Fox,Gerbil,Puppy,Kitten,Hyena,Orangutan,Sea lion
 Full of holes|jules|It’s full of holes, like my stories. Where was I?
-Swiss cheese,Net,Colander,Flute,Strainer,Fishnet,Pegboard,Honeycomb,Old socks,Shower head
-Sponge,Bagel,Donut,Button,Grater,Lace,Cheese,Ring,Needle,Salt shaker,Watering can,Sprinkler,Macaroni,Beads,Tires,Odd sock,Green,Golf green,Rigatoni,Penne,Ziti,Harmonica,Clarinet,Hoop,Pretzel,Spatula,Doily,Cereal,Tennis racket,Recorder,Flute,Waffle,Bingo,Dominoes,Pothole,Cribbage,Fence,Sneakers,Crib,Pinwheel,Shoelaces,Screen,Hammock,Drums,Dice,Binder,Notebook,Saxophone,Belt buckle,Biscuit,Teapot,Stencil,Clogs,Ski mask
+Swiss cheese,Net,Colander,Flute,Strainer,Fishnet,Pegboard,Honeycomb,Old socks,Shower head,Sponge,Bagel,Button,Screen door,Crochet,Window screen,Mesh,Lattice,Sieve
+Sponge,Bagel,Donut,Button,Grater,Lace,Cheese,Ring,Needle,Salt shaker,Watering can,Sprinkler,Macaroni,Beads,Tires,Odd sock,Green,Golf green,Rigatoni,Penne,Ziti,Harmonica,Clarinet,Hoop,Pretzel,Spatula,Doily,Cereal,Tennis racket,Recorder,Flute,Waffle,Bingo,Dominoes,Pothole,Cribbage,Fence,Sneakers,Crib,Pinwheel,Shoelaces,Screen,Hammock,Drums,Dice,Binder,Notebook,Saxophone,Belt buckle,Biscuit,Teapot,Stencil,Clogs,Ski mask,Sifter,Wiffle ball
 Shapes|jules|A circle! Which ends where it started. Like this sentence.
-Circle,Square,Triangle,Oval,Diamond,Cube,Cone,Hexagon,Crescent,Rectangle
-Star,Hearts,Cross,Pyramids,Ring,Globe,Angle,Comet
+Circle,Square,Triangle,Oval,Diamond,Cube,Cone,Hexagon,Crescent,Rectangle,Star,Octagon,Pentagon,Sphere,Ellipse,Cylinder,Trapezoid
+Star,Hearts,Cross,Pyramids,Ring,Globe,Angle,Comet,Wheel
 Things that come in pairs|jules|Two by two. Two by two. Did I say that twice?
-Socks,Twins,Dice,Skis,Glasses,Cufflinks,Chopsticks,Shoelaces,Maracas,Roller skates
-Earrings,Mittens,Scissors,Gloves,Boots,Sneakers,Sandals,Slippers,Loafers,High heels,Clogs,Flip-flops,Cleats,Moccasins,Tweezers,Pliers,Tongs,Lungs,Kidneys,Stirrups,Handlebars,Headlight,Wipers,Ice skates,Spurs,Chaps,Crutches,Cymbals,Headphones,Curtains,Clippers,Earmuffs,Oven mitts,Dumbbells,Eyes,Elbow,Knee,Shoulder,Ankle,Wrist,Thumb,Heel,Pajamas,Long johns,Snow pants,Ballet shoes,Binoculars,Mirrors,Snowshoes,Waders,Antlers,Doubles,Bride,Groom,Stilts,Salt,Pepper,Jumper cables,Reins,Deuces,Denim,Stocking,Saddlebag,Parents
+Socks,Twins,Dice,Skis,Glasses,Cufflinks,Chopsticks,Shoelaces,Maracas,Roller skates,Earrings,Mittens,Bookends,Eyebrows,Lungs,Knee socks,Drumsticks,Bunny ears
+Earrings,Mittens,Scissors,Gloves,Boots,Sneakers,Sandals,Slippers,Loafers,High heels,Clogs,Flip-flops,Cleats,Moccasins,Tweezers,Pliers,Tongs,Lungs,Kidneys,Stirrups,Handlebars,Headlight,Wipers,Ice skates,Spurs,Chaps,Crutches,Cymbals,Headphones,Curtains,Clippers,Earmuffs,Oven mitts,Dumbbells,Eyes,Elbow,Knee,Shoulder,Ankle,Wrist,Thumb,Heel,Pajamas,Long johns,Snow pants,Ballet shoes,Binoculars,Mirrors,Snowshoes,Waders,Antlers,Doubles,Bride,Groom,Stilts,Salt,Pepper,Jumper cables,Reins,Deuces,Denim,Stocking,Saddlebag,Parents,Leggings,Wool socks,Sunglasses,Rubber glove,Googly eyes,Galoshes,Golf shoes,Tap shoes,Snow boots,Work gloves,Ears
 Colors|jules|Purple! Or was it yellow? No, purple. And yellow.
-Purple,Yellow,Crimson,Teal,Maroon,Beige,Lavender,Navy,Magenta,Turquoise
-Green,Orange,Violet,Peach,Plum,Gold,Silver,Cream,Olives,Rose,Key lime,Cherry,Mustard,Salmon,Coral,Charcoal,Chocolate,Cranberry,Ruby,Emerald,Sapphire,Jade,Amethyst,Lemon,Denim,Cardinal,Pumpkin,Strawberry,Caramel,Cinnamon,Mango,Topaz,Blueberry,Vanilla
+Purple,Yellow,Crimson,Teal,Maroon,Beige,Lavender,Navy,Magenta,Turquoise,Scarlet,Indigo,Burgundy,Orange,Ivory,Khaki,Green
+Green,Orange,Violet,Peach,Plum,Gold,Silver,Cream,Olives,Rose,Key lime,Cherry,Mustard,Salmon,Coral,Charcoal,Chocolate,Cranberry,Ruby,Emerald,Sapphire,Jade,Amethyst,Lemon,Denim,Cardinal,Pumpkin,Strawberry,Caramel,Cinnamon,Mango,Topaz,Blueberry,Vanilla,Avocado,Eggplant,Poppy,Lilac,Apricot,Sage,Amber,Aquamarine
 Gemstones|jules|Shiny! Which reminds me of something shiny.
-Ruby,Emerald,Sapphire,Pearl,Opal,Topaz,Amethyst,Garnet,Jade,Diamond
+Ruby,Emerald,Sapphire,Pearl,Opal,Topaz,Amethyst,Garnet,Jade,Diamond,Turquoise,Onyx,Amber,Quartz,Moonstone,Aquamarine,Peridot
 Turquoise,Coral,Gold,Silver
 With strings attached|jules|One thread leads to another, and here we are, tangled.
-Violin,Kite,Puppet,Harp,Banjo,Cello,Ukulele,Tea bag,Guitar,Tennis racket
+Violin,Kite,Puppet,Harp,Banjo,Cello,Ukulele,Tea bag,Guitar,Tennis racket,Yo-yo,Fiddle,Mandolin,Marionette,Lute,Hoodie,Sitar
 Balloons,Yo-yo,Apron,Piano,Mop,Ceiling fan,Beads,Necklace,Bass,Hoop,Net,Light bulb,Ornament,Bow,Price tag,Party hats,Mobile,Curtains,Hospital gown,Piñata,Bib,Parka,Shoelaces,Backpack,Top
 Ways to say goodbye|jules|Goodbye! One more thing. Goodbye! Oh, and another thing...
-See ya,So long,Farewell,Ciao,Bye-bye,Adios,Cheerio,Take care,Toodle-oo,Good night
-Aloha,Good day,Waving,Hug,Kiss,Later,Handshake
+See ya,So long,Farewell,Ciao,Bye-bye,Adios,Cheerio,Take care,Toodle-oo,Good night,Catch ya,Bon voyage,Godspeed,Au revoir,Later,Ta-ta,Peace out
+Aloha,Good day,Waving,Hug,Kiss,Later,Handshake,Good evening
 Stuck in traffic|steve|I do not have time for this. Move!
-Taxi,Merge,Exit,Pothole,Rush hour,Red light,Stop sign,Crosswalk,Brake light,Fender bender
-Bus,Horn,Detour,Truck,Toll booth,Bumper,Headlight,Ambulance,Billboard,Bridge,Scooter,Bicycle,Police car,Fire truck,Radio,Tunnel,Seat belt,Mirrors,Wipers,Windshield,Engine,License plate,Mail truck,Long line,Playlist,Patience,Racecar,Snowplow,Tires,Hubcap,Trunk,Brakes,Car horn,Motorcycle,Coffee,Speed trap,Commute,Gas station,Parade,Radiator,Phone call,Shopping cart
+Taxi,Merge,Exit,Pothole,Rush hour,Red light,Stop sign,Crosswalk,Brake light,Fender bender,Detour,Bus,Tow truck,Bumper,Road work,Tailgate,Traffic cop,Carpool,Slow lane
+Bus,Horn,Detour,Truck,Toll booth,Bumper,Headlight,Ambulance,Billboard,Bridge,Scooter,Bicycle,Police car,Fire truck,Radio,Tunnel,Seat belt,Mirrors,Wipers,Windshield,Engine,License plate,Mail truck,Long line,Playlist,Patience,Racecar,Snowplow,Tires,Hubcap,Trunk,Brakes,Car horn,Motorcycle,Coffee,Speed trap,Commute,Gas station,Parade,Radiator,Phone call,Shopping cart,Parking lot,Flat tire,Dump truck,Camper,School bus,Backup truck,Jam
 At the train station|steve|All aboard! That means now.
-Platform,Conductor,Tracks,Whistle,Caboose,Timetable,Locomotive,Dining car,Next stop,All aboard
-Ticket,Luggage,Engine,Bench,Gate,Tunnel,Steam,Coffee,Taxi,Magazine,Clock,Waiting room,Long line,Passport,Map,Rush hour,Pay phone,Exit,Visitors,Security,Newsstand,Snacks,Bus,Front page,Express,Wheelchair,Pigeon,Escalator,Farewell,Backpack,Bell,Layover,Horn,Crossword,Waving,Novel,Tunnel
+Platform,Conductor,Tracks,Whistle,Caboose,Timetable,Locomotive,Dining car,Next stop,All aboard,Ticket,Arrivals,Bench,Sleeper car,Porter,Railroad,Boxcar
+Ticket,Luggage,Engine,Bench,Gate,Tunnel,Steam,Coffee,Taxi,Magazine,Clock,Waiting room,Long line,Passport,Map,Rush hour,Pay phone,Exit,Visitors,Security,Newsstand,Snacks,Bus,Front page,Express,Wheelchair,Pigeon,Escalator,Farewell,Backpack,Bell,Layover,Horn,Crossword,Waving,Novel,Tunnel,Brakes,Bullet train,Terminal,Suitcase,Departures,Gift shop
 Jobs|steve|Everybody’s working. Good. Faster.
-Plumber,Teacher,Farmer,Chef,Lawyer,Dentist,Carpenter,Mechanic,Florist,Accountant
-Nurse,Barber,Pilot,Waitress,Sheriff,Librarian,Jockey,Dealer,Conductor,Captain,Author,Director,Cowboy,Judges,Referee,Preacher,Umpire,Trainer,Clown,Cashier,Shepherds,Lifeguard,Surgeon,Editor,Reporter,Governor,Croupier,Acrobat,Juggler,Ringmaster,Caddy,Security,Pitcher,Shortstop,Mother,Puppeteer
+Plumber,Teacher,Farmer,Chef,Lawyer,Dentist,Carpenter,Mechanic,Florist,Accountant,Nurse,Pilot,Baker,Teller,Janitor,Reporter,Welder,Butcher
+Nurse,Barber,Pilot,Waitress,Sheriff,Librarian,Jockey,Dealer,Conductor,Captain,Author,Director,Cowboy,Judges,Referee,Preacher,Umpire,Trainer,Clown,Cashier,Shepherds,Lifeguard,Surgeon,Editor,Reporter,Governor,Croupier,Acrobat,Juggler,Ringmaster,Caddy,Security,Pitcher,Shortstop,Mother,Puppeteer,Deputy,Park ranger,Usher,Steward,Traffic cop,Porter,Bagger,Dog walker,Clerk,Lion tamer,Ballerina,Line cook,Dishwasher,Catcher
 At the checkout|steve|Ten items or fewer. I counted. Go!
-Cashier,Scanner,Barcode,Conveyor,Paper bag,Price tag,Long line,Credit card,Rewards card,Gift card
-Receipts,Coupons,Coin,Wallet,Magazine,Chewing gum,Shopping cart,Counter,Dollar,Penny,Nickel,Dime,Quarter,Change,Check,Groceries,Basket,Candy,Cash drawer,Aisle,Bubble gum,Patience,Library,Screen,Scale,Self-serve,Password,Snacks
+Cashier,Scanner,Barcode,Conveyor,Paper bag,Price tag,Long line,Credit card,Rewards card,Gift card,Receipts,Shopping cart,Bagger,Cash,Express lane,Divider,Debit card
+Receipts,Coupons,Coin,Wallet,Magazine,Chewing gum,Shopping cart,Counter,Dollar,Penny,Nickel,Dime,Quarter,Change,Check,Groceries,Basket,Candy,Cash drawer,Aisle,Bubble gum,Patience,Library,Screen,Scale,Self-serve,Password,Snacks,Checkbook,Pen,Clerk,Butcher
 On a computer|steve|Loading... loading... finally!
-Keyboard,Mouse,Screen,Password,Email,Software,Website,Cursor,Download,Laptop
-File,Printer,Games,Menu,Chips,Solitaire,Scanner,Calculator,Window,Dash,Slash,Icon,Backup,Battery,Colon,Cookies,Microphone,Desk,Music,Crossword,Barcode,Mail,Chess,Sticky note,Dictionary,Map
+Keyboard,Mouse,Screen,Password,Email,Software,Website,Cursor,Download,Laptop,Printer,Desktop,Browser,Icon,Webcam,Charger,Trash can,Shift key
+File,Printer,Games,Menu,Chips,Solitaire,Scanner,Calculator,Window,Dash,Slash,Icon,Backup,Battery,Colon,Cookies,Microphone,Desk,Music,Crossword,Barcode,Mail,Chess,Sticky note,Dictionary,Map,Folder,Terminal,Asterisk,Ampersand,Brackets,Floppy disk
 Ways to hurry|steve|Now you’re speaking my language.
-Sprint,Dash,Gallop,Scurry,Race,Rush,Zoom,Bolt,Hustle,Jog
-Jogging,Express,Scooter,Taxi,Speedboat,Jet,Rocket
+Sprint,Dash,Gallop,Scurry,Race,Rush,Zoom,Bolt,Hustle,Jog,Scamper,Dart,Speed,Scoot,Hightail,Fly,Skedaddle
+Jogging,Express,Scooter,Taxi,Speedboat,Jet,Rocket,Tide,Sledding
 Things that beep|steve|Was that for me? It’s always for me.
-Microwave,Pager,Robot,Smoke alarm,Alarm clock,Car horn,Smartwatch,Metal detector,Heart monitor,Coffee maker
-Dryer,Scanner,Timer,Phone,Horn,Printer,Oven,Taxi,Bus,Washer,Truck,Keyboard,Laptop,Roadrunner,Cash drawer,Email,Freezer,Ambulance,Treadmill,Buzzer,Gate,Crosswalk,Calculator,Seat belt,Mail truck,Scale,Elevator
+Microwave,Pager,Robot,Smoke alarm,Alarm clock,Car horn,Smartwatch,Metal detector,Heart monitor,Coffee maker,Timer,Phone,Elevator,Key fob,Backup truck,Dishwasher,Stopwatch,Thermostat
+Dryer,Scanner,Timer,Phone,Horn,Printer,Oven,Taxi,Bus,Washer,Truck,Keyboard,Laptop,Roadrunner,Cash drawer,Email,Freezer,Ambulance,Treadmill,Buzzer,Gate,Crosswalk,Calculator,Seat belt,Mail truck,Scale,Elevator,Copier,Intercom,Noisemaker,Chess clock
 At teatime|mimi|Four o’clock sharp, and not a crumb out of place.
-Teacup,Saucer,Scone,Doily,Kettle,Crumpet,Tea bag,Cucumber,Sugar cube,Lace cloth
-Tea,Teapot,Lemon,Milk,Cream,Jelly,Biscuit,Napkin,Spoon,Butter,Cake,Cookies,Tablecloth,Sugar,Honey,Muffin,Cheerio,Ginger,Peppermint,Bouquet,Visitors,Big hats,Lace,Plate,Strawberry,Timer,Saucer,Cupcake,Steam
+Teacup,Saucer,Scone,Doily,Kettle,Crumpet,Tea bag,Cucumber,Sugar cube,Lace cloth,Teapot,Lemon slice,Shortbread,Clotted cream,Biscuit,Earl Grey,Tea cozy,Jam
+Tea,Teapot,Lemon,Milk,Cream,Jelly,Biscuit,Napkin,Spoon,Butter,Cake,Cookies,Tablecloth,Sugar,Honey,Muffin,Cheerio,Ginger,Peppermint,Bouquet,Visitors,Big hats,Lace,Plate,Strawberry,Timer,Saucer,Cupcake,Steam,Pocket watch,Macaroon,Cream puff
 At a wedding|mimi|Oh, how lovely! I brought my good handkerchief.
-Bride,Groom,Bouquet,Veil,Vows,Tuxedo,Best man,Flower girl,First dance,Honeymoon
-Ring,Cake,Kiss,Church,Music,Aisle,Confetti,Altar,Organ,Preacher,Rose,Tissues,Bow tie,Cufflinks,Candles,Hug,Buffet,Diamond,Lace,Satin,High heels,Carnation,Lily,Orchid,Presents,Mother,Father,Visitors,Punch bowl,Tablecloth,Pearl,Silk,Necklace,Hearts,Ribbon,June,Happy,Nervous,Grandma,Tiara,Steeple,Pew,Choir,Violin,Harp,Cello,Goblet,Centerpiece,Banquet,Photographer,Solo
+Bride,Groom,Bouquet,Veil,Vows,Tuxedo,Best man,Flower girl,First dance,Honeymoon,Ring,Aisle,Ring bearer,Wedding cake,Champagne,Garter,Bridesmaid,Gown
+Ring,Cake,Kiss,Church,Music,Aisle,Confetti,Altar,Organ,Preacher,Rose,Tissues,Bow tie,Cufflinks,Candles,Hug,Buffet,Diamond,Lace,Satin,High heels,Carnation,Lily,Orchid,Presents,Mother,Father,Visitors,Punch bowl,Tablecloth,Pearl,Silk,Necklace,Hearts,Ribbon,June,Happy,Nervous,Grandma,Tiara,Steeple,Pew,Choir,Violin,Harp,Cello,Goblet,Centerpiece,Banquet,Photographer,Solo,Roast beef,Dancing,Wedding cake,Usher,Duet,Vase,Grandpa,Husband,Wife,In-laws,Dove,Wine glass,Arbor,Chiffon,RSVP,Icing
 Setting the table|mimi|Forks on the left, dear. Just so.
-Fork,Plate,Napkin,Spoon,Tablecloth,Placemat,Goblet,Butter knife,Gravy boat,Salt shaker
-Candles,Glasses,Pepper,Salt,Teacup,Saucer,Chopsticks,Doily,Bouquet,Butter,Centerpiece,Pitcher,Dishes,Bowl,Rose,Ketchup,Dinner rolls,Platter,Ladle,Linen,Napkin ring,Lace cloth,Tongs,Flower
+Fork,Plate,Napkin,Spoon,Tablecloth,Placemat,Goblet,Butter knife,Gravy boat,Salt shaker,Teacup,Pitcher,Soup bowl,Candles,Steak knife,Water glass,Napkin ring,Wine glass
+Candles,Glasses,Pepper,Salt,Teacup,Saucer,Chopsticks,Doily,Bouquet,Butter,Centerpiece,Pitcher,Dishes,Bowl,Rose,Ketchup,Dinner rolls,Platter,Ladle,Linen,Napkin ring,Lace cloth,Tongs,Flower,Serving fork,Vase,Coasters,High chair
 At Christmas|mimi|I’ve had my cards addressed since August.
-Wreath,Stocking,Mistletoe,Ornament,Reindeer,Tinsel,Eggnog,Carols,Sleigh,Fruitcake
-Candy cane,Star,Angel,Snowman,Cocoa,Fireplace,Ribbon,Manger,Shepherds,Wise men,Mary,Joseph,Stable,Snow,Candles,Pine,December,North Pole,Ham,Peppermint,Cookies,Choir,Presents,Myrrh,Bethlehem,Cinnamon,Snow angel,Nutmeg,Giving,Bow,Sled,Eggnog,Cedar,Mittens,Igloo,Cloves,Ginger,Candle,Package,Sleigh,Feast,Chimney,Grandma,Visitors,Parade,Cranberry,Turkey,Pajamas
+Wreath,Stocking,Mistletoe,Ornament,Reindeer,Tinsel,Eggnog,Carols,Sleigh,Fruitcake,Candy cane,Nutcracker,Holly,Gift wrap,Santa,Poinsettia,Elves,Jingle bell
+Candy cane,Star,Angel,Snowman,Cocoa,Fireplace,Ribbon,Manger,Shepherds,Wise men,Mary,Joseph,Stable,Snow,Candles,Pine,December,North Pole,Ham,Peppermint,Cookies,Choir,Presents,Myrrh,Bethlehem,Cinnamon,Snow angel,Nutmeg,Giving,Bow,Sled,Eggnog,Cedar,Mittens,Igloo,Cloves,Ginger,Candle,Package,Sleigh,Feast,Chimney,Grandma,Visitors,Parade,Cranberry,Turkey,Pajamas,Mincemeat,Spruce,Silver star,Mantel,Grandpa,In-laws,Stollen,Lebkuchen,Snowflake,Pinecone,Shortbread,Joyful
 In a garden|mimi|Everything in bloom! I’ll fetch my good gloves.
-Butterfly,Trellis,Birdbath,Seeds,Gnome,Trowel,Soil,Bumblebee,Flower bed,Watering can
-Rose,Daisy,Tulip,Lily,Sunflower,Violet,Daffodil,Orchid,Carnation,Marigold,Lavender,Tomato,Lettuce,Onion,Pumpkin,Okra,Squash,Beans,Carrots,Cabbage,Broccoli,Hose,Rake,Shovel,Weeds,Compost,Sprinkler,Hedge,Bench,Worm,Gloves,Fence,Leaves,Robin,Rabbit,Scarecrow,Mulch,Cucumber,Strawberry,Basil,Peppers,Garlic,Spinach,Corn,Statue,Gazebo,Fountain,Hoe,Ferns,Finch,Sparrow,Clippers,Cardinal,Thyme,Oregano,Birdhouse,Moss,Collards,Pinwheel,Blue jay,Lizard,Celery,Rhubarb,Squirrel,Pond,Bucket,Hat,Sun,Chili pepper,Water plants,Palm,Bee sting
+Butterfly,Trellis,Birdbath,Seeds,Gnome,Trowel,Soil,Bumblebee,Flower bed,Watering can,Worm,Ladybug,Garden hose,Rosebush,Dragonfly,Arbor,Bird feeder,Topsoil
+Rose,Daisy,Tulip,Lily,Sunflower,Violet,Daffodil,Orchid,Carnation,Marigold,Lavender,Tomato,Lettuce,Onion,Pumpkin,Okra,Squash,Beans,Carrots,Cabbage,Broccoli,Hose,Rake,Shovel,Weeds,Compost,Sprinkler,Hedge,Bench,Worm,Gloves,Fence,Leaves,Robin,Rabbit,Scarecrow,Mulch,Cucumber,Strawberry,Basil,Peppers,Garlic,Spinach,Corn,Statue,Gazebo,Fountain,Hoe,Ferns,Finch,Sparrow,Clippers,Cardinal,Thyme,Oregano,Birdhouse,Moss,Collards,Pinwheel,Blue jay,Lizard,Celery,Rhubarb,Squirrel,Pond,Bucket,Hat,Sun,Chili pepper,Water plants,Palm,Bee sting,Magnolia,Sunshine,Radish,Zucchini,Asparagus,Beets,Eggplant,Artichoke,Jalapeño,Lilac,Cantaloupe,Rosemary,Sage,Parsley,Pruning,Fertilizer,Dandelions,Wren,Spider web,Bird nest,Lattice,Holly,Iris,Poppy,Peony,Petunia,Hydrangea,Pansy,Mosquito
 On a to-do list|mimi|Check, check and check! Oh, how satisfying.
-Groceries,Dishes,Laundry,Haircut,Pay bills,Call Mom,Oil change,Water plants,Walk the dog,Feed the cat
-Vacuum,Mop,Checkup,Iron,Jogging,Exercise,Flu shot,Yoga,Dust,Dentist,Bank,Library,Post office,Brush teeth,Return book,Weeds,Push-ups,Long walks,Phone call,Stamps,Thank you,Get well card
+Groceries,Dishes,Laundry,Haircut,Pay bills,Call Mom,Oil change,Water plants,Walk the dog,Feed the cat,Vacuum,Mow lawn,Dentist,Make bed,Book flight,Return book,Mail letter,Dust shelf
+Vacuum,Mop,Checkup,Iron,Jogging,Exercise,Flu shot,Yoga,Dust,Dentist,Bank,Library,Post office,Brush teeth,Return book,Weeds,Push-ups,Long walks,Phone call,Stamps,Thank you,Get well card,Granola,Recycling,Carpool
 Kinds of cloth|mimi|Soft as anything. Yes, please, two yards.
-Cotton,Silk,Velvet,Wool,Lace,Flannel,Satin,Linen,Denim,Corduroy
-Felt,Fleece,Tweed,Canvas,Camouflage
+Cotton,Silk,Velvet,Wool,Lace,Flannel,Satin,Linen,Denim,Corduroy,Felt,Canvas,Tweed,Burlap,Gingham,Cashmere,Chiffon,Seersucker
+Felt,Fleece,Tweed,Canvas,Camouflage,Khaki
 US presidents|mayor|A fine bunch! Hello, Mr. President!
-Lincoln,Washington,Jefferson,Kennedy,Roosevelt,Truman,Reagan,Adams,Grant,Jackson
-
+Lincoln,Washington,Jefferson,Kennedy,Roosevelt,Truman,Reagan,Adams,Grant,Jackson,Ford,Carter,Madison,Monroe,Taft,Nixon,Hoover,Obama
+Cleveland
 Fourth of July|mayor|Hello, America! And hello to you too!
-Fireworks,Parade,Sparklers,Picnic,Anthem,Freedom,Uncle Sam,Bald eagle,Liberty Bell,Stripes
-Hot dog,Hamburger,Ribs,Corn,Grill,Potato salad,Baked beans,Lemonade,July,Eagle,Charcoal,Coleslaw,Flag,Watermelon,Marching band,Star,Drums,Trumpet,Music,Jefferson,Washington,Adams,Popsicle,Cooler,Cobbler,Lawn chair,Banner,Float,Ketchup,Mustard,Apple,Baton,Tuba,Skewer,Blueberry,Strawberry,Bug spray,Gazebo,Sweet tea,Chips,Blanket,Sun,Baseball,Deviled eggs,Bell,Heat wave,Proud
+Fireworks,Parade,Sparklers,Picnic,Anthem,Freedom,Uncle Sam,Bald eagle,Liberty Bell,Stripes,Flag,Watermelon,Old Glory,Bunting,July,Fife,Rocket pop,Patriots,Block party
+Hot dog,Hamburger,Ribs,Corn,Grill,Potato salad,Baked beans,Lemonade,July,Eagle,Charcoal,Coleslaw,Flag,Watermelon,Marching band,Star,Drums,Trumpet,Music,Jefferson,Washington,Adams,Popsicle,Cooler,Cobbler,Lawn chair,Banner,Float,Ketchup,Mustard,Apple,Baton,Tuba,Skewer,Blueberry,Strawberry,Bug spray,Gazebo,Sweet tea,Chips,Blanket,Sun,Baseball,Deviled eggs,Bell,Heat wave,Proud,Iced tea,Corn dogs,Pasta salad,Hot coals
 In a parade|mayor|Hello! Hello! Oh, and hello over there!
-Float,Banner,Baton,Waving,Tuba,Drum major,Marching band,Crowd,Top hat,Beauty queen
-Balloons,Confetti,Flag,Trumpet,Drums,Streamers,Music,Uncle Sam,Pony,Bugle,Wagon,Cowboy,Trombone,Tractor,Police car,Whistle,Cymbals,Clown,Fire truck,Horses,Juggler,Stilts,Cannon,Truck,Saxophone,Clarinet,Flute,Candy,Sleigh,Reindeer,Tiara,Unicycle,Smile,Parade,Anthem,Governor,Sheriff,Lawn chair,Tambourine,Gumdrop,Taffy,Jokers,Big hats,Pinwheel,Cheerleader,Acrobat
+Float,Banner,Baton,Waving,Tuba,Drum major,Marching band,Crowd,Top hat,Beauty queen,Clown,Fire truck,Confetti,Majorette,Color guard,Trombone,Flag,Cheering
+Balloons,Confetti,Flag,Trumpet,Drums,Streamers,Music,Uncle Sam,Pony,Bugle,Wagon,Cowboy,Trombone,Tractor,Police car,Whistle,Cymbals,Clown,Fire truck,Horses,Juggler,Stilts,Cannon,Truck,Saxophone,Clarinet,Flute,Candy,Sleigh,Reindeer,Tiara,Unicycle,Smile,Parade,Anthem,Governor,Sheriff,Lawn chair,Tambourine,Gumdrop,Taffy,Jokers,Big hats,Pinwheel,Cheerleader,Acrobat,Crown,Santa,Old Glory,Bunting,French horn,Bagpipes,Fife
 In the park|mayor|Lovely day for it! Good morning, pigeons!
-Bench,Fountain,Gazebo,Statue,Picnic,Pigeon,Duck pond,Frisbee,Footpath,Bandstand
-Swings,Slide,Seesaw,Sandbox,Kite,Duck,Squirrel,Pond,Oak,Maple,Willow,Trail,Dog,Stroller,Jogging,Grill,Goose,Carousel,Bicycle,Hot dog,Flower bed,Skateboard,Leaves,Balloons,Robin,Basketball,Bridge,Blanket,Grass,Walk the dog,Long walks,Lake,Monkey bars,Jump rope,Roller skates,Flowers,Fresh air,Butterfly,Birdbath,Scooter,Hide and seek,Tricycle,Sparrow,Crow,Birch,Elm,Pine,Acorn,Jog,Unicycle,Baseball,Softball,Soccer,Kickball,Football,Volleyball,Cooler,Trash bag,Cedar,Hopscotch,Lawn chair,Hedge,Creek,Stream,Sprinkler,Finch,Cardinal,Blue jay
+Bench,Fountain,Gazebo,Statue,Picnic,Pigeon,Duck pond,Frisbee,Footpath,Bandstand,Swings,Kite,Dog walker,Paddleboat,Tennis,Nature walk,Rowboat,Picnic table
+Swings,Slide,Seesaw,Sandbox,Kite,Duck,Squirrel,Pond,Oak,Maple,Willow,Trail,Dog,Stroller,Jogging,Grill,Goose,Carousel,Bicycle,Hot dog,Flower bed,Skateboard,Leaves,Balloons,Robin,Basketball,Bridge,Blanket,Grass,Walk the dog,Long walks,Lake,Monkey bars,Jump rope,Roller skates,Flowers,Fresh air,Butterfly,Birdbath,Scooter,Hide and seek,Tricycle,Sparrow,Crow,Birch,Elm,Pine,Acorn,Jog,Unicycle,Baseball,Softball,Soccer,Kickball,Football,Volleyball,Cooler,Trash bag,Cedar,Hopscotch,Lawn chair,Hedge,Creek,Stream,Sprinkler,Finch,Cardinal,Blue jay,Ice cream,Sunglasses,Iced tea,Hiking,Dandelions,Swan,Wren,Dove,Pinecone,Bird nest,Path,Trash can,Ladybug,Rosebush,Dragonfly,Puppy,Jungle gym,Boardwalk,Snow cone,Mosquito
 In an election|mayor|You have my vote! And my hello!
-Ballot,Candidate,Debate,Speech,Campaign,Poll,Slogan,Governor,Voting booth,Yard sign
-Flag,Banner,Balloons,Handshake,Billboard,Microphone,Race,Winner,November,Waving,Booth,Long line,Front page,Headline,Reporter,Percent,Numbers,Town hall,Stickers,Smile,Email,Door knock,Stripes,Confetti,Parade
+Ballot,Candidate,Debate,Speech,Campaign,Poll,Slogan,Governor,Voting booth,Yard sign,Senator,Landslide,Podium,Lawn sign,Primary,Recount,Rally,Volunteer,Runoff
+Flag,Banner,Balloons,Handshake,Billboard,Microphone,Race,Winner,November,Waving,Booth,Long line,Front page,Headline,Reporter,Percent,Numbers,Town hall,Stickers,Smile,Email,Door knock,Stripes,Confetti,Parade,Old Glory,Bunting
 Money|mayor|Splendid! The town’s rainy day fund is growing.
-Penny,Nickel,Dime,Quarter,Dollar,Check,Savings,Change,Piggy bank,Pocket money
-Coin,Bank,Credit card,Lincoln,Washington,Jackson,Gold,Silver,Jackpot,Cashier,Receipts,Pay bills,Grant,Wallet,Gift card,Jefferson,Roosevelt,Kennedy,Slots,Cash drawer,Chips,Accountant
+Penny,Nickel,Dime,Quarter,Dollar,Check,Savings,Change,Piggy bank,Pocket money,Coin,Allowance,Paycheck,Loose change,Gold bar,Deposit,Bill fold
+Coin,Bank,Credit card,Lincoln,Washington,Jackson,Gold,Silver,Jackpot,Cashier,Receipts,Pay bills,Grant,Wallet,Gift card,Jefferson,Roosevelt,Kennedy,Slots,Cash drawer,Chips,Accountant,Checkbook,Debit card,Money order,Teller,Cash
 In the newspaper|mayor|Front page! Hello to all our readers!
-Headline,Comics,Crossword,Reporter,Editor,Column,Obituary,Want ads,Front page,Sports page
+Headline,Comics,Crossword,Reporter,Editor,Column,Obituary,Want ads,Front page,Sports page,Weather map,Horoscope,Cartoon,Byline,Box scores,Advice,Ink,Recipes
 Coupons,Pages,Index,Recipe card,Snow,Rain,Photo,Cartoon,Author,Debate,Poll,Candidate,Quotes,Football,Baseball,Basketball,Hockey,Scores,Jobs,Horoscope,Percent,Campaign,Chess,Bridge,Period,Comma
 At the post office|mayor|The heart of the town! Hello, hello!
-Envelope,Package,Postcard,Airmail,Postmark,Stamps,Zip code,Mail truck,Mail slot,Love letter
-Scale,Tape,Counter,Long line,Printer,Flag,Clerk,Get well card,Scanner,Barcode,Passport,Memo,Check,Credit card,Receipts,Patience,Magazine,Cashier,Presents,Wanted sign,Hi there,Telegram,Conveyor,Return book,Customs
+Envelope,Package,Postcard,Airmail,Postmark,Stamps,Zip code,Mail truck,Mail slot,Love letter,Mailbox,Mailbag,Return slip,Mail sorter,Parcel,Money order,Certified mail,Clerk
+Scale,Tape,Counter,Long line,Printer,Flag,Clerk,Get well card,Scanner,Barcode,Passport,Memo,Check,Credit card,Receipts,Patience,Magazine,Cashier,Presents,Wanted sign,Hi there,Telegram,Conveyor,Return book,Customs,Telegraph,Mail letter
 On a basketball court|nashon|Nothing but net! That one felt good.
-Hoop,Backboard,Dribble,Rebound,Referee,Layup,Buzzer,Free throw,Slam dunk,Jump shot
-Net,Whistle,Sneakers,Bench,Timer,Scoreboard,Basketball,Bleachers,Foul,Cheerleader,Guard,Coach,Anthem,Team,Pass,Popcorn,Winner,Squeak,Three
+Hoop,Backboard,Dribble,Rebound,Referee,Layup,Buzzer,Free throw,Slam dunk,Jump shot,Net,Foul shot,Timeout,Jump ball,Whistle,Point guard,Tip-off,Scoreboard
+Net,Whistle,Sneakers,Bench,Timer,Scoreboard,Basketball,Bleachers,Foul,Cheerleader,Guard,Coach,Anthem,Team,Pass,Popcorn,Winner,Squeak,Three,Cheering,Nachos
 At the ballpark|nashon|Home run! Bring it in, team.
-Umpire,Shortstop,Bleachers,Mitt,Peanuts,Scoreboard,Dugout,Strikeout,Home run,Home plate
-Pitcher,Hot dog,Diamond,Cleats,Pretzel,Popcorn,Anthem,Baseball,Softball,Soda,Ticket,Grandstand,Slide,Organ,Winner,Baton,Mustard,Bunt,Bat,Cap,Nachos,Base,Flag,Fireworks,Second,Crowd,Sunscreen,Gloves,Hamburger,Lemonade,Bench,Ketchup,Ice pack,Double,Doubles,Relish
+Umpire,Shortstop,Bleachers,Mitt,Peanuts,Scoreboard,Dugout,Strikeout,Home run,Home plate,Hot dog,Pitcher,Bullpen,Baseball cap,Foul ball,Outfield,Nachos,Catcher
+Pitcher,Hot dog,Diamond,Cleats,Pretzel,Popcorn,Anthem,Baseball,Softball,Soda,Ticket,Grandstand,Slide,Organ,Winner,Baton,Mustard,Bunt,Bat,Cap,Nachos,Base,Flag,Fireworks,Second,Crowd,Sunscreen,Gloves,Hamburger,Lemonade,Bench,Ketchup,Ice pack,Double,Doubles,Relish,Scorecard,Ice cream,Sunglasses,Cooler,Usher,Score sheet,Trophy,Snow cone,Bunting,Color guard,Cheering,Box scores,Corn dogs
 Feelings|nashon|However you feel today, I’m glad you’re here.
-Happy,Proud,Excited,Calm,Grateful,Nervous,Hopeful,Curious,Brave,Surprised
-Thankful,Caring,Sorry,Love,Silly,Forgiving,Patience
+Happy,Proud,Excited,Calm,Grateful,Nervous,Hopeful,Curious,Brave,Surprised,Thankful,Joyful,Lonely,Cheerful,Shy,Silly,Relieved,Worried
+Thankful,Caring,Sorry,Love,Silly,Forgiving,Patience,Friendship,Gratitude
 Pets|nashon|Every one of them is a good boy. Or girl.
-Dog,Cat,Goldfish,Hamster,Parrot,Rabbit,Turtle,Ferret,Canary,Guinea pig
-Pony,Lizard,Mouse,Snake,Goat,Finch,Pig,Horses,Hound,Greyhound,Duck,Chicken,Llama,Donkey
+Dog,Cat,Goldfish,Hamster,Parrot,Rabbit,Turtle,Ferret,Canary,Guinea pig,Pony,Lizard,Snake,Parakeet,Gerbil,Puppy,Kitten,Hermit crab
+Pony,Lizard,Mouse,Snake,Goat,Finch,Pig,Horses,Hound,Greyhound,Duck,Chicken,Llama,Donkey,Cuddle,Frisbee,Tarantula
 At the circus|nashon|Step right up! You’re the star of the show.
-Acrobat,Juggler,Clown,Trapeze,Tightrope,Cannon,Stilts,Ringmaster,Big top,Strongman
-Popcorn,Peanuts,Tiger,Unicycle,Balloons,Tent,Ticket,Hoop,Monkey,Whistle,Parade,Cotton candy,Bear,Music,Pony,Horses,Top hat,Net,Camel,Banner,Organ,Drums,Zebra,Seal,Puppet,Dog,Pretzel,Crowd,Tuba,Slide,Laughter,Trumpet,Ladder,Ball
+Acrobat,Juggler,Clown,Trapeze,Tightrope,Cannon,Stilts,Ringmaster,Big top,Strongman,Elephant,Peanuts,Popcorn,Lion tamer,Three rings,Cotton candy,Calliope,Sword act
+Popcorn,Peanuts,Tiger,Unicycle,Balloons,Tent,Ticket,Hoop,Monkey,Whistle,Parade,Cotton candy,Bear,Music,Pony,Horses,Top hat,Net,Camel,Banner,Organ,Drums,Zebra,Seal,Puppet,Dog,Pretzel,Crowd,Tuba,Slide,Laughter,Trumpet,Ladder,Ball,Ferris wheel,Corn dogs,Lion,Marionette,Silly,Kazoo,Sea lion,Snow cone
 On the playground|nashon|Tag, you’re it! That made me smile.
-Hopscotch,Tag,Swings,Slide,Seesaw,Recess,Jump rope,Kickball,Sandbox,Monkey bars
-Bench,Basketball,Whistle,Hoop,Marble,Jacks,Sneakers,Soccer,Chalk,Hide and seek,Ball,Laughter,Yo-yo,Take turns,Sharing,Frisbee,Tricycle,Race,Baseball,Teacher,Carousel,Jumping jack,Hustle,Bandage,Backboard,Dribble,Scooter,Stroller,Tires,Football,Sprint,Fence,Volleyball,Bucket
+Hopscotch,Tag,Swings,Slide,Seesaw,Recess,Jump rope,Kickball,Sandbox,Monkey bars,Dodgeball,Chalk,Jacks,Hide and seek,Jungle gym,Tetherball,Leapfrog,Red rover
+Bench,Basketball,Whistle,Hoop,Marble,Jacks,Sneakers,Soccer,Chalk,Hide and seek,Ball,Laughter,Yo-yo,Take turns,Sharing,Frisbee,Tricycle,Race,Baseball,Teacher,Carousel,Jumping jack,Hustle,Bandage,Backboard,Dribble,Scooter,Stroller,Tires,Football,Sprint,Fence,Volleyball,Bucket,Hula hoop,Noisemaker,Ice cream,Dodgeball,Snow cone
 Good manners|nashon|You were raised right. Proud of you.
-Please,Thank you,Excuse me,Patience,Listening,Apology,Handshake,Bless you,Take turns,Hold the door
-Sharing,Smile,Napkin,Caring,Giving,Good day,Welcome,Greetings,Waving,Hi there,Kind words,Helping,Forgiving,Quiet,Grateful,Thankful,Good night
+Please,Thank you,Excuse me,Patience,Listening,Apology,Handshake,Bless you,Take turns,Hold the door,RSVP,Sharing,Smile,After you,Napkin,Eye contact,My pleasure,Wait turn,Good sport
+Sharing,Smile,Napkin,Caring,Giving,Good day,Welcome,Greetings,Waving,Hi there,Kind words,Helping,Forgiving,Quiet,Grateful,Thankful,Good night,Good morning,Good evening,Friendship,Gratitude
 Music makers|nashon|Listen to that! You’ve got rhythm.
-Drums,Trumpet,Saxophone,Piano,Trombone,Clarinet,Tambourine,Flute,Harmonica,Accordion
-Guitar,Violin,Harp,Banjo,Cello,Organ,Tuba,Bugle,Maracas,Bass,Keyboard,Triangle,Horn,Cymbals,Ukulele,Choir,Marching band,Jukebox,Record player,Rattle,Whistle,Radio,Cassette,Tenor,Soprano,Alto
+Drums,Trumpet,Saxophone,Piano,Trombone,Clarinet,Tambourine,Flute,Harmonica,Accordion,Guitar,Violin,Oboe,Xylophone,French horn,Bagpipes,Kazoo,Bongos,Cowbell
+Guitar,Violin,Harp,Banjo,Cello,Organ,Tuba,Bugle,Maracas,Bass,Keyboard,Triangle,Horn,Cymbals,Ukulele,Choir,Marching band,Jukebox,Record player,Rattle,Whistle,Radio,Cassette,Tenor,Soprano,Alto,Karaoke,Turntable,Melody,Phonograph,Gramophone,Drumsticks,Fiddle,Mandolin,Lute,Sitar,Calliope,Fife
 Parts of the body|larry|All parts accounted for. The Doctor approves!
-Elbow,Knee,Shoulder,Ankle,Wrist,Forehead,Stomach,Thumb,Chin,Heel
-Eyes,Palm,Spine,Lungs,Kidneys,Liver,Ribs,Muscles,Brain,Bones,Tendon,Blood,Hearts,Organ,Mouth
+Elbow,Knee,Shoulder,Ankle,Wrist,Forehead,Stomach,Thumb,Chin,Heel,Ears,Neck,Cheek,Hip,Nose,Toes,Waist,Jaw
+Eyes,Palm,Spine,Lungs,Kidneys,Liver,Ribs,Muscles,Brain,Bones,Tendon,Blood,Hearts,Organ,Mouth,Calf,Eyebrows,Iris,Nails
 Inside the body|larry|Just what the Doctor ordered. Everything’s where it should be.
-Lungs,Kidneys,Liver,Ribs,Spine,Muscles,Brain,Bones,Tendon,Blood
-Stomach,Hearts,Colon,Organ,Kneecap
+Lungs,Kidneys,Liver,Ribs,Spine,Muscles,Brain,Bones,Tendon,Blood,Stomach,Veins,Skull,Nerves,Arteries,Pancreas,Spleen
+Stomach,Hearts,Colon,Organ,Kneecap,Appendix
 On a hunting trip|larry|Now that’s a trophy for the wall!
-Camouflage,Decoy,Antlers,Hound,Deer,Binoculars,Duck call,Tree stand,Orange vest,Pheasant
-Turkey,Goose,Duck,Trail,Cabin,Tent,Compass,Boots,Tracks,Truck,Flashlight,Canteen,Elk,Log cabin,Vest,Parka,Rabbit,Moose,Bow,Bait,Patience,Long johns,Lantern,Campfire,Backpack,Gloves,Hat,Flannel,Trophy,Map,Waders,Ski mask,Bear,Quiet,Snacks,Sleeping bag,Coffee,Net,Knife,Squirrel,Beanie,Pike,Ferns,Hay,Thermos,Wind,Buffalo,Horn,Coyote,Raccoon,Acorn,Swamp,Oak,Fog
+Camouflage,Decoy,Antlers,Hound,Deer,Binoculars,Duck call,Tree stand,Orange vest,Pheasant,Compass,Blaze orange,Thermos,Elk,Duck blind,Quiver,Moose,Crossbow,Deer tracks
+Turkey,Goose,Duck,Trail,Cabin,Tent,Compass,Boots,Tracks,Truck,Flashlight,Canteen,Elk,Log cabin,Vest,Parka,Rabbit,Moose,Bow,Bait,Patience,Long johns,Lantern,Campfire,Backpack,Gloves,Hat,Flannel,Trophy,Map,Waders,Ski mask,Bear,Quiet,Snacks,Sleeping bag,Coffee,Net,Knife,Squirrel,Beanie,Pike,Ferns,Hay,Thermos,Wind,Buffalo,Horn,Coyote,Raccoon,Acorn,Swamp,Oak,Fog,Gazelle,Arrow,Wool socks,Granola,Trail mix,Cave,Marsh,Fox,Skunk
 On a pickleball court|larry|Nice slice! Right in the kitchen.
-Paddle,Serve,Kitchen,Dink,Volley,Doubles,Rally,Baseline,Lob,Backhand
+Paddle,Serve,Kitchen,Dink,Volley,Doubles,Rally,Baseline,Lob,Backhand,Net,Drop shot,Forehand,Overhead,Side out,Wiffle ball,Score,Side spin
 Net,Sneakers,Bench,Referee,Tens,Winner,Ball,Partner,Line,Smash,Pickle,Take turns,Fault,Knee,Score,Drink water,Fence
 At the hospital|larry|The Doctor is in, and so is your mail!
-Stretcher,Ambulance,Surgeon,Nurse,Wheelchair,Visitors,IV drip,Waiting room,Get well card,Hospital gown
-Bandage,X-ray,Gauze,Scale,Pills,Crutches,Checkup,Gloves,Balloons,Jello,Curtains,Bouquet,Clipboard,Heart monitor,Flu shot,Blood,Eye chart,Elevator,Security,Magazine,Fever,Teddy bear,Slippers,Robe,Tissues,Television,Cast,Ice pack,Patience,Pager,Blanket,Pillow,Soap,Ointment,Sheets,Crib,Nervous,Carnation,Aspirin,Bones,Cotton balls,Gift shop,Scissors,Twins,Mother,Lungs,Brain,Liver,Kidneys,Bed,Cafeteria,Ski mask
+Stretcher,Ambulance,Surgeon,Nurse,Wheelchair,Visitors,IV drip,Waiting room,Get well card,Hospital gown,Bandage,Bed rail,Operation,Emergency,Elevator,Orderly,Stitches,Cafeteria
+Bandage,X-ray,Gauze,Scale,Pills,Crutches,Checkup,Gloves,Balloons,Jello,Curtains,Bouquet,Clipboard,Heart monitor,Flu shot,Blood,Eye chart,Elevator,Security,Magazine,Fever,Teddy bear,Slippers,Robe,Tissues,Television,Cast,Ice pack,Patience,Pager,Blanket,Pillow,Soap,Ointment,Sheets,Crib,Nervous,Carnation,Aspirin,Bones,Cotton balls,Gift shop,Scissors,Twins,Mother,Lungs,Brain,Liver,Kidneys,Bed,Cafeteria,Ski mask,Injection,White coat,Grandpa,Husband,Wife,Gown
 What ails you|larry|Two aspirin and a round of golf. Doctor’s orders.
-Headache,Fever,Cough,Sneeze,Sunburn,Hiccups,Blister,Sore throat,Stuffy nose,Bee sting
-Nervous,Splinter,Lightning,Stress
+Headache,Fever,Cough,Sneeze,Sunburn,Hiccups,Blister,Sore throat,Stuffy nose,Bee sting,Toothache,Rash,Bruise,Sprain,Splinter,Heartburn,Runny nose,Stiff neck
+Nervous,Splinter,Lightning,Stress,Allergies,Stitches
 At the zoo|larry|Look, don’t feed! The Doctor’s off duty.
-Tiger,Gorilla,Monkey,Hippo,Flamingo,Zebra,Giraffe,Rhino,Kangaroo,Panda
-Bear,Penguin,Camel,Peacock,Ostrich,Crocodile,Turtle,Llama,Goat,Parrot,Eagle,Owl,Snake,Wolf,Lizard,Dolphin,Shark,Deer,Elk,Moose,Reindeer,Buffalo,Cheetah,Falcon,Coyote,Scorpion,Jellyfish,Bald eagle,Ticket,Popcorn,Map,Stroller,Peanuts,Visitors,Duck,Donkey,Sheep,Pony,Pig,Piranha,Octopus,Gift shop,Cotton candy,Snacks,Beaver,Starfish,Seahorse,Carousel,Ferret,Pelican,Bench,Butterfly,Fence,Lunch box
+Tiger,Gorilla,Monkey,Hippo,Flamingo,Zebra,Giraffe,Rhino,Kangaroo,Panda,Peacock,Ostrich,Koala,Hyena,Orangutan,Lemur,Sea lion
+Bear,Penguin,Camel,Peacock,Ostrich,Crocodile,Turtle,Llama,Goat,Parrot,Eagle,Owl,Snake,Wolf,Lizard,Dolphin,Shark,Deer,Elk,Moose,Reindeer,Buffalo,Cheetah,Falcon,Coyote,Scorpion,Jellyfish,Bald eagle,Ticket,Popcorn,Map,Stroller,Peanuts,Visitors,Duck,Donkey,Sheep,Pony,Pig,Piranha,Octopus,Gift shop,Cotton candy,Snacks,Beaver,Starfish,Seahorse,Carousel,Ferret,Pelican,Bench,Butterfly,Fence,Lunch box,Gazelle,Ice cream,Rattler,Crab,Stingray,Souvenirs,Polar bear,Swan,Fox,Porcupine,Crane,Alligator,Lion,Walrus,Elephant,Skunk,Stork,Hot dog,Mule
 Healthy habits|larry|Keep that up and I’ll be out of a job!
-Exercise,Sleep,Vegetables,Laughter,Stretch,Fresh air,Drink water,Brush teeth,Long walks,Wash hands
-Vitamins,Floss,Jogging,Checkup,Push-ups,Sit-ups,Squats,Oatmeal,Soap,Sunscreen,Yogurt,Yoga,Smile,Hug,Rowing,Jog,Jumping jack,Jump rope,Broccoli,Carrots,Spinach,Flu shot,Seat belt,Mouthwash,Bicycle,Calm,Yoga mat,Treadmill,Dumbbells,Apple,Walk the dog,Good night,Salad,Blueberry,Banana,Orange,Salmon,Patience,Grateful,Kind words,Sharing
+Exercise,Sleep,Vegetables,Laughter,Stretch,Fresh air,Drink water,Brush teeth,Long walks,Wash hands,Vitamins,Deep breath,Good food,Salad,Meditation,Early night,Swimming,Gratitude
+Vitamins,Floss,Jogging,Checkup,Push-ups,Sit-ups,Squats,Oatmeal,Soap,Sunscreen,Yogurt,Yoga,Smile,Hug,Rowing,Jog,Jumping jack,Jump rope,Broccoli,Carrots,Spinach,Flu shot,Seat belt,Mouthwash,Bicycle,Calm,Yoga mat,Treadmill,Dumbbells,Apple,Walk the dog,Good night,Salad,Blueberry,Banana,Orange,Salmon,Patience,Grateful,Kind words,Sharing,Sunshine,Dancing,Granola,Grapefruit,Zucchini,Asparagus,Beets,Smoothie,Hiking,Cold shower,Nature walk

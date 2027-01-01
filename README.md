@@ -27,4 +27,4 @@ Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on 
 
 `mail-away-new-test/` is the next Mail Away (0.27, with the daily route; the older one is 0.26) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
 
-Both versions share one master list, `tools/mail-away/topics.txt`. Change it there, run `node tools/mail-away/build.cjs`, then rebuild `old.html`. Add new topics at the end: saved games remember a topic by its place in the list. A new route skips the topics of the player's last 8 routes and the words of the last 4.
+Both versions share one master list, `tools/mail-away/topics.txt`. Change it there, run `node tools/mail-away/build.cjs`, then rebuild `old.html`. Add new topics at the end: saved games remember a topic by its place in the list. A new route skips the topics of the player's last 8 routes and the words of the last 4. Each topic has 15 or more words (Months has 12) and never deals a set it dealt the last 15 times it came up.
