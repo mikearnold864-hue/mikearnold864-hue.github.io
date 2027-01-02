@@ -9,3 +9,4 @@
 Do not remake `boards.js` for the live game: finished levels are saved by number.
 
 The `.png` files beside each `.webp` in `cats/` and `img/` are for older devices, which cannot show webp. Remake both together.
+- `family.py OUTDIR who=mittens|kittens|pups`: Mittens, the ten kittens and Max's ten puppies (puppies one at a time, `only=0` to `9`). Borrows from `cats.py` and `max.py`. Not in the game until Mike approves the pictures.
