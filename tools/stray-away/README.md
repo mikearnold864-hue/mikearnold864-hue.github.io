@@ -3,6 +3,7 @@
 - `gen.js` (with `logic.js`): makes `boards.js`. Keeps only boards with one answer that reasoning alone can reach. `logic.js` is the same code as in the game's `index.html`.
 - `cats.py OUTDIR res=360`: sculpts and renders the ten cats, `a` awake and `h` happy (needs `bpy` and `scikit-image` from pip). The game uses them at 320 pixels as webp.
 - `art.py GAMEFOLDER`: the quilted logo, quilt backdrops and icons. Needs `cats/big.png` (`cats.py` with `only=0 st=a res=560`, renamed).
+- `yard.py OUTDIR` and `walk.py OUTDIR`: the yard on the front page (dusk, night, morning) and the eight steps of the strolling cat.
 
 Do not remake `boards.js` for the live game: finished levels are saved by number.
 
