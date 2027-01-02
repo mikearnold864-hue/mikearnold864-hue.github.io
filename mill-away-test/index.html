@@ -4,7 +4,7 @@
 <title>Mill Away</title>
 <meta name="claude:search" content="Mill Away, a playable two-player board game. Place nine millstones, get three in a row to turn the windmill and take a stone, against friendly computer characters or another person on the same device. Golden harvest board with other themes, a season, house rules, practice and how to play pages. Also known as Nine Men’s Morris, Mills or Mühle.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#ffd573"><meta name="description" content="Demo version of Mill Away, a three in a row board game by TrixOn Games.">
-<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><script src="/legal.js" data-year="2026" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mill Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -326,14 +326,15 @@ const stoneAt=(k,c)=>`<g class="${c}" transform="translate(${XY[k]})">${MS}</g>`
 const STALK=(x,y,h)=>`M${x} ${y}V${y-h}M${x} ${y-h+10}l-7-8M${x} ${y-h+10}l7-8M${x} ${y-h+22}l-7-8M${x} ${y-h+22}l7-8M${x} ${y-h+34}l-7-8M${x} ${y-h+34}l7-8`;
 const SCENE=(t)=>{const y=t?478:690,w=[...Array(18)].map((_,i)=>STALK(Math.round(8+i*24.4),y,(t?46:52)+[3,-7,5,0,-4,8,-2,6,-8][i%9])).join('');return`<svg class="scene" viewBox="0 0 430 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle ${t?'cx="206" cy="180" r="262"':'cx="352" cy="120" r="150"'} ${s_('s1')}/><circle ${t?'cx="206" cy="180" r="178"':'cx="352" cy="120" r="96"'} ${s_('s2')}/><path d="${t?'M-400 330H0Q120 262 250 322T430 306H900V1300H-400Z':'M-400 150H0Q120 90 240 150T430 140H900V1300H-400Z'}" ${s_('h1')}/><path d="${t?'M-400 440H0Q140 384 270 442T430 424H900V1300H-400Z':'M-400 520H0Q130 450 260 520T430 500H900V1300H-400Z'}" ${s_('h2')}/><path d="${t?'M-400 742H0Q150 700 300 750T430 736H900V1300H-400Z':'M-400 690H0Q150 640 300 700T430 690H900V1300H-400Z'}" ${s_('h3')}/><path d="${w}" stroke-linecap="round" ${s_('','wh',3)}/></svg>`};
 // ---- sound
-const Sound={ctx:null,wake(){try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume()}catch(e){}},
+const Sound={ctx:null,wake(){try{if(navigator.audioSession)navigator.audioSession.type=A.sound||A.music?'playback':'auto'}catch(e){}try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume()}catch(e){}},
  tone(f,d,len,vol,type='triangle',to=f){const c=this.ctx,at=c.currentTime+d,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(to,at+len);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(c.destination);o.start(at);o.stop(at+len+.02)},
  play(k,n=0){if(!A.sound||!this.ctx||this.ctx.state!='running')return;const T=(...a)=>this.tone(...a);
   if(k=='tap')T(520,0,.05,.05);if(k=='disc'){T(520,0,.05,.12,'square',240);T(150,.01,.12,.3,'sine',70)}if(k=='slide'){T(210,0,.16,.14,'sawtooth',130);T(150,.17,.1,.25,'sine',75)}
   if(k=='take'){T(700,0,.06,.12,'square',300);T(420,.1,.22,.12,'sine',760)}if(k=='mill'){[392,494,587,784].forEach((f,i)=>T(f,.12+i*.09,.26,.13));for(let i=0;i<6;i++)T(120+i*6,.1+i*.17,.15,.1,'sine',80)}
   if(k=='big')[523,659,784,1047].forEach((f,i)=>T(f,i*.07,.2,.13));
   if(k=='win')[523,659,784,1047,784,1047].forEach((f,i)=>T(f,i*.13,.34,.15));if(k=='lose')[440,392,349].forEach((f,i)=>T(f,i*.18,.34,.1))}};
-addEventListener('pointerdown',()=>Sound.wake());
+for(const k of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(k,()=>Sound.wake(),{capture:true,passive:true}); // an iPhone counts a finger lifting, never a finger going down
+
 const moves=()=>A.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- moving between screens
 const halt=()=>{clearTimeout(timer);ticks.forEach(clearTimeout);ticks=[]};
@@ -504,7 +505,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.27 (Jan 1)';window.TXVER=VER;
+const VER='0.28 (Jan 1)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

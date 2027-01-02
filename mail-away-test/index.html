@@ -6,7 +6,7 @@
 <title>Mail Away</title>
 <meta name="claude:search" content="Playable 3D sample of Mail Away, a word-category solitaire game in a hometown post office. Players sort word postcards into characters' mailboxes by topic, using four columns and a mailbag. Airmail look with a moving sky, a wood desk, hinged mailboxes and an airmail plane. A practice round teaches one move at a time. Similar to word solitaire and association card games.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#4a9be0"><meta name="description" content="Demo version of Mail Away, a word sorting game by TrixOn Games.">
-<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><script src="/legal.js" data-year="2026" data-uses="three" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mail Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -329,7 +329,7 @@ function chat(f,k,chance=1){if(!A.chat||tut)return;if(Math.random()>chance*(A.ch
 const LV=[{n:'Short route',g:4,sz:[3,4],deal:[2,3,4,4]},{n:'Regular route',g:6,sz:[4,5],deal:[3,4,5,6]},{n:'Tough route',g:8,sz:[4,6],deal:[4,5,6,7]},{n:'Practice round'}];
 const FIVE=5,face=f=>'<img src="faces/'+f+'.webp" alt="">',copy=o=>JSON.parse(JSON.stringify(o));
 let S,lv=1,past=[],sel=null,busy=false,hintN=0;
-const VER='0.27.1 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
+const VER='0.27.2 (Jan 1)';window.TXVER=VER;const A={chat:2,sound:1,music:1};try{Object.assign(A,JSON.parse(localStorage.mailaway1||'{}'))}catch{}const keep=()=>{try{localStorage.mailaway1=JSON.stringify(A)}catch{}};
 const GL=!!window.Post&&Post.init($('gl'));document.body.classList.toggle('gl',GL);$(GL?'scene':'gl').remove();
 
 // ---------- the rules, shared by the player and the game's own route checker
@@ -412,7 +412,7 @@ function show(){if($('play').hidden)return;const cols=[...document.querySelector
 // cards glide from where they were to where they are now
 function glide(fn,from){if(GL)return fn();const old=from||{};if(!from)document.querySelectorAll('.cd').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());fn();if(calm)return;
  document.querySelectorAll('.cd').forEach(e=>{const a=old[e.dataset.id],b=e.getBoundingClientRect();if(a&&(Math.abs(a.x-b.x)>2||Math.abs(a.y-b.y)>2))e.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px)`,zIndex:50},{transform:'none',zIndex:50}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})})}
-let ac,nz;const wake=()=>{try{ac??=new (window.AudioContext||webkitAudioContext);if(ac.state!=='running')ac.resume()}catch{}};['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{if(A.sound||A.music)wake();if(A.music)music()},{capture:true,passive:true}));
+let ac,nz;const wake=()=>{try{ac??=new (window.AudioContext||webkitAudioContext);if(ac.state!=='running')ac.resume()}catch{}};['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{try{if(navigator.audioSession)navigator.audioSession.type=A.sound||A.music?'playback':'auto'}catch{}if(A.sound||A.music)wake();if(A.music)music()},{capture:true,passive:true}));
 // background music: written out once after the first touch, then looped. It fades in and out, and stops when the game is put away.
 let mus,mGain;function music(){if(!window.Tune||!ac)return;
  if(!mus){mus='making';Tune.render(Tune.R,o=>{const b=ac.createBuffer(1,o.length,Tune.R);b.getChannelData(0).set(o);const n=ac.createBufferSource();n.buffer=b;n.loop=true;mGain=ac.createGain();mGain.gain.value=0;n.connect(mGain).connect(ac.destination);n.start();mus=n;musicOn()},true)}else if(mGain&&!mGain.on)musicOn()}

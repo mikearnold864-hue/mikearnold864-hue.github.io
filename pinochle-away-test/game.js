@@ -13,7 +13,8 @@ const save=()=>{if(teach<0&&G)A.slots[A.mode]=G;try{localStorage.setItem(KEY,JSO
 load();
 // Music used to rest while Sound was off, so those players start with it off
 Snd.music=()=>{if(!Snd.ctx)return;if(!A.tune&&!A.sound)A.music=false;window.Tunes?.start(Snd.ctx,()=>A,save,'marimba')};
-const snd=(k,n)=>Snd.play(k,n);addEventListener('pointerdown',()=>Snd.wake(),true);addEventListener('keydown',()=>Snd.wake(),true);
+const snd=(k,n)=>Snd.play(k,n);for(const k of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(k,()=>Snd.wake(),{capture:true,passive:true}); // an iPhone counts a finger lifting, never a finger going down
+
 const looks=()=>{Snd.on=A.sound;Snd.mus=A.music;document.documentElement.classList.toggle('calm',!A.motion);document.body.dataset.th=A.theme;document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--deep').trim()||'#23290d'};looks();
 // ---- who is who. V is the seat we look from. Seat ids: 0 is you, below 0 is someone else on this device, above 0 is a character
 let V=0,shown=0,hid=false;const rel=p=>(p-V+4)%4,pal=()=>(V+2)%4,human=p=>G.seats[p]<=0,people=()=>[0,1,2,3].filter(human),duo=()=>people().length>1,both=()=>people().some(p=>p%2)&&people().some(p=>!(p%2)),us=p=>p%2==V%2;

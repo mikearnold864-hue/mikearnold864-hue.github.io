@@ -36,6 +36,14 @@ Every app has its own feedback form, which names only that app. `feedback-shot.j
 
 `homescreen.js` is the Add to Home Screen button for every app, Spades, Hearts and Euchre included. A page loads it with `<script src="/homescreen.js" defer></script>` in the head, and takes the name and picture from its own `apple-mobile-web-app-title` and `apple-touch-icon`. It puts the button on the title screen (opposite "Play as", or in the row of small buttons in a lesson), and any button with the class `bAdd` does the same job. A new app or lesson needs that one line. Android and computers can add the icon from the button. An iPhone only allows it from the Share menu, so there the button shows the steps. Opened from its icon, the title-screen button goes away and the Settings one says the app is already on this device and how to add it to another. Pickle Away calls it from `addIcon` in its `app.js`, so the icon signs the person in.
 
+## Copyright line and Legal page
+
+`legal.js` puts the TrixOn logo, the copyright line and a "Legal and disclaimers" button together on the front page of every game, Spades, Hearts and Euchre included. A new game needs one line in the head, after `homescreen.js`: `<script src="/legal.js" data-year="2026" data-uses="digits" defer></script>`. Its first lines say what goes in `data-uses`. Mail Away already had the line, so there it only adds the button. Stray Away has its own Legal page. Children's games and lessons belong to TrixOn Storytelling and don't load it.
+
+## Waking the sound
+
+An iPhone lets a page make sound only when a finger lifts or on a click, never when the finger goes down. So every game wakes its sound on `pointerup`, `touchend` or `click` as well as `pointerdown`. Each one also sets `navigator.audioSession.type` to `playback`, so the iPhone's Silent switch doesn't mute the game. The volume buttons still do, and with both Sound and Music off it goes back to `auto`.
+
 ## Mail Away, newer version
 
 `mail-away-new-test/` is the next Mail Away (0.28.1, with the daily route; the older one is 0.27.1) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.

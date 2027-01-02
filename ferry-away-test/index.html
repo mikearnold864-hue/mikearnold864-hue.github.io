@@ -4,7 +4,7 @@
 <title>Ferry Away</title>
 <meta name="claude:search" content="Ferry Away, a playable 3D harbor puzzle. Sail boats out of a crowded harbor in the right order so waiting animals can board the ferry of their own color. Three difficulty levels, a 10 crossing season with standings, 2 players, house rules, practice and how to play pages. Similar to bus jam and parking jam puzzles.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#8fe6e2"><meta name="description" content="Demo version of Ferry Away, a harbor puzzle by TrixOn Games.">
-<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><script src="/legal.js" data-year="2026" data-uses="three" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ferry Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -420,12 +420,13 @@ const bellSvg='<path d="M12 2.500a2 2 0 0 0-2 2v.6C6.600 6 5 9 5 12.200V17l-2 2.
 const bells=(n,c='')=>`<span class="bells ${c}" role="img" aria-label="${n} of 5 bells">${[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 25" class="${i<n?'':'off'}">${bellSvg}</svg>`).join('')}</span>`;
 const plural=(n,w,m=w+'s')=>`${n} ${n==1?w:m}`,nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 // ---- sound, all made on the spot
-const Sound={ctx:null,wake(){try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume()}catch(e){}},
+const Sound={ctx:null,wake(){try{if(navigator.audioSession)navigator.audioSession.type=A.sound||A.music?'playback':'auto'}catch(e){}try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume()}catch(e){}},
  tone(f,d,len,vol,type='triangle',to=f){const c=this.ctx,at=c.currentTime+d,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(to,at+len);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.012);g.gain.setValueAtTime(vol,at+len*.6);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(c.destination);o.start(at);o.stop(at+len+.02)},
  play(k,n=0){if(!A.sound||!this.ctx||this.ctx.state!='running')return;const T=(...a)=>this.tone(...a);
   if(k=='tap')T(520,0,.05,.05);if(k=='horn'){T(196,0,.26,.09);T(247,0,.26,.07)}if(k=='full'){T(147,0,.5,.13);T(185,0,.5,.1);T(220,0,.5,.08)}if(k=='dock')T(300,0,.07,.06,'sine',200);if(k=='hop')T(520+n*70,0,.07,.07,'triangle',700+n*80);if(k=='bump'){T(150,0,.12,.16,'sine',80);T(420,.02,.05,.04)}if(k=='seal')for(const d of[0,.2,.4]){T(430,d,.12,.035,'sawtooth',300);T(215,d,.12,.05,'triangle',165)}if(k=='boop')T(330,0,.06,.022,'sine',420);if(k=='dolphin')for(let i=0;i<5;i++)T(1500+i*170,i*.07,.06,.03,'sine',2300+i*120);if(k=='walrus'){T(120,0,.4,.1,'triangle',78);T(124,0,.4,.03,'sawtooth',80)}if(k=='snore'){T(62,0,.7,.05,'triangle',88);T(300,.95,.5,.012,'sine',210)}if(k=='whale'){T(190,0,.8,.05,'sine',320);T(320,.8,.9,.045,'sine',150)}if(k=='plop'){T(230,0,.13,.07,'sine',75);T(520,.06,.08,.025,'sine',240)}if(k=='lift')T(400,0,.22,.07,'sine',900);if(k=='no')T(240,0,.12,.09,'sine',180);
   if(k=='bell'){T(1318,0,.5,.07,'sine');T(2637,0,.3,.03,'sine')}if(k=='win')[523,659,784,1047,784,1047].forEach((f,i)=>T(f,i*.13,.3,.12))}};
-addEventListener('pointerdown',()=>Sound.wake());
+for(const k of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(k,()=>Sound.wake(),{capture:true,passive:true}); // an iPhone counts a finger lifting, never a finger going down
+
 // ---- the game. b is what one person has done with a harbor
 const board=(P,R)=>({s:start(P,P.berths||R.berths),hist:[],undos:0,hints:0,extra:false,bumps:0,fin:false,h:0});
 const helpOf=(b,R)=>(R.undo=='free'?0:b.undos)+b.hints+(b.extra?2:0),bellsFor=h=>Math.max(1,5-h),bellsOf=g=>bellsFor(helpOf(g.b[g.turn],g.R)),B=(g=G())=>g.b[g.turn];
@@ -597,7 +598,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());document.fonts?.load?.('800 56px Outfit').catch(()=>{});hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.20 (Jan 1)';window.TXVER=VER;
+const VER='0.21 (Jan 1)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

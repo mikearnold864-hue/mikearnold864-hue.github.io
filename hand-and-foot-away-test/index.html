@@ -5,7 +5,7 @@
 <title>Hand &amp; Foot Away</title>
 <meta name="claude:search" content="Hand &amp; Foot Away, a playable Hand and Foot card game in the Canasta family. Build books of seven with a partner, play your hand and then your foot, against friendly computer characters or people on the same device. Standard and H&amp;F+ house rules, a season, themes and practice.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#3a424b"><meta name="description" content="Demo version of Hand &amp; Foot Away, a partner card game by TrixOn Games.">
-<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><script src="/legal.js" data-year="2026" data-uses="digits" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hand &amp; Foot Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -369,13 +369,14 @@ function cardS(c,sm){const k=c%54+(sm?'s':'');if(face1[k])return face1[k];const 
 const BACK=`<svg viewBox="0 0 100 134" aria-hidden="true">${EDGE}<rect x="6" y="6" width="88" height="122" rx="5" class="bkd"/><rect x="10" y="10" width="80" height="114" rx="4" class="bk"/><rect x="10" y="10" width="80" height="114" rx="4" fill="url(#lat)" stroke="url(#gold)" stroke-width="1.800"/><circle cx="50" cy="67" r="25" class="bkd" stroke="url(#gold)" stroke-width="2.500"/><circle cx="50" cy="67" r="20.500" fill="none" stroke="url(#gold)" stroke-width=".800"/><g stroke="#10151b" stroke-width="1.600"><rect x="-8" y="-11" width="16" height="22" rx="2.500" transform="translate(55 68) rotate(14)" class="bk"/><rect x="-8" y="-11" width="16" height="22" rx="2.500" transform="translate(45 66) rotate(-12)" fill="#fbefcf"/></g></svg>`;
 const cd=(c,x='')=>`<span class="c ${x}" role="img" aria-label="${nameOf(c)}">${cardS(c)}</span>`,cid=(r,s=0,d=0)=>d*54+(r==14?52:s*13+r-1),bk=(x='')=>`<span class="c ${x}">${BACK}</span>`;
 // ---- sound
-const Sound={ctx:null,noise:null,wake(){try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume();window.Tunes?.start(this.ctx,()=>A,save,'chords')}catch(e){}},
+const Sound={ctx:null,noise:null,wake(){try{if(navigator.audioSession)navigator.audioSession.type=A.sound||A.music?'playback':'auto'}catch(e){}try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume();window.Tunes?.start(this.ctx,()=>A,save,'chords')}catch(e){}},
  tone(f,d,len,vol,type='triangle',to=f){const c=this.ctx,at=c.currentTime+d,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(to,at+len);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(c.destination);o.start(at);o.stop(at+len+.02)},
  play(k){if(!A.sound||!this.ctx||this.ctx.state!='running')return;const T=(...a)=>this.tone(...a);
   if(k=='tap')T(520,0,.05,.05);if(k=='card'){T(900,0,.04,.09,'square',400);T(210,.01,.07,.18,'sine',110)}if(k=='flip'){T(500,0,.06,.08,'triangle',1100);T(210,.05,.07,.15,'sine',110)}
   if(k=='clear')[523,659,784,1047].forEach((f,i)=>T(f,i*.08,.22,.14));if(k=='them')[392,494,587].forEach((f,i)=>T(f,i*.09,.2,.09));if(k=='last')[660,660].forEach((f,i)=>T(f,i*.2,.16,.13));
   if(k=='win')[523,659,784,1047,784,1047].forEach((f,i)=>T(f,i*.13,.34,.15));if(k=='lose')[440,392,349].forEach((f,i)=>T(f,i*.18,.34,.1))}};
-addEventListener('pointerdown',()=>Sound.wake());
+for(const k of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(k,()=>Sound.wake(),{capture:true,passive:true}); // an iPhone counts a finger lifting, never a finger going down
+
 const moves=()=>A.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- moving between screens
 function show(s){clearTimeout(timer);A.screen=s;for(const x of SCREENS)$(x).hidden=x!=s;$('play').hidden=s!='play';scrollTo(0,0);
@@ -572,7 +573,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.31 (Jan 1)';window.TXVER=VER;
+const VER='0.32 (Jan 1)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);

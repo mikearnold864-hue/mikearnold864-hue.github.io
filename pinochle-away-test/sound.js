@@ -1,7 +1,8 @@
 /* © 2026 TrixOn Games. All rights reserved. TrixOn Games™ and the TrixOn logo are trademarks of TrixOn Games. The original artwork, characters, logos, text, sounds and code in this game may not be copied, changed or redistributed without written permission. Fonts and other third-party software belong to their owners and are used under license. */
 // Every sound is made here in the browser: cards, chimes, and fanfares.
 const Snd={on:true,mus:true,ctx:null,
- wake(){try{if(!this.ctx){const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.out=c.createDynamicsCompressor();this.out.threshold.value=-14;this.out.connect(c.destination);this.fx=c.createGain();this.fx.gain.value=.9;this.fx.connect(this.out);
+ // an iPhone is told that this is a game with sound, so the Silent switch does not mute it. The volume buttons still do
+ wake(){try{if(navigator.audioSession)navigator.audioSession.type=this.on||this.mus?'playback':'auto'}catch(e){}try{if(!this.ctx){const c=this.ctx=new(window.AudioContext||window.webkitAudioContext)();this.out=c.createDynamicsCompressor();this.out.threshold.value=-14;this.out.connect(c.destination);this.fx=c.createGain();this.fx.gain.value=.9;this.fx.connect(this.out);
    const n=c.sampleRate*1.9|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}this.rv=c.createConvolver();this.rv.buffer=b;const w=c.createGain();w.gain.value=.32;this.rv.connect(w).connect(this.out);
    this.noise=c.createBuffer(1,c.sampleRate,c.sampleRate);const q=this.noise.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;}
   if(this.ctx.state!='running')this.ctx.resume();this.music()}catch(e){}},

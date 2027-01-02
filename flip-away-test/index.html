@@ -4,7 +4,7 @@
 <title>Flip Away</title>
 <meta name="claude:search" content="Flip Away, a playable two-player board game. Trap a line of the other player's discs and flip them to your color, against friendly computer characters or another person on the same device. Navy and copper board with other themes, a season, house rules, practice and how to play pages. Also known as Reversi.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#17305a"><meta name="description" content="Demo version of Flip Away, a disc flipping board game by TrixOn Games.">
-<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><script src="/legal.js" data-year="2026" data-uses="online" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Flip Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -304,14 +304,15 @@ const alive=g=>!!g&&!(g.over&&g.done);
 const PT=()=>net()&&lesson<0?A.net.paint^A.net.me:A.paint,ink=p=>(p^PT())?'L':'D',disc=(p,x='',st='')=>`<span class="disc ${ink(p)} ${x}"${st?` style="${st}"`:''}></span>`;
 const PAD=x=>`<svg class="lk ${x}" viewBox="0 0 20 22" aria-hidden="true"><path d="M5 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#5a3a00" stroke-width="3"/><rect x="2" y="9" width="16" height="12" rx="3" fill="#ffd76a" stroke="#5a3a00" stroke-width="1.500"/></svg>`;
 // ---- sound
-const Sound={ctx:null,wake(){try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume()}catch(e){}},
+const Sound={ctx:null,wake(){try{if(navigator.audioSession)navigator.audioSession.type=A.sound||A.music?'playback':'auto'}catch(e){}try{this.ctx??=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!='running')this.ctx.resume()}catch(e){}},
  tone(f,d,len,vol,type='triangle',to=f){const c=this.ctx,at=c.currentTime+d,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(to,at+len);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(c.destination);o.start(at);o.stop(at+len+.02)},
  play(k,n=0){if(!A.sound||!this.ctx||this.ctx.state!='running')return;const T=(...a)=>this.tone(...a);
   if(k=='tap')T(520,0,.05,.05);if(k=='disc'){T(1300,0,.05,.1,'square',600);T(220,.01,.09,.25,'sine',90)}
   if(k=='flip'){const f=392*2**([0,2,4,7,9][n%5]/12+(n/5|0));T(Math.min(f,2400),0,.13,.13)}
   if(k=='lock'){T(900,0,.05,.12,'square',500);[784,1175].forEach((f,i)=>T(f,.08+i*.09,.22,.13))}if(k=='big')[523,659,784,1047].forEach((f,i)=>T(f,i*.07,.2,.13));if(k=='skip')[330,294].forEach((f,i)=>T(f,i*.14,.2,.11));if(k=='count')T(500+n*9,0,.04,.06);
   if(k=='win')[523,659,784,1047,784,1047].forEach((f,i)=>T(f,i*.13,.34,.15));if(k=='lose')[440,392,349].forEach((f,i)=>T(f,i*.18,.34,.1))}};
-addEventListener('pointerdown',()=>Sound.wake());
+for(const k of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(k,()=>Sound.wake(),{capture:true,passive:true}); // an iPhone counts a finger lifting, never a finger going down
+
 const moves=()=>A.motion&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---- moving between screens
 const halt=()=>{clearTimeout(timer);ticks.forEach(clearTimeout);ticks=[]};
@@ -577,7 +578,7 @@ function boot(d){if(!d?.R)try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script>
 <script>{
-const VER='0.29 (Jan 1)';window.TXVER=VER;
+const VER='0.30 (Jan 1)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
 const tall=()=>{const on=installed&&/iPhone/.test(navigator.userAgent)&&innerWidth==screen.width&&screen.height-innerHeight<120;document.documentElement.classList.toggle('app',on);document.documentElement.style.setProperty('--full',screen.height+'px')};tall();addEventListener('resize',tall);
