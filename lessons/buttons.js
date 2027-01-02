@@ -40,9 +40,12 @@
   function remind(yes) { clearTimeout(hide); tip.hidden = !yes; if (yes) hide = setTimeout(function () { tip.hidden = true; }, 30000); }
   function sound() { snd.textContent = isOn() ? 'Turn sound off' : 'Turn sound on'; if (isOn()) remind(false); }
   if (snd && top) {
-    css.textContent += '.sm3 [data-a=sound][aria-pressed=false]{background:#ffd034}#top .sof{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;white-space:nowrap;background:#ffd034;color:#1b2a49;border-radius:22px;min-height:46px;padding:0 18px;font-weight:700;font-size:16px;box-shadow:0 4px 0 #c9920e}#top .sof[hidden]{display:none}';
+    css.textContent += '.sm3 [data-a=sound][aria-pressed=false]{background:#ffd034}#top .sof{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:10px;white-space:nowrap;background:#ffd034;color:#1b2a49;border-radius:22px;min-height:46px;padding:0 18px;font-weight:700;font-size:16px;box-shadow:0 4px 0 #c9920e}#top .sof[hidden]{display:none}#top .sof.nov{max-width:88vw;width:max-content;white-space:normal;padding:8px 18px;line-height:1.25;text-align:center}';
     tip = D.createElement('button'); tip.className = 'sof'; tip.hidden = true; tip.setAttribute('data-a', 'sound'); tip.textContent = 'Sound is off. Tap to turn it on'; top.appendChild(tip);
     snd.setAttribute('aria-label', 'Sound'); sound();
+    // app.js says after each spoken line whether its voice loaded. Words without a voice look like a broken lesson, so this says what is wrong.
+    var nov = D.createElement('div'); nov.className = 'sof nov'; nov.hidden = true; nov.setAttribute('role', 'status'); nov.textContent = 'The storyteller’s voice isn’t loading. Check the internet, then open the lesson again'; top.appendChild(nov);
+    addEventListener('voice', function (e) { nov.hidden = e.detail || !isOn(); if (!nov.hidden) remind(false); });
     new MutationObserver(sound).observe(snd, { attributes: true, attributeFilter: ['aria-pressed'] });
     var was = top.hidden;
     new MutationObserver(function () { if (top.hidden !== was) { was = top.hidden; remind(!was && !isOn()); } }).observe(top, { attributes: true, attributeFilter: ['hidden'] });

@@ -86,6 +86,13 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **"Pillar of fire"** and every "fire": `phon()` says the long i right now, in lines recorded after Jan 1 2027.
 - When something is wrong in one lesson, check and fix it in all of them.
 
+- Food or things on the ground are picked up from the ground: kneel, reach down, lift, then basket or mouth. Nothing appears in a standing person's hand, and baskets don't drift. `gather()`, `taste()` and `setBasket()` in Wanderings' `world.js` do this.
+- Nobody walks through a rock, tent or tree. When people spread out past something big, give them a lane in front of it (see Wanderings stop 2).
+- The last story picture must still be true behind the hand signal (Joshua stays on the rock, Moses doesn't come back).
+- When one stop shows two places, give it `set: () => ...` in `S[i]` so the picture fades between them. Without it people turn and slide at the change.
+- A signal's wrists and cuffs stay outside the robe for all four children. `walker.elf = [left, right]` brings an elbow forward.
+- A voice file that fails to load is tried again and never remembered as silent. `app.js` sends a `voice` event, and `lessons/buttons.js` shows the message.
+
 ## Story
 
 - **The lessons run in sequence and never overlap** (Mike, Jan 1 2027). Each one starts where the last one ended. Old Testament: 1 Beginnings, 2 Deliverance (the Moses lesson, folder `follow-the-steps-test`), 3 Wanderings, 4 Promised Land, 5 Kingdoms, 6 Captivity. The New Testament lessons have their own numbers, 1 to 5. Deliverance ends with the singing by the sea, and Wanderings starts there with Manna and Rock. It used to tell the basket, the bush and the Passover again.
