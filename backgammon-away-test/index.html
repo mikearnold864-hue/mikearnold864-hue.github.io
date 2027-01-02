@@ -3,7 +3,7 @@
 <html lang="en"><head><meta charset="utf-8"><script>/* older browsers get old.html */if((![].at||!window.structuredClone)&&!/old.html/.test(location.pathname))location.replace("old.html"+location.search+location.hash)</script><script src="/feedback-shot.js" defer></script>
 <title>Backgammon Away</title>
 <meta name="robots" content="noindex"><meta name="theme-color" content="#4A2A12"><meta name="description" content="Demo version of Backgammon Away, a board game by TrixOn Games.">
-<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><script src="/legal.js" data-year="2026" data-uses="digits online" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><script src="/homescreen.js" defer></script><script src="/playas.js" defer></script><script src="/legal.js" data-year="2026" data-uses="digits online" defer></script><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Backgammon Away"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -518,7 +518,7 @@ const AV=[null,
  ['retriever','Golden retriever','Happy win or lose'],
  ['parrot','Parrot','Waiting on his ship to come in'],
  ['butterfly','Butterfly','Beautiful, spreading happiness'],
- ['frog','Frog','Always hopping around']];
+ ['frog','Frog','Always hopping around'],['heart','Heart','Plain and simple, full of love']];
 const avatar=(i,mood)=>PIC(AV[i][0],mood);
 const FACE=[null,'judy','jerry','ross','helga','harv','rudy','jules','mimi','nashon','popsie','steve','brooks','patrice','mayor','larry'];
 [...FACE,...AV.map(v=>v&&v[0])].forEach(f=>{if(f)new Image().src=`faces/${f}.webp`});
@@ -1193,7 +1193,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>pack());hot?.ready?hot.ready(bo
 .over #fbt{height:104px}.fbw{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--i);border-radius:14px;overflow:hidden}.fbw button{min-height:48px;font-size:16px;font-weight:700;padding:4px}.fbw [aria-pressed=true]{background:var(--i);color:#fff}.over .fberr{color:#A3122A;font-weight:700}
 </style>
 <script>{
-const VER='0.45 (Jan 1)';window.TXVER=VER;
+const VER='0.46 (Jan 2)';window.TXVER=VER;
 const sheet=(html,label)=>{const o=document.createElement('div');o.className='over';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);o.innerHTML='<div>'+html+'</div>';document.body.append(o);return o};
 const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad/.test(navigator.userAgent);
 // An iPhone Home Screen app reports a height that leaves out the status bar, which left a bare strip at the bottom

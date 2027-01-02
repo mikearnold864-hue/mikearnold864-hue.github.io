@@ -49,3 +49,6 @@ An iPhone lets a page make sound only when a finger lifts or on a click, never w
 `mail-away-new-test/` is the next Mail Away (0.28.1, with the daily route; the older one is 0.27.1) at an address nothing links to. It keeps its own saved games (`mailawaynew1...`) and offline copy (`mail-away-new`), so it can't disturb `mail-away-test/`. When it replaces that one, change those names back to `mailaway1...` and `mail-away`.
 
 Both versions share one master list, `tools/mail-away/topics.txt`. Change it there, run `node tools/mail-away/build.cjs`, then rebuild `old.html`. Add new topics at the end: saved games remember a topic by its place in the list. A new route skips the topics of the player's last 8 routes and the words of the last 4. Each topic has 15 or more words (Months has 12) and never deals a set it dealt the last 15 times it came up.
+
+## Play as: "Choose for me"
+`/playas.js` adds the "Choose for me" button to every game's Play as page. Load it once in the head, after homescreen.js: `<script src="/playas.js" defer></script>`. It looks for `.avs button[data-av]` (or Pinochle's `.av button[data-i]`) and presses one at random. The plain Heart is the last entry in each game's `AV` list (picture `faces/heart.webp`, made by `tools/characters/heart.py`). Add new characters after it, never before, because saved choices are stored by number.
