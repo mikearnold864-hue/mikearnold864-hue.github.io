@@ -22,6 +22,7 @@ Apps that aren't games go on the hidden Demo apps tab (the site with `#apps` on 
 
 - Pickle Away is in `pickle-away-test/`: `rules.js` is what a group is and who may do what, `app.js` is the screens. `pickle/` is the address in invites, so a text shows a picture to tap; it passes the code on to the app. After any change, raise the `?v=` number in `index.html` and at the top of `app.js`, so nobody gets half of an old version. `robin.js` works out the round robin games in the browser, and `rules.js` checks them. The live groups run in `online-table/src/club.js`. After changing `rules.js`, run `npm run rules` in `online-table`, then `npm run dev` and `node check-club.mjs`.
 - Pickle Away's Locations page lists the group's courts (`places` in `rules.js`) for every member. A member's request for a new one waits in `reqs` until the leader or an admin adds or declines it.
+- `pickle-team/` is the address the leader or an admin sends so a different group can start its own empty Pickle Away (Members, Start a new group). It opens the app at `#new` and carries nothing about the group it came from.
 - Alerts: `pickle-away-test/sw.js` shows them and `online-table/src/push.js` sends them. The signing key makes itself the first time and lives only in the service's own storage. The manifest has no `start_url` on purpose: an iPhone's Home Screen icon then opens the address showing when it was added, which signs that person in.
 
 ## Feedback and screenshots
