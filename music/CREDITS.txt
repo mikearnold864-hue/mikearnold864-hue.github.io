@@ -1,0 +1,8 @@
+Recorded notes for the card game music (/music.js), all public domain (Creative Commons CC0), trimmed and softened by TrixOn Games.
+
+Guitar: Spanish classical guitar, FreePats project, recorded by roberto@zenvoid.org
+  https://github.com/freepats/spanish-classical-guitar
+Piano and marimba: Versilian Community Sample Library, Versilian Studios LLC (Kawai grand piano, soft; marimba, soft mallets)
+  https://github.com/sgossner/VCSL
+
+The number in each file's name is its note (60 is middle C). The tunes themselves are original.
