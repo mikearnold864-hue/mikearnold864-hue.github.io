@@ -48,6 +48,7 @@ def phon(t,lang='en-us'):
     p=K().tokenizer.phonemize(t,'en-us')
     p=re.sub('bjˈuːɾ[iɪ]f','bjˈuːtəf',p) # beautiful: without this the voices drop the t and say "byoo-ee-ful"
     p=re.sub('dʒ(?=ˈɔɪ)','ʤ',p);p=p.replace('ɔɪ','Y') # the "oy" sound: otherwise joy comes out as "jolly" and "a baby boy" as "a baby by" (Trixi, Jan 1 2027)
+    p=p.replace('pˈɪlɚɹ ʌv fˈaɪɚ','pˈɪləɹ ˌʌv fˈIəɹ').replace('fˈaɪɚ','fˈIəɹ') # "pillar of fire": the same kind of slip as the "oy" sound, the long i in fire came out wrong (Mike, Jan 1 2027)
     p=p.replace('bɑːɹnˈɑːbəz','bˈɑːɹnəbəs');p=re.sub('fɪlˈɪpi(?!ə)','fˈɪlɪpaɪ',p);p=p.replace('sˈiːləz','sˈaɪləs') # names: BARN-a-bas, PHIL-i-pie and SY-lus (Trixi and Mike, Jan 1 2027), not barn-A-bas and Phil-I-ppi
     for a,b in(('ɡˈɛθsɪmˌeɪn','ɡɛθsˈɛməni'),('pˈɪleɪt','pˈaɪlət'),('sˈaɪsɹɚ','sˈɪsəɹə'),('sˈaɪsɹə','sˈɪsəɹə'),('næftˈɑːli','nˈæftəlˌaɪ')):p=p.replace(a,b) # geth-SEM-uh-nee, PIE-lut, SIS-er-uh, NAF-tuh-lie
     if t.startswith('Hooray'):p=re.sub('^h\\S*?(?=!)','huːɹˈeɪ',p)
@@ -136,6 +137,7 @@ for k,v in J['lines'].items():
     if k[:2] in('1-','2-') and v['who']!='Scripture' or k in('0-1','3-1','7-3'):
         w={'Father':'father','Moses':'moses'}.get(v['who'])
         for d,g in((('voice',w),) if w else (('voice','grace'),('voice2','thomas'))):P['wanderings',f'{d}/{k}']=[(g,v['t'])]
+for d,w in(('voice','grace'),('voice2','thomas')):P['wanderings',d+'/7-2']=[(w,J['lines']['7-2']['t'])]  # "pillar of fire"
 # Jesus Ministers: every line is recorded here, apart from the shared 9- lines, which come from Jesus Comes
 SPD={'3-6':.82,'8-6':.86,'3-4':1.08,'6-7':1.06,'6-4':.94,'6-6':.92,**{f'p-{k}':.92 for k in range(1,7)}}
 for k,v in json.load(open(R+'follow-the-steps-jesus-ministers-test/script.json'))['lines'].items():

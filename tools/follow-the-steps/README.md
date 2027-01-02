@@ -78,6 +78,12 @@ Look at close-up pictures of every scene at several moments, not only the wide v
 - **Huge things are far away and tower over people:** the ark and the Tower of Babel. Give such a shot a second one for upright phones (`tall` in Beginnings' world.js).
 - **No head or cloth through a roof.** Measure the tent at the place where the person stands, not at its pole.
 - **The "oy" sound:** "a baby boy" came out as "a baby by". `phon()` now says it right, but only in lines recorded after Jan 1 2027. Speech recognizers guess the right word from the sentence, so compare the sounds themselves (pocketsphinx, the same line lined up with "boy" and with "by").
+- **Nobody walks in place, in any stop** (Mike, Jan 1 2027). Calling `place()` twice in one frame set the legs walking for good. `step0()` and `step1()` beside `go2()` in every lesson's world.js now take the first call's walk back. `kit/march.cjs <lesson folder> ...` plays every stop (before the story, each line, the signal, the wide view, and a restart) and lists anyone who walks on the spot. It should say "fine" for every lesson.
+- **`go2()` really walks.** `calm()` cleared the walk every frame, so people slid along with still legs. `go2()` now keeps its own walk from frame to frame.
+- **Paused means still** (Mike, Jan 1 2027). People kept turning after Pause. Anything that eases a little each frame must do nothing while `World.paused`. `place()`, `go2()`, `steer()` and the child look after this. `kit/pause.cjs <lesson folder> ...` pauses twelve times in each line and lists anyone who turns or moves.
+- **Something carried stays as long as its carriers do.** The pole in Spying was hidden during the hand signal while the men stood there. Nothing that is set down may float either: at the camp the pole rests on two forked posts.
+- **People with something to bring wait nearby with it,** then bring it. Don't start them at the table and send them out and in again (Tabernacle).
+- **"Pillar of fire"** and every "fire": `phon()` says the long i right now, in lines recorded after Jan 1 2027.
 - When something is wrong in one lesson, check and fix it in all of them.
 
 ## Story
