@@ -20,12 +20,9 @@ function hit(kind,m,t,v,stop){var c=ctx,L=NOTES[kind],x=L[0],s=c.createBufferSou
  s.buffer=b.b;s.playbackRate.value=Math.pow(2,(m-x[1])/12);g.gain.setValueAtTime(v,t);if(stop)g.gain.setTargetAtTime(0,t+stop,.18);s.connect(g);g.connect(bus);s.start(t,b.from);if(stop)s.stop(t+stop+1.2)}
 
 // ---- the music: simple guitar chords, one a bar, lowest note first. No melody, and nothing higher than the open top string (E, 64)
-var SETS={
- // only the notes of the open strings, E A D G B E
- open:{C:{G:[43,50,55,59,62],Em:[40,47,52,55,59,64],A:[45,52,55,62,64],D:[50,57,62,64]},song:'G Em A D G Em D G G Em A D G Em D G Em G A D Em G A D G Em A D G Em D G'.split(' ')},
- // the plain chords E, A, D, G and B
- plain:{C:{E:[40,47,52,56,59,64],A:[45,52,57,61,64],D:[50,54,57,62],G:[43,50,55,59,62],B:[47,54,59,63]},song:'A D A E A D E A A D A E A D E A G D A E D A B E A D A E A D E A'.split(' ')}};
-function chord(n){var S=SETS[window.TUNES_SET]||SETS.plain;return S.C[S.song[n%S.song.length]]}
+var CHORDS={E:[40,47,52,56,59,64],A:[45,52,57,61,64],D:[50,54,57,62],G:[43,50,55,59,62],B:[47,54,59,63]},
+ SONG='A D A E A D E A A D A E A D E A G D A E D A B E A D A E A D E A'.split(' ');
+function chord(n){return CHORDS[SONG[n%SONG.length]]}
 function strum(k,t,v,up){var s=k.slice(1),i;if(up)s=s.reverse().slice(0,3);for(i=0;i<s.length;i++)hit('guitar',s[i],t+i*.022,v*(up?.7:1),.9)}
 // each plays one bar at time t and answers how long the bar lasts
 var BAR={
