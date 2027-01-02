@@ -34,7 +34,7 @@ if WHO!='pups':
 else:
     PUPS=[  # name, ears, fluff, eyes, collar
      ('Minnie','hang',1.5,'#6a4022','#f2699c'),('Waffles','hang',1.1,'#7a4a22','#2f7fd6'),('Scout','hang',.5,'#6e4220','#2c9a58'),('Banjo','semi',1.2,'#8a5428','#f09a1c'),
-     ('Tater','semi',.5,'#5e3a20','#2aa7a7'),('Freckles','hang',.4,'#6a4022','#d3121f'),('Cocoa','hang',.9,'#a8702c','#f4c531'),('Cotton','up',1.3,'#5a3820','#4f63d2'),
+     ('Tater','semi',.5,'#5e3a20','#2aa7a7'),('Freckles','hang',.4,'#6a4022','#d3121f'),('Hershey','hang',.9,'#a8702c','#f4c531'),('Cotton','up',1.3,'#5a3820','#4f63d2'),
      ('Maple','up',.9,'#7a4a22','#7a3fb0'),('Ranger','up',1.0,'#5fb0e6','#e8572a')]
     k=int(args['only']);NAME,EARS,FL,EYE,COL=PUPS[k]      # one puppy each run, since every one has its own shape
     MS=MS[:MS.index('V,T=grid(dog')].replace('os.path.dirname(os.path.abspath(__file__))','HERE').replace("SRC=open(os.path.join(HERE,'cats.py')).read()","SRC=CS")
