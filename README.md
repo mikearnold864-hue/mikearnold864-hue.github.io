@@ -14,7 +14,7 @@ Everything for children (Ark Away, every Follow the Steps lesson, and any new on
 
 ## Stray Away
 
-`stray-away-test/`: edit `index.html` directly and raise `VER` with every update. `boards.js` holds every puzzle (500 levels, 104 season, 180 daily). Saves under `strayaway1`. Levels are remembered by their place in the list, so add new ones at the end and never reorder them. The tools that made the boards, cats, logo and quilts are in `tools/stray-away/`.
+`stray-away-test/`: edit `index.html` directly and raise `VER` with every update. `boards.js` holds every puzzle (500 levels, 104 season, 180 daily). Saves under `strayaway1`. Levels are remembered by their place in the list, so add new ones at the end and never reorder them. Max the Dog can take every patch instead of the cats (`A.pet`, chosen under Play as, in a new game or in Settings): write new words for cats, and `W` changes them for Max. The tools that made the boards, cats, Max, logo and quilts are in `tools/stray-away/`.
 
 ## Demo apps
 
