@@ -8,7 +8,17 @@
     app = matchMedia('(display-mode:standalone)').matches || N.standalone === true,
     IOS = /iPhone|iPad|iPod/.test(UA) || (N.platform === 'MacIntel' && N.maxTouchPoints > 1), AND = /Android/.test(UA),
     inside = /FBAN|FBAV|Instagram|; wv\)/.test(UA) || (IOS && !/Safari\//.test(UA)),
-    offer = null, box = null, was = null, chip = null;
+    offer = null, box = null, was = null, chip = null, hub = app && other();
+  if (hub) app = false;
+  // Opened from an icon, but not this app's own: the icon is for the front page or another app, and the person came here from there.
+  // The first page of the visit is remembered, because a reload or a trip back to the front page would lose it. /pickle/ only passes invites on
+  function other() {
+    var dir = location.pathname.replace(/[^\/]*$/, ''), from = dir, r = D.referrer, first = '';
+    if (r.indexOf(location.origin + '/') === 0) from = r.slice(location.origin.length).replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+    if (from === '/pickle/') from = dir;
+    try { first = sessionStorage.getItem('a2first'); if (!first) sessionStorage.setItem('a2first', from); } catch (e) { }
+    return (first || from) !== dir;
+  }
   function T(en, es) { return ES ? es : en; }
   function meta(s, a) { var e = D.querySelector(s); return e ? e.getAttribute(a) : ''; }
   function safe(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -51,13 +61,14 @@
   function li(a, b) { return '<li><b>' + a + '</b>' + (b || '') + '</li>'; }
   // o.note replaces the line under the steps, o.url is a link to offer for copying
   function steps(o) {
-    var s, n = o.note, url = o.url || (inside ? location.origin + location.pathname.replace(/old\.html$/, '') : '');
+    var s, BROW = IOS ? 'Safari' : AND ? 'Chrome' : T('your browser', 'tu navegador'), n = o.note, url = o.url || (inside || hub ? location.origin + location.pathname.replace(/old\.html$/, '') : '');
     if (inside) s = li(T('Copy the link below.', 'Copia el enlace de abajo.')) + li(T('Open ' + (IOS ? 'Safari' : 'Chrome') + ' and paste it in.', 'Abre ' + (IOS ? 'Safari' : 'Chrome') + ' y pégalo.')) + li(T('Tap ' + ADD + ' there.', 'Toca ' + ADD + ' ahí.'), T('This app you’re in can’t add icons.', 'La app en la que estás no puede añadir íconos.'));
+    else if (hub) s = li(T('Copy the link below.', 'Copia el enlace de abajo.')) + li(T('Open ' + BROW + ' and paste it in the address bar.', 'Abre ' + BROW + ' y pégalo en la barra de direcciones.')) + li(T('Tap ' + ADD + ' there.', 'Toca ' + ADD + ' ahí.'), T('You opened ' + safe(NAME) + ' from another icon, and that one can’t add icons.', 'Abriste ' + safe(NAME) + ' desde otro ícono, y ese no puede añadir íconos.'));
     else if (IOS) s = li(T('Tap the Share button.', 'Toca el botón Compartir.') + SHARE, /CriOS/.test(UA) ? T('It’s beside the web address.', 'Está junto a la dirección web.') : T('It may be behind the ••• button.', 'Puede estar detrás del botón •••.')) +
       li(T('Tap Add to Home Screen.', 'Toca Agregar a Inicio.'), T('You may need to scroll down or tap More to find it.', 'Quizás tengas que bajar o tocar Más para verlo.')) + li(T('Tap Add.', 'Toca Agregar.'), T('If you see Open as Web App, leave it on.', 'Si ves Abrir como app web, déjalo activado.'));
     else if (AND) s = li(T('Open your browser’s menu.', 'Abre el menú del navegador.'), T('Look for ⋮ at the top, or ☰ at the bottom.', 'Busca ⋮ arriba o ☰ abajo.')) + li(T('Tap Add to Home screen.', 'Toca Agregar a la pantalla principal.'), T('It may say Install app.', 'Puede decir Instalar app.')) + li(T('Tap Install or Add.', 'Toca Instalar o Agregar.'));
     else s = li(T('In Chrome or Edge, click the install button.', 'En Chrome o Edge, haz clic en el botón de instalar.'), T('It’s at the right end of the address bar.', 'Está al final de la barra de direcciones.')) + li(T('In Safari on a Mac, open the File menu.', 'En Safari en una Mac, abre el menú Archivo.'), T('Then choose Add to Dock.', 'Luego elige Agregar al Dock.'));
-    if (n === undefined) n = !IOS || inside ? '' : STORY ? T('The icon keeps its own sticker book, so stickers earned here won’t show there.', 'El ícono guarda su propio libro de calcomanías, así que las de aquí no aparecerán allí.') : T('The icon keeps its own scores, so add it before you start a season.', 'El ícono guarda sus propios puntos.');
+    if (n === undefined) n = !IOS || inside || hub ? '' : STORY ? T('The icon keeps its own sticker book, so stickers earned here won’t show there.', 'El ícono guarda su propio libro de calcomanías, así que las de aquí no aparecerán allí.') : T('The icon keeps its own scores, so add it before you start a season.', 'El ícono guarda sus propios puntos.');
     open(ES ? 'Añade ' + safe(NAME) + ' a tu pantalla' : 'Add ' + safe(NAME) + ' to your ' + (IOS || AND ? 'Home Screen' : 'computer'), '<ol>' + s + '</ol>' + (n ? '<p>' + n + '</p>' : ''),
       (url ? '<button type="button" data-x="copy" data-u="' + safe(url) + '">' + T('Copy link', 'Copiar enlace') + '</button>' : '') + '<button type="button" data-x="now" hidden>' + T('Add it now', 'Añadir ahora') + '</button>');
   }
@@ -72,7 +83,7 @@
       T('To add it to another phone, tablet or computer, open this address in its browser, then tap ' + ADD + ':', 'Para añadirlo a otro teléfono, tableta o computadora, abre esta dirección en su navegador y toca ' + ADD + ':') + '<br><b style="overflow-wrap:anywhere">' + safe(site) + '</b></p>');
   }
   function start(o) { if (app) here(); else if (offer) ask(); else steps(o || {}); }
-  W.addToHome = start;
+  W.addToHome = start; start.hub = hub;
 
   W.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offer = e; var b = box && box.querySelector('[data-x=now]'); if (b) b.hidden = false; });
   W.addEventListener('appinstalled', function () {
@@ -81,6 +92,7 @@
   });
 
   D.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.bAdd')) start(); });
+  if (hub) try { localStorage.removeItem(KEY); } catch (e) { } // older versions took the other icon for this app's own
   if (app) { mark(); D.documentElement.classList.add('a2no'); return; } // already opened from its icon, so no button on the title screen
 
   // The button on the title screen: in the row of small buttons in a Follow the Steps lesson, and opposite "Play as" everywhere else
