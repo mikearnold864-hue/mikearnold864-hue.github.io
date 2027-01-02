@@ -8,7 +8,8 @@ const no=m=>{throw new No(m)};
 export const uid=()=>crypto.randomUUID().replace(/-/g,'').slice(0,10);
 export const plus=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
 export const dow=d=>(new Date(d+'T00:00:00Z').getUTCDay()+6)%7;
-export const monday=d=>plus(d,-dow(d));
+// Days are saved as 0 for Monday to 6 for Sunday, but every week on screen runs Sunday to Saturday: WEEK is that order.
+export const monday=d=>plus(d,-dow(d)),sunday=d=>plus(d,-(dow(d)+1)%7),WEEK=[6,0,1,2,3,4,5],inWeek=l=>WEEK.filter(d=>l.includes(d));
 export const isDate=d=>typeof d=='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d+'T00:00:00Z'))&&plus(d,0)==d;
 export const todayIn=tz=>{try{return new Date().toLocaleDateString('en-CA',{timeZone:tz})}catch(e){return new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'})}};
 export const clock=m=>{const h=Math.floor(m/60)%24;return(h%12||12)+(m%60?':'+String(m%60).padStart(2,'0'):'')+(h<12?' am':' pm')};
@@ -69,7 +70,9 @@ export const HOLIDAYS=[['ny','New Year’s Day'],['mlk','MLK Day'],['pres','Pres
 const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return`${y}-${String(Math.floor(n/31)).padStart(2,'0')}-${String(n%31+1).padStart(2,'0')}`};
 export const holiday=d=>{const md=d.slice(5),m=+d.slice(5,7),n=+d.slice(8),w=dow(d),k=Math.ceil(n/7),f={'01-01':'ny','06-19':'june','07-04':'jul4','11-11':'vets','12-24':'eve','12-25':'xmas','12-31':'nye'}[md];if(f)return f;
   if(w==0){if(m==1&&k==3)return'mlk';if(m==2&&k==3)return'pres';if(m==5&&n>24)return'mem';if(m==9&&k==1)return'labor';if(m==10&&k==2)return'colu'}if(m==11&&w==3&&k==4)return'thx';if(m==11&&w==4&&n>22&&n<30)return'fri';return w==6&&d==easter(+d.slice(0,4))?'easter':''};
-export const falls=(r,d)=>!(r.hol?.length&&r.hol.includes(holiday(d)))&&d>=r.from&&(!r.to||d<=r.to)&&r.days.includes(dow(d))&&!r.skip.includes(d)&&(r.every!=2||Math.round((Date.parse(monday(d))-Date.parse(monday(r.from)))/6048e5)%2==0);
+// Every other week counts Sunday to Saturday weeks from the first one played. Times made before that (no sun mark) keep counting from Monday, so their dates don't move.
+const week1=r=>{let d=r.from;while(!r.days.includes(dow(d)))d=plus(d,1);return sunday(d)},odd=(r,d)=>Math.round((Date.parse(r.sun?sunday(d):monday(d))-Date.parse(r.sun?week1(r):monday(r.from)))/6048e5)%2!=0;
+export const falls=(r,d)=>!(r.hol?.length&&r.hol.includes(holiday(d)))&&d>=r.from&&(!r.to||d<=r.to)&&r.days.includes(dow(d))&&!r.skip.includes(d)&&(r.every!=2||!odd(r,d));
 const slot=(r,d)=>({id:uid(),d,a:r.a,b:r.b,p:r.p,c:r.c,in:[],w:[],x:false,s:r.id});
 // Repeating times keep the calendar filled 12 weeks ahead. thru is the last day already filled in.
 export function fill(c,today){const end=plus(today,AHEAD),have=new Set(c.ses.map(key));let n=0;
@@ -134,13 +137,13 @@ const DO={
    const then=w=>{if(r.how!='river')return w;const end=r.r.length-1,done=()=>fullRound(r,o.r)||r.skip===o.r;if(o.r==end-1&&kept(r)<=end)r.r.pop();else if(o.r!=end)return w;return done()&&grow(s)?`${w}. Round ${r.r.length} is ready.`:w};
    if(o.a===null){delete r.sc[k];return then('Score cleared')}if(!whole(o.a,0,99)||!whole(o.b,0,99))no('Put in both scores');if(o.a==o.b)no('It can’t end in a tie. Play one more point.');if(r.sc[k]?.[0]===o.a&&r.sc[k][1]===o.b)return'Score saved';r.sc[k]=[o.a,o.b];return then('Score saved')},
  one(c,me,o,now,today){const t=times(o);if(!isDate(o.from)||o.from<today||o.from>plus(today,730))no('Pick a date from today on');const s={...slot({...t,id:null},o.from)};if(c.ses.some(x=>key(x)==key(s)))no('That time is already on the calendar');if(c.ses.length>=1500)no('The calendar is full');learn(c,t.p);c.ses.push(s);return`Added ${at(s)}`},
- series(c,me,o,now,today){if(c.series.length>=40)no('That’s the most repeating times one group can have');const r={id:uid(),...repeat(o)};if(r.to&&r.to<today)no('The last date has already passed');learn(c,r.p);c.series.push(r);const n=fill(c,today);return`Repeating time added, with ${many(n,'play time')} on the calendar so far`},
- seriesEdit(c,me,o,now,today){const r=c.series.find(x=>x.id===o.id)||no('That repeating time is gone'),n=repeat(o);learn(c,n.p);Object.assign(r,n);const hit=[],gone=new Set();
+ series(c,me,o,now,today){if(c.series.length>=40)no('That’s the most repeating times one group can have');const r={id:uid(),...repeat(o),sun:true};if(r.to&&r.to<today)no('The last date has already passed');learn(c,r.p);c.series.push(r);const n=fill(c,today);return`Repeating time added, with ${many(n,'play time')} on the calendar so far`},
+ seriesEdit(c,me,o,now,today){const r=c.series.find(x=>x.id===o.id)||no('That repeating time is gone'),n=repeat(o);n.sun=r.every!=2||!!r.sun;learn(c,n.p);Object.assign(r,n);const hit=[],gone=new Set();
    for(const s of c.ses)if(s.s==r.id&&s.d>=today&&!s.own){if(!falls(r,s.d)){gone.add(s.id);hit.push(...s.in,...s.w)}else{if(s.a!=r.a||s.b!=r.b||s.p!=r.p)hit.push(...s.in,...s.w);if(s.a!=r.a)s.no=[];Object.assign(s,{a:r.a,b:r.b,p:r.p,c:r.c});fit(s)}}
    c.ses=c.ses.filter(s=>!gone.has(s.id));r.thru=null;const own=new Set(c.ses.filter(s=>s.s==r.id).map(s=>s.d)),skip=r.skip;r.skip=[...skip,...own];fill(c,today);r.skip=skip;
-   const k=o.tell?tell(c,me.id,now,`Schedule change: our ${r.days.map(d=>DAYS[d]).join(', ')} time is now ${clock(r.a)} to ${clock(r.b)} at ${r.p}. Please check your sign-ups.`,hit):0;return'Repeating time changed'+(k?`, and ${many(k,'player')} told`:'')},
+   const k=o.tell?tell(c,me.id,now,`Schedule change: our ${inWeek(r.days).map(d=>DAYS[d]).join(', ')} time is now ${clock(r.a)} to ${clock(r.b)} at ${r.p}. Please check your sign-ups.`,hit):0;return'Repeating time changed'+(k?`, and ${many(k,'player')} told`:'')},
  seriesDel(c,me,o,now,today){const r=c.series.find(x=>x.id===o.id)||no('That repeating time is gone'),go=c.ses.filter(s=>s.s==r.id&&s.d>=today),hit=go.flatMap(s=>[...s.in,...s.w]);c.series=c.series.filter(x=>x!=r);c.ses=c.ses.filter(s=>!go.includes(s));
-   if(o.tell)tell(c,me.id,now,`Our ${r.days.map(d=>DAYS[d]).join(', ')} ${clock(r.a)} time at ${r.p} has stopped.`,hit);return`Stopped, and ${many(go.length,'play time')} taken off`},
+   if(o.tell)tell(c,me.id,now,`Our ${inWeek(r.days).map(d=>DAYS[d]).join(', ')} ${clock(r.a)} time at ${r.p} has stopped.`,hit);return`Stopped, and ${many(go.length,'play time')} taken off`},
  change(c,me,o,now,today){const ids=new Set(list(o.ids,1500)),on=c.ses.filter(s=>ids.has(s.id)&&s.d>=today).sort((a,b)=>a.d<b.d?-1:1),hit=on.flatMap(s=>[...s.in,...s.w]);if(!on.length)no('Nothing to change');let w;
    if(o.do=='time'){const t=times({...o,p:'x',c:4});on.forEach(s=>{if(s.a!=t.a)s.no=[];s.a=t.a;s.b=t.b});w='now start at '+clock(t.a)}
    else if(o.do=='place'){const p=line(o.p,60)||no('Fill in the new place');learn(c,p);on.forEach(s=>s.p=p);w='moved to '+p}
@@ -148,7 +151,7 @@ const DO={
    else if(o.do=='cancel'){on.forEach(s=>s.x=true);w='are canceled'}else if(o.do=='open'){on.forEach(s=>s.x=false);w='are back on'}
    else if(o.do=='del'){on.forEach(s=>forget(c,s));const g=new Set(on);c.ses=c.ses.filter(s=>!g.has(s));w='were taken off the calendar'}else no('Pick what should happen');
    on.forEach(s=>s.own=true);const k=o.tell?tell(c,me.id,now,`Schedule change: ${many(on.length,'play time')}, ${nice(on[0].d)} to ${nice(on[on.length-1].d)}, ${w}. Please check the schedule.`,hit):0;return`Changed ${many(on.length,'play time')}`+(k?`, and ${many(k,'player')} told`:'')},
- copy(c,me,o,now,today){if(!isDate(o.from)||!whole(o.n,1,26))no('Pick a week');const m=monday(o.from),have=new Set(c.ses.map(key));let n=0;for(const s of c.ses.filter(s=>s.d>=m&&s.d<plus(m,7)&&!s.x))for(let i=1;i<=o.n;i++){const t={...slot({...s,id:null},plus(s.d,7*i))};if(t.d<today||have.has(key(t))||c.ses.length>=1500)continue;have.add(key(t));c.ses.push(t);n++}if(!n)no('Those weeks already have these times');return`Added ${many(n,'play time')}`},
+ copy(c,me,o,now,today){if(!isDate(o.from)||!whole(o.n,1,26))no('Pick a week');const m=sunday(o.from),have=new Set(c.ses.map(key));let n=0;for(const s of c.ses.filter(s=>s.d>=m&&s.d<plus(m,7)&&!s.x))for(let i=1;i<=o.n;i++){const t={...slot({...s,id:null},plus(s.d,7*i))};if(t.d<today||have.has(key(t))||c.ses.length>=1500)continue;have.add(key(t));c.ses.push(t);n++}if(!n)no('Those weeks already have these times');return`Added ${many(n,'play time')}`},
  edit(c,me,o,now,today){const s=S(c,o),t=times(o);if(!isDate(o.d)||o.d<today)no('Pick a date from today on');const moved=s.d!=o.d||s.a!=t.a||s.p!=t.p,old=at(s);if(o.d!=s.d)forget(c,s);if(o.d!=s.d||t.a!=s.a)s.no=[];learn(c,t.p);Object.assign(s,t,{d:o.d,own:true});fit(s);const k=moved&&o.tell?tell(c,me.id,now,`${old} is now ${at(s)} at ${s.p}.`,[...s.in,...s.w]):0;return'Saved'+(k?`, and ${many(k,'player')} told`:'')},
  cancel(c,me,o,now){const s=S(c,o);s.x=!s.x;s.own=true;const k=o.tell?tell(c,me.id,now,`${at(s)} at ${s.p} is ${s.x?'canceled':'back on'}.`,[...s.in,...s.w]):0;return(s.x?'Canceled':'Back on')+(k?`, and ${many(k,'player')} told`:'')},
  del(c,me,o){const s=S(c,o);forget(c,s);c.ses=c.ses.filter(x=>x!=s);return'Deleted'},
